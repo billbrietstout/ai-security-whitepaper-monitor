@@ -108,7 +108,7 @@ Grok Bot runs a weekly pass. Screen papers first, then file one batch at a time.
 
 Screening rules:
 
-1. Check the tracked organizations for new AI security guidance. Skip press releases, events, vendor blogs, catalog pages and duplicates.
+1. Check the tracked organizations for new AI security guidance. Skip press releases, events, catalog pages, and duplicates. For vendor labs, keep standalone public guidance, including guidance posts on an official engineering or red-team blog that the watch list names. Skip product docs, model cards, system cards, and product release notes.
 2. Collect the arXiv papers that each monitored paper cites. Look each one up in the arXiv API and go one level deep only. Do not follow the references of a cited paper.
 3. Screen those arXiv papers with the same include rules. Compare them with all open and closed issues by URL and arXiv ID.
 4. For each paper that passes, add an item to a queue file. The issue title for an arXiv paper ends with `(arXiv ID)`. You can set `arxiv_id`, `cited_by`, and `evidence_level` on the queue item. The filed issue then has an `arXiv reference` section with the arXiv ID, the monitored issues that cite it, and an evidence level.

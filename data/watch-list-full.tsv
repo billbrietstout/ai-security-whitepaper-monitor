@@ -37,3 +37,9 @@ Anthropic	Vendor labs	https://www.anthropic.com/research		Track Responsible Scal
 Meta	Vendor labs	https://github.com/meta-llama/PurpleLlama		Purple Llama repo links the CyberSecEval, Llama Guard, and LlamaFirewall papers. Record the papers, not the tool releases.
 Amazon Web Services (AWS)	Vendor labs	https://aws.amazon.com/ai/generative-ai/security/		Generative AI Security Scoping Matrix and AWS security whitepapers on generative AI. Skip Bedrock service docs.
 NVIDIA	Vendor labs	https://developer.nvidia.com/blog/tag/ai-red-team/		AI Red Team posts and the garak LLM scanner (github.com/NVIDIA/garak). Record standalone guidance posts and papers; skip product release notes.
+Anthropic	Vendor labs	https://red.anthropic.com/		Frontier Red Team. Record security, safety-evaluation, red-teaming, and misuse posts. Skip capability demos and science posts. No public RSS as of 2026-12-01.
+Anthropic	Vendor labs	https://www.anthropic.com/responsible-scaling-policy		RSP revisions and Risk Reports. Treat RSP version bumps as updates to one row.
+Anthropic	Vendor labs	https://www.anthropic.com/research/team/alignment		Alignment team. Record security, jailbreak, poisoning, and evaluation posts only.
+OpenAI	Vendor labs	https://openai.com/news/rss.xml		Full news RSS (opened 2026-12-01, 1,434 items). Keep items in categories Safety, Security, or Safety & Alignment that also match the vendor include rule. Skip system cards, youth-safety posts, and product announcements.
+OpenAI	Vendor labs	https://openai.com/safety-alignment/		Research that may not appear in the news RSS (example: Fuzzy Robustness, 2026-11-12).
+NVIDIA	Vendor labs	https://developer.nvidia.com/blog/tag/ai-red-team/feed/		Atom feed for the existing AI Red Team catalog (27 entries as of 2026-12-01).
