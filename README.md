@@ -81,11 +81,15 @@ python3 scripts/sync_issues.py
 
 5. Commit `data/whitepapers.json` and `data/whitepapers.csv`, and open a pull request.
 
-GitHub Actions runs the check named `validate-whitepapers` on every push and every pull request. The check does three things:
+GitHub Actions runs the check named `validate-whitepapers` on every push and every pull request. The check does these things:
 
 - It validates `data/whitepapers.json` against `schemas/whitepapers.schema.json`.
 - It checks that each `WP-` id is unique, and that an id already tied to a URL stays on that URL.
+- It validates `data/extraction-evidence.json` and checks that every WP- id in that file is in the inventory. When a locator names a bullet index, that bullet must still match.
+- It validates `data/source-archive.json` and checks that those hashes match the optional fields on the papers.
 - It checks that every record points at an issue that exists in this repo, and that the export matches those issues.
+
+The last item needs GitHub. `--schema-only` runs the other items and does not call GitHub.
 
 `scripts/validate_whitepapers.py` is the same check. Install its dependency once per environment:
 
@@ -218,7 +222,7 @@ git checkout -b weekly/2026-11-04
 python3 scripts/open_inventory_pr.py
 ```
 
-`scripts/open_inventory_pr.py` runs the schema check, commits `data/whitepapers.json`, `data/whitepapers.csv`, and `runs/`, pushes the current branch, and opens a pull request into `master`. It refuses `master` and `main`. It does not force-push. Wait until the GitHub check `validate-whitepapers` passes, then merge the pull request.
+`scripts/open_inventory_pr.py` runs the schema check, commits `data/whitepapers.json`, `data/whitepapers.csv`, `data/extraction-evidence.json`, `data/source-archive.json`, and `runs/`, pushes the current branch, and opens a pull request into `master`. It refuses `master` and `main`. It does not force-push. Wait until the GitHub check `validate-whitepapers` passes, then merge the pull request.
 
 ## Site publish
 
@@ -235,14 +239,57 @@ The site files are an inventory. They do not rewrite the principle catalogs.
 
 The check also reads the issues and compares them with the export. `--schema-only` does not do that read. CI does.
 
+## Locators
+
+Each extracted axiom, invariant, and principle can keep a page or section and a short exact quote. Those locators live in `data/extraction-evidence.json`, keyed by WP- id. The issue body stays the bullet text only.
+
+A paper with no locator is left out of that file. The September 28 and October 3, 2026 runs stored a page or section in `ref` and did not store a separate quote. `scripts/consolidate_locators.py` copies the rows that map to a WP- id. It does not invent locators. A quote already typed into the tracked file is kept.
+
+```bash
+python3 scripts/consolidate_locators.py
+python3 scripts/consolidate_locators.py --write
+```
+
+The writing rules are in [docs/extraction-prompt.md](docs/extraction-prompt.md).
+
+## Source archive
+
+A paper can record three optional fields:
+
+- `source_sha256` is the SHA-256 of the bytes fetched from the paper URL.
+- `source_archived_at` is the UTC time of that fetch. A later run leaves this time in place when the hash still matches.
+- `source_archive` is a Wayback Machine capture URL for those same bytes. The URL uses the `id_` form, which returns the original file. It is stored only when the capture hashes to `source_sha256`.
+
+The source file itself stays out of the repo. Many sources are PDFs. Saving each copy would grow the repo by the whole file. A capture URL is a short string, and the hash says which bytes were read. The Internet Archive fetches the URL on its own, so the command checks the capture against the hash before it stores the URL. When no capture matches, the hash and the time are still stored and `source_archive` is omitted.
+
+`data/source-archive.json` is the record. The export copies the fields onto the paper. The next export keeps them. The command does not edit GitHub issues.
+
+```bash
+python3 scripts/archive_source.py WP-0025
+python3 scripts/archive_source.py WP-0025 WP-0154 WP-0582
+python3 scripts/archive_source.py --batch work/archive-ids.txt
+```
+
+The batch file has one WP- id per line. A `#` starts a comment.
+
+Run the same command again to confirm the hash. When the hash matches, the stored hash and the stored time stay as they are. When the hash differs, the command prints both hashes and leaves the stored hash in place. It does not replace a stored hash. Exit code 3 means a hash changed. Exit code 1 means a fetch failed or a WP- id is unknown.
+
+The site files from `scripts/site_inventory.py` do not copy these fields.
+
 ## Files
 
-- `data/whitepapers.json` is the versioned inventory. `version` is the file format. `updated` is the date the file was written. `id_registry` lists every `WP-` id, the issue that received it, and the URL it belongs to. The registry keeps an id after a paper drops out of the issue list, so the id is not given to a different URL. The second extraction list is `invariants`. Older issue headings may say `### Invariables`; the export reads that heading into the same list.
-- `data/whitepapers.csv` is the same papers in a spreadsheet, one row per paper, keyed by `WP-` id.
-- `schemas/whitepapers.schema.json` is the contract for the JSON file.
+- `data/whitepapers.json` is the versioned inventory. `version` is the file format. `updated` is the date the file was written. `id_registry` lists every `WP-` id, the issue that received it, and the URL it belongs to. The registry keeps an id after a paper drops out of the issue list, so the id is not given to a different URL. The second extraction list is `invariants`. Older issue headings may say `### Invariables`; the export reads that heading into the same list. `source_sha256`, `source_archived_at`, and `source_archive` are optional. They are present only after `scripts/archive_source.py` records that paper.
+- `data/whitepapers.csv` is the same papers in a spreadsheet, one row per paper, keyed by `WP-` id. The three archive columns are empty until a paper is archived.
+- `data/extraction-evidence.json` holds a page or section and a short quote for each extracted axiom, invariant, and principle, keyed by WP- id.
+- `data/source-archive.json` holds the hash, the fetch time, and the capture URL. The export copies those fields onto the paper when the URL still matches.
+- `schemas/whitepapers.schema.json` is the contract for the inventory JSON file.
+- `schemas/extraction-evidence.schema.json` is the contract for the locator file.
+- `schemas/source-archive.schema.json` is the contract for the archive file.
 - `scripts/export_whitepapers.py` writes the JSON and CSV files.
 - `scripts/sync_issues.py` reads the issues and prints counts. It does not write files and it does not edit issues.
-- `scripts/validate_whitepapers.py` is the check that CI runs. `--schema-only` is the local schema and WP- id check.
+- `scripts/validate_whitepapers.py` is the check that CI runs. `--schema-only` is the local schema, WP- id, locator, and archive check.
+- `scripts/archive_source.py` fetches one paper or a batch, records the SHA-256 and the fetch time, and stores a Wayback capture when the bytes match.
+- `scripts/consolidate_locators.py` copies locators from the dated evidence files into `data/extraction-evidence.json`.
 - `scripts/file_issues.py` opens one batch of issues and adds them to GitHub Project 2. It resumes from `runs/<date>.json`.
 - `scripts/gh_rate.py` paces GitHub writes, keeps the hourly budget, and retries rate limits. `runs/gh-write-log.json` stores the write times.
 - `scripts/open_inventory_pr.py` commits the export on the current branch and opens a pull request. It does not push `master`.

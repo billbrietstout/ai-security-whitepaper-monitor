@@ -5,9 +5,10 @@
   python3 scripts/open_inventory_pr.py
 
 The command runs the local schema check first. It commits
-data/whitepapers.json, data/whitepapers.csv, and runs/. It pushes the
-current branch with `git push -u origin <branch>` and opens a pull request
-into master. Use it after a weekly filing pass or after an extraction edit.
+data/whitepapers.json, data/whitepapers.csv, data/extraction-evidence.json,
+data/source-archive.json, and runs/. It pushes the current branch with
+`git push -u origin <branch>` and opens a pull request into master. Use it
+after a weekly filing pass, an extraction edit, or a source archive run.
 
 It refuses to run on master or main. It does not force-push. It does not
 merge the pull request. The GitHub check validate-whitepapers must pass
@@ -25,7 +26,13 @@ import gh_rate
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BRANCHES = {"master", "main", "HEAD"}
-EXPORT_PATHS = ["data/whitepapers.json", "data/whitepapers.csv", "runs"]
+EXPORT_PATHS = [
+    "data/whitepapers.json",
+    "data/whitepapers.csv",
+    "data/extraction-evidence.json",
+    "data/source-archive.json",
+    "runs",
+]
 STAGE = ["git", "add", "--", *EXPORT_PATHS]
 
 

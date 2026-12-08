@@ -30,6 +30,9 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 ROOT = Path(__file__).resolve().parents[1]
 JSON_PATH = ROOT / "data" / "whitepapers.json"
 CSV_PATH = ROOT / "data" / "whitepapers.csv"
+SOURCE_ARCHIVE_PATH = ROOT / "data" / "source-archive.json"
+# Optional paper fields copied from data/source-archive.json. The source file stays out of the repo.
+ARCHIVE_FIELDS = ("source_sha256", "source_archived_at", "source_archive")
 
 SCHEMA_VERSION = 1
 SOURCE = "github-issues"
@@ -578,12 +581,13 @@ def build_inventory(
     registry: list[dict] | None = None,
     updated: str = "",
     repository: str | None = None,
+    source_archive: dict | None = None,
 ) -> dict:
     records = [parse_issue(issue) for issue in issues]
     papers, id_registry = build_papers(records, list(registry or []))
     public = [paper_record(paper) for paper in papers]
     public.sort(key=lambda paper: paper["wp_id"])
-    return {
+    document = {
         "version": SCHEMA_VERSION,
         "updated": updated,
         "source": SOURCE,
@@ -595,6 +599,52 @@ def build_inventory(
         "id_registry": id_registry,
         "papers": public,
     }
+    apply_source_archive(document, source_archive)
+    return document
+
+
+def load_source_archive(path: Path = SOURCE_ARCHIVE_PATH) -> dict:
+    """Return the source-archive file. A missing file means nothing has been archived yet."""
+    if not path.exists():
+        return {"version": 1, "papers": {}}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        raise SystemExit(f"{path.name} is not valid JSON.") from None
+    if not isinstance(data, dict):
+        raise SystemExit(f"{path.name} must be a JSON object.")
+    papers = data.get("papers")
+    if papers is None:
+        data["papers"] = {}
+    elif not isinstance(papers, dict):
+        raise SystemExit(f"{path.name} papers must be an object.")
+    return data
+
+
+def apply_source_archive(document: dict, archive: dict | None = None) -> None:
+    """Copy archive fields onto papers whose URL still matches the archived URL.
+
+    Pass ``archive`` to use a record in memory. The default reads
+    ``data/source-archive.json``. A paper whose URL differs from the archived
+    URL is left alone, so a hash cannot move onto a different source.
+    """
+    if archive is None:
+        archive = load_source_archive()
+    records = archive.get("papers") if isinstance(archive, dict) else None
+    if not isinstance(records, dict):
+        return
+    for paper in document.get("papers") or []:
+        if not isinstance(paper, dict):
+            continue
+        record = records.get(paper.get("wp_id"))
+        if not isinstance(record, dict):
+            continue
+        if normalize_url(str(record.get("url") or "")) != normalize_url(str(paper.get("url") or "")):
+            continue
+        for key in ARCHIVE_FIELDS:
+            value = record.get(key)
+            if isinstance(value, str) and value:
+                paper[key] = value
 
 
 def load_inventory(path: Path = JSON_PATH) -> dict | None:
@@ -633,6 +683,9 @@ def write_csv(document: dict, path: Path = CSV_PATH) -> None:
         "invariants",
         "principles",
         "opencre_topics",
+        "source_sha256",
+        "source_archived_at",
+        "source_archive",
     ]
     list_columns = {"axioms", "invariants", "principles", "opencre_topics"}
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -642,7 +695,10 @@ def write_csv(document: dict, path: Path = CSV_PATH) -> None:
         for paper in document["papers"]:
             row = {}
             for column in columns:
-                value = paper[column]
+                if column in ARCHIVE_FIELDS:
+                    value = paper.get(column) or ""
+                else:
+                    value = paper[column]
                 if column == "duplicate_issue_numbers":
                     row[column] = ";".join(str(number) for number in value)
                 elif column in list_columns:

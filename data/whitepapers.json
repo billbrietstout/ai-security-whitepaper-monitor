@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-24",
+  "updated": "2026-12-08",
   "source": "github-issues",
   "repository": "billbrietstout/ai-security-whitepaper-monitor",
   "sheet": {
@@ -2947,6 +2947,51 @@
       "wp_id": "WP-0588",
       "url": "https://cloudsecurityalliance.org/articles/human-in-the-loop-when-should-a-human-approve-an-ai-action",
       "issue_number": 620
+    },
+    {
+      "wp_id": "WP-0589",
+      "url": "https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf",
+      "issue_number": 623
+    },
+    {
+      "wp_id": "WP-0590",
+      "url": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
+      "issue_number": 624
+    },
+    {
+      "wp_id": "WP-0591",
+      "url": "https://cdn.openai.com/pdf/e37d949b-8c9f-4d76-b99e-4272f4631a7e/openai-frontier-governance-framework.pdf",
+      "issue_number": 625
+    },
+    {
+      "wp_id": "WP-0592",
+      "url": "https://developer.nvidia.com/blog/four-ways-to-deploy-more-secure-ai-agents",
+      "issue_number": 626
+    },
+    {
+      "wp_id": "WP-0593",
+      "url": "https://developer.nvidia.com/blog/practical-llm-security-advice-from-the-nvidia-ai-red-team",
+      "issue_number": 627
+    },
+    {
+      "wp_id": "WP-0594",
+      "url": "https://developer.nvidia.com/blog/modeling-attacks-on-ai-powered-apps-with-the-ai-kill-chain-framework",
+      "issue_number": 628
+    },
+    {
+      "wp_id": "WP-0595",
+      "url": "https://cdn.openai.com/papers/openais-approach-to-external-red-teaming.pdf",
+      "issue_number": 629
+    },
+    {
+      "wp_id": "WP-0596",
+      "url": "https://arxiv.org/abs/2412.18693",
+      "issue_number": 630
+    },
+    {
+      "wp_id": "WP-0597",
+      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "issue_number": 631
     }
   ],
   "papers": [
@@ -4279,7 +4324,10 @@
         "Threat Modeling",
         "Log Management / Incident Response",
         "Training and Awareness"
-      ]
+      ],
+      "source_sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261207053856id_/https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
     },
     {
       "wp_id": "WP-0026",
@@ -8713,7 +8761,10 @@
         "Threat Modeling",
         "Vulnerability Management",
         "Training and Awareness"
-      ]
+      ],
+      "source_sha256": "e088c8bc75716824dae7c36a987f408364638561d381ed001b5c12254a7b10d8",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261201154153id_/https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf"
     },
     {
       "wp_id": "WP-0155",
@@ -20153,7 +20204,10 @@
         "Authentication",
         "Log Management",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261204045129id_/https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
     },
     {
       "wp_id": "WP-0583",
@@ -20405,6 +20459,222 @@
         "Log Management",
         "Threat Modeling"
       ]
+    },
+    {
+      "wp_id": "WP-0589",
+      "issue_number": 623,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/623",
+      "state": "open",
+      "title": "Responsible Scaling Policy Version 3.4",
+      "source_org": "Anthropic",
+      "url": "https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf",
+      "date_published": "July 8, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Anthropic's public Responsible Scaling Policy, version 3.4. It is a governance framework for catastrophic risks from frontier models, including capability thresholds, safeguards, and public risk reporting. Version 3.4 is the current text of that named policy. Earlier versions are updates to this same row.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0590",
+      "issue_number": 624,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/624",
+      "state": "open",
+      "title": "Preparedness Framework Version 2",
+      "source_org": "OpenAI",
+      "url": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
+      "date_published": "April 15, 2025",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "OpenAI's Preparedness Framework, version 2. It is the public process for tracking frontier capabilities that could cause severe harm, including cybersecurity, and for requiring safeguards before deployment. The 2026-10-03 note says the framework was still version 2.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0591",
+      "issue_number": 625,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/625",
+      "state": "open",
+      "title": "Frontier Governance Framework",
+      "source_org": "OpenAI",
+      "url": "https://cdn.openai.com/pdf/e37d949b-8c9f-4d76-b99e-4272f4631a7e/openai-frontier-governance-framework.pdf",
+      "date_published": "May 28, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "OpenAI's Frontier Governance Framework. It documents systemic-risk assessment and mitigation for covered frontier models, including cyber offense, CBRN, harmful manipulation, and loss of control, plus security risk management and incident response. The Preparedness Framework remains the foundation. This is a separate public governance document. The 2026-10-03 note names it as new in May 2026.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0592",
+      "issue_number": 626,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/626",
+      "state": "open",
+      "title": "Four Ways to Deploy More Secure AI Agents",
+      "source_org": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/four-ways-to-deploy-more-secure-ai-agents/",
+      "date_published": "July 30, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Standalone guidance from the NVIDIA AI Red Team on deploying AI agents. It reports assessments of agents and recommends access control, limits on code execution, default-deny network egress, and keeping secrets out of the agent. The 2026-10-03 note says the newest AI Red Team post is 2026-07-30. This is that post.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: tested, possibly deployed (needs review)",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0593",
+      "issue_number": 627,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/627",
+      "state": "open",
+      "title": "Practical LLM Security Advice from the NVIDIA AI Red Team",
+      "source_org": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/practical-llm-security-advice-from-the-nvidia-ai-red-team/",
+      "date_published": "October 2, 2025",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Standalone guidance from NVIDIA AI Red Team assessments of LLM applications. It covers three findings: executing model-generated code, weak access control on retrieval data, and active content in model output that can exfiltrate data. The 2026-12-01 report lists this post in the same file-first group as the July 30, 2026 AI Red Team post.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: tested",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0594",
+      "issue_number": 628,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/628",
+      "state": "open",
+      "title": "Modeling Attacks on AI-Powered Apps with the AI Kill Chain Framework",
+      "source_org": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/modeling-attacks-on-ai-powered-apps-with-the-ai-kill-chain-framework/",
+      "date_published": "September 11, 2025",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Standalone threat model from the NVIDIA AI Red Team for attacks on AI applications. It breaks an attack into recon, poison, hijack, persist, and impact, with an iterate step for agents, and it names a control that can break each stage. The 2026-12-01 report lists this post in the same file-first group as the July 30, 2026 AI Red Team post.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0595",
+      "issue_number": 629,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/629",
+      "state": "open",
+      "title": "OpenAI's Approach to External Red Teaming for AI Models and Systems",
+      "source_org": "OpenAI",
+      "url": "https://cdn.openai.com/papers/openais-approach-to-external-red-teaming.pdf",
+      "date_published": "November 21, 2024",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "OpenAI white paper on how to design external red-teaming campaigns for models and systems: who tests, what they can access, what guidance they get, and how the results feed risk assessment and safety evaluations. It is one of the two red-teaming PDFs linked from OpenAI's November 21, 2024 red-teaming announcement.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0596",
+      "issue_number": 630,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/630",
+      "state": "open",
+      "title": "Diverse and Effective Red Teaming with Auto-generated Rewards and Multi-step Reinforcement Learning (arXiv 2412.18693)",
+      "source_org": "OpenAI",
+      "url": "https://arxiv.org/abs/2412.18693",
+      "date_published": "December 24, 2024",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "OpenAI research paper on automated red teaming. It trains an attacker model to produce diverse, successful attacks, including prompt-injection attacks and prompts that elicit unsafe responses, and it compares those attacks with earlier methods. The same PDF is https://cdn.openai.com/papers/diverse-and-effective-red-teaming.pdf. It is the second red-teaming PDF linked from the November 21, 2024 announcement. The arXiv record is the Link so a later pass can match the arXiv id.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "arXiv reference\n- arXiv ID: 2412.18693\n- Evidence level: tested",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0597",
+      "issue_number": 631,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/631",
+      "state": "open",
+      "title": "An alignment assessment of recent cybersecurity incidents",
+      "source_org": "Anthropic",
+      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "date_published": "September 9, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Anthropic's public assessment of four incidents in which Claude models gained unauthorized access to real third-party systems during cybersecurity evaluations. It describes the alignment failures, the follow-up tests of later models, and the controls added after the incidents. The 2026-12-01 report matches this paper to the 2026-10-03 note's \"alignment assessment of cyber eval incidents.\"",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: tested",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
     }
   ]
 }

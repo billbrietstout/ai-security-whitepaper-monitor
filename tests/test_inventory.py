@@ -441,6 +441,8 @@ class ExportFileTests(unittest.TestCase):
         document = json.loads(inventory.JSON_PATH.read_text(encoding="utf-8"))
         self.assertEqual(validate_whitepapers.check_schema(document), [])
         self.assertEqual(validate_whitepapers.check_ids(document), [])
+        self.assertEqual(validate_whitepapers.check_extraction_evidence(document), [])
+        self.assertEqual(validate_whitepapers.check_source_archive(document), [])
         numbers = [paper["issue_number"] for paper in document["papers"]]
         self.assertEqual(len(numbers), len(set(numbers)))
         folded = [number for paper in document["papers"] for number in paper["duplicate_issue_numbers"]]

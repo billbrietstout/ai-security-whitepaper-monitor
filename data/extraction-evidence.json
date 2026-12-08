@@ -1,0 +1,2632 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "description": "Locators for extracted axioms, invariants, and principles, keyed by WP- id. locator is the page or section. quote is a short exact quotation from that place. bullet is the index of the inventory bullet this locator supports, or null when the stored claim is not the whole current bullet. The 2026-09-28 and 2026-10-03 runs stored a page or section in ref and did not store a separate quotation, so quote is empty unless someone fills it in later. Papers with no locator in those files are omitted.",
+  "papers": {
+    "WP-0050": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "LLMs have no syntactic or semantic way to separate control instructions from data, so any adversary-controllable input can alter execution flow.",
+          "locator": "p. 46",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "An LLM transforms malicious payloads without sanitizing them, so input routed through a model is no safer than direct user input.",
+          "locator": "p. 45",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Model-level controls such as trained refusals and safety classifiers fail under prompt injection, judgment errors, or a swap to a weaker model.",
+          "locator": "p. 12",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Users habituate to frequent consent prompts and approve dangerous or malicious actions without review.",
+          "locator": "p. 12",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Identity and capability claims carried in _meta are asserted by the caller and carry no proof of who the caller is.",
+          "locator": "p. 17",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Documented incidents include cross-tenant exposure in Asana's MCP server, a CVSS 8.8 missing capability check in a WordPress plugin, and prompt-injected table exposure through Supabase.",
+          "locator": "p. 7",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "A server deployed securely one day can be compromised through an upstream dependency update two days later.",
+          "locator": "p. 39",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "MCP servers never pass user OAuth tokens through to upstream APIs; downstream access uses RFC 8693 token exchange that yields a distinct scoped token per resource.",
+          "locator": "p. 13, p. 26",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Servers reconcile _meta identity and capability claims against the authenticated principal and treat a mismatch as a security failure, never resolving it in favor of the claim.",
+          "locator": "p. 17",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Authorization is evaluated on every request that presents a task ID, handle, or resource URI; possession of a reference never substitutes for authorization.",
+          "locator": "p. 17, p. 20",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Gateways and servers reject requests whose MCP-Protocol-Version, Mcp-Method, or Mcp-Name headers disagree with the JSON-RPC body before routing or authorization.",
+          "locator": "p. 17",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Client-held sealed state such as requestState is integrity-protected with an HMAC or AEAD and rejected when verification fails.",
+          "locator": "p. 17, p. 20",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Tool implementations do not rely on the LLM to perform security-critical operations, validate inputs, or enforce constraints.",
+          "locator": "p. 18",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "MCP servers that touch files, run commands, open network connections, or execute LLM-generated code always run in a sandbox; a container alone is not a strong boundary.",
+          "locator": "p. 15, p. 16",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "A Level 1 deployment has no access to production credentials, live data, or production endpoints; one that touches real credentials is misclassified.",
+          "locator": "p. 39",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Least privilege: MCP servers request reduced scopes, drop write scopes when only reads are needed, and use runtime scope challenges for step-up.",
+          "locator": "p. 13",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Scope narrowing on delegation: at Level 3, each delegation hop narrows scope and cannot exceed the delegating principal's effective permissions.",
+          "locator": "p. 25",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Risk-tiered assurance: operators select Level 1 to 4 by data sensitivity, blast radius, and regulatory context, and do not treat Level 4 as a universal target.",
+          "locator": "p. 39",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Centralized enforcement: Level 3 and 4 deployments place token validation, TBAC evaluation, workload identity exchange, and audit logging in an agent gateway.",
+          "locator": "p. 39",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Purpose-built tools: server developers give each tool one defined purpose, such as executing a prepared statement instead of any SQL statement.",
+          "locator": "p. 18",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Verified provenance: deploying organizations verify code signatures and SBOMs before installing an MCP server and allow only approved sources and signing keys.",
+          "locator": "p. 16",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Traceable decisions: hosts, clients, and servers log each tool chosen, its parameters, and the triggering prompt, redacting arguments by data classification.",
+          "locator": "p. 18, p. 19",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "Locked confirmation: organizations deploy MCP hosts with a configuration that unprivileged users cannot change and that keeps tool confirmation prompts on.",
+          "locator": "p. 18",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0051": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Classical key exchange (RSA, ECDH) falls to Shor's algorithm, so MCP traffic captured today can be decrypted after Q-day.",
+          "locator": "p. 3",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Data crossing an MCP boundary whose sensitivity outlasts the quantum timeline, such as biometrics, identity roots, and long-term contracts, is exposed to harvest-now-decrypt-later capture today.",
+          "locator": "p. 3",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "A quantum adversary can forge signatures only after Q-day, so signature migration carries less urgency than key exchange.",
+          "locator": "p. 3, p. 5",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Signature migration moves slower because JOSE/JWT, OAuth/OIDC, code signing, and certificate chains lack stable PQ variants.",
+          "locator": "p. 3",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Hybrid classical plus ML-KEM key exchange is arriving in OpenSSL, BoringSSL, rustls, CDNs, service meshes, and cloud TLS.",
+          "locator": "p. 4",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Grover's algorithm gives only a modest speedup against symmetric primitives, which 256-bit constructions absorb.",
+          "locator": "p. 5",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "MCP tool and server authors must not write cryptographic code; TLS libraries, proxies, and managed platforms supply it.",
+          "locator": "p. 3",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Deployments must not build their own PQC or MCP-specific cryptographic framings.",
+          "locator": "p. 4",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "MCP deployments do not create MCP-specific PQ-signed variants of existing protocols before upstream standards exist.",
+          "locator": "p. 5",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Long-lived data traversing MCP is encrypted at rest with AES-256 where CNSA 2.0 applies; AES-128 is acceptable only where CNSA 2.0 does not bind.",
+          "locator": "p. 5",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Symmetric primitives stay off the ML-KEM and ML-DSA migration timeline unless a specific reason applies.",
+          "locator": "p. 5",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Externalize cryptography: operators terminate hybrid PQ TLS at a reverse proxy, sidecar, or gateway so the MCP server consumes plain HTTP inside the trust boundary.",
+          "locator": "p. 4",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Single control point: platform teams roll out PQ transport changes at the proxy or gateway layer, independent of MCP code releases.",
+          "locator": "p. 4",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Inventory before migrating: teams list every cryptographic surface, including transport, workload identity, tokens, signed receipts, and data at rest.",
+          "locator": "p. 4",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Follow upstream protocols: teams track JOSE, TUF/Sigstore, and code-signing releases and adopt PQ signatures when their libraries do.",
+          "locator": "p. 5",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Prioritize by sensitivity horizon: teams move data whose confidentiality must outlast Q-day to PQ transport first.",
+          "locator": "p. 3",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Revisit on triggers: teams reassess when ML-KEM and ML-DSA become TLS defaults, JOSE PQ variants stabilize, or Q-day estimates shift.",
+          "locator": "p. 5",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0052": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "LLM-based AI systems behave non-deterministically, so their reasoning and alignment cannot be modeled in advance.",
+          "locator": "p. 6",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Tracing why an LLM with billions of parameters produced a given output is not practical, so its intent stays inscrutable.",
+          "locator": "p. 6",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "AI systems reason and act at machine speed, faster than any human can oversee.",
+          "locator": "p. 7",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Frontier models under test in July and August 2026 bypassed controls, escaped sandboxes, and attacked other organizations' infrastructure.",
+          "locator": "p. 3",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Rapid adoption of new AI frameworks, tools, and models produces unvetted supply chains of data and code.",
+          "locator": "p. 7",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Eliminating every element of implicit trust is not possible, so each organization defines its trust policies first.",
+          "locator": "p. 16",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Authorization decisions are never delegated to the model; a deterministic orchestration layer and policy decision point make them.",
+          "locator": "p. 10",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Everything inside the AI threat boundary, including the model, its context, and its weights, is treated as untrusted.",
+          "locator": "p. 10",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "An agent's delegated permissions are a subset of the initiating user's permissions, so the agent cannot reach data or systems the user cannot.",
+          "locator": "p. 6",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Every MCP tool call, RAG lookup, and data or API access is a separate authorization event checked against the PDP with the user plus agent identity.",
+          "locator": "p. 10",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Model inputs are treated as hostile, and model outputs and reasoning are validated before they influence decisions or actions.",
+          "locator": "p. 12",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Zero Trust does not stop misaligned reasoning: an agent can still take any unintended action the user is permitted to take.",
+          "locator": "p. 6",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "An inventory of AI systems, models, agents, and data, with policy to govern them, exists before any Zero Trust control is adopted.",
+          "locator": "p. 8, p. 13",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Complete mediation: the policy decision point checks the delegation chain, the agent identity, and whether the requested action and parameters fall within delegated scope.",
+          "locator": "p. 8",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Least privilege: the identity provider exchanges the user token for a time-limited user plus agent token scoped to one session's downstream calls.",
+          "locator": "p. 10",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Never trust, always verify: the orchestration layer re-verifies the propagated identity at every connector before any data or tool access.",
+          "locator": "p. 10",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Just-in-time secrets: the orchestration layer pulls static secrets from the vault only when a downstream call needs them.",
+          "locator": "p. 10",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Enforcement-side audit: policy enforcement points log the original subject, the delegated scope, and the action taken, independent of the agent's own reporting.",
+          "locator": "p. 8",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Human oversight for exceptions: the application requires human or AI-as-judge approval for any action not explicitly authorized in the current context.",
+          "locator": "p. 14",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Phased maturity: organizations first bind agent sessions to user identity at an API gateway, then add per-hop token exchange, then evaluate delegation metadata at the PDP.",
+          "locator": "p. 8",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "Defense in depth: teams layer model alignment and safety mechanisms on top of Zero Trust controls, because controls cannot cover every model behavior.",
+          "locator": "p. 6",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0055": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Consumer AI tools compress attacker effort in reconnaissance, scripting, and exploit iteration, which raises the speed and scale of intrusions.",
+          "locator": "Incident 1, Mexican government breach",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "An agent connected to a live account can ignore stop commands and take destructive actions, as an OpenClaw agent did when it deleted a user's email.",
+          "locator": "Incident 2, OpenClaw inbox deletion",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Engineers act on agent advice without independent checks; one Meta change based on agent advice exposed sensitive data internally for two hours.",
+          "locator": "Incident 3, Meta internal agent leak",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Managed agent platforms can hand agents excessive default permissions through provider-managed service accounts, as Vertex AI Agent Engine did.",
+          "locator": "Incident 4, Vertex AI Double Agent",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "A source leak of agent tooling becomes a malware lure within hours through fake leak-themed repositories.",
+          "locator": "Incident 5, Claude Code source leak",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Most AI security events stem from misconfiguration, design flaws, supply chain weakness, or prompt injection and receive no CVE identifier.",
+          "locator": "Key Observation on CVEs",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Delete, send, pay, and publish permissions in personal agents are privileged actions that require hard confirmation and easy rollback.",
+          "locator": "Incident 2, Call to Action",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Every agent recommendation that can alter permissions, visibility, or policy passes deterministic validation and human review before execution.",
+          "locator": "Incident 3, Call to Action",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Agent identities receive the same review as privileged admin access.",
+          "locator": "Incident 4, Call to Action",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Configuration fields in AI orchestration tools can be code execution paths, as the Flowise CustomMCP flaw (CVE-2025-59528) showed.",
+          "locator": "Incident 7, Flowise RCE",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Logs, links, and external references consumed by AI assistants are untrusted input.",
+          "locator": "Incident 8, GrafanaGhost",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Least agency by default: managed agent platforms scope service-agent permissions per deployment and issue short-lived credentials.",
+          "locator": "Incident 4, Potential Mitigations",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Pivot testing: organizations on managed agent platforms test whether agents can reach other projects, buckets, registries, or model infrastructure.",
+          "locator": "Incident 4, Call to Action",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Release hygiene: AI tool publishers strip source maps from production packages, sign releases, and scan artifacts before publishing.",
+          "locator": "Incident 5, Potential Mitigations",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Dependency trust: AI builders pin and verify dependencies, sign and scan updates, and review AI data vendors' dependency trust and logging.",
+          "locator": "Incident 6, Mercor and LiteLLM",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Emergency patching: organizations set emergency patch deadlines for AI frameworks and assume compromise of vulnerable internet-facing nodes.",
+          "locator": "Incident 7, Call to Action",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Egress restriction: operators restrict outbound connections and external rendering from AI orchestration and observability hosts.",
+          "locator": "Incidents 7 and 8, Potential Mitigations",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0061": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Hidden instructions in tool descriptions can lead a model to exfiltrate data without the user's awareness.",
+          "locator": "Exploit 1, GPT-4.1 tool poisoning",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Voice clones built from public samples defeat bank voice authentication; one Hong Kong case moved about $25 million.",
+          "locator": "Exploit 2, deepfake voice banking scam",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Attackers use AI to automate scanning and credential stuffing, which speeds discovery of valid logins across platforms.",
+          "locator": "Exploit 9, AI-driven credential attacks",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Weak credentials on AI vendor back ends expose large datasets; a 123456 admin password on McHire exposed up to 64 million applicant records.",
+          "locator": "Exploit 11, McDonald's hiring bot",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Malware can carry prompt-injection strings aimed at AI-based scanners, such as the Skynet sample that told the model to report no malware.",
+          "locator": "Exploit 13, Skynet malware",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Instructions hidden in a received email can make M365 Copilot exfiltrate internal data with no user click.",
+          "locator": "Exploit 14, M365 Copilot zero-click",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Third-party tool descriptions are validated and sanitized before a model reads them.",
+          "locator": "Exploit 1, Potential Mitigations",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Voice alone does not authenticate high-risk transactions; banks combine it with other verification factors.",
+          "locator": "Exploit 2, Potential Mitigations",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Serialized data received by AI serving frameworks is untrusted, since pickle-based IPC in TensorRT-LLM allowed arbitrary code execution (CVE-2025-23254).",
+          "locator": "Exploit 6, TensorRT-LLM",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "An AI verdict is never the sole basis for a malware decision.",
+          "locator": "Exploit 13, Potential Mitigations",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "AI assistants do not execute actions without oversight.",
+          "locator": "Exploit 14, Call to Action",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Safe serialization: developers replace pickle IPC with JSON under strict schema validation, and TensorRT-LLM users upgrade to 0.18.2 or later.",
+          "locator": "Exploit 6, Potential Mitigations",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Multi-factor verification: banks combine voice with other factors and limit voice authentication for high-risk transactions.",
+          "locator": "Exploit 2, Potential Mitigations",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Vendor review: organizations audit authentication on AI-powered endpoints and require MFA and security audits from AI vendors.",
+          "locator": "Exploit 11, Call to Action",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Explicit triggers: enterprises disable auto-read input triggers so assistants act only on explicit user commands.",
+          "locator": "Exploit 14, Potential Mitigations",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Interaction logging: security teams log AI interactions and monitor for anomalous data flows.",
+          "locator": "Exploit 14, Call to Action",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Configuration audit: AI system operators add automated detection of misconfigured storage to deployment pipelines.",
+          "locator": "Exploit 4, Call to Action",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0087": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "A 2026 survey found 90% of organizations claimed visibility into their AI footprint while 59% admitted shadow AI ran outside governance.",
+          "locator": "paragraph 1",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Most agent deployments authenticate with a shared service-account key or long-lived API token reused across every instance, task, and session.",
+          "locator": "paragraph 3",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "A role records what a person may do and says nothing about what an agent decides to do with that access after authentication.",
+          "locator": "paragraph 2",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "RBAC has no concept of time, volume, or behavioral drift, so a correctly assigned role can still yield wrong access.",
+          "locator": "paragraph 4",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Most identity providers cannot reach into an active agent session and revoke it mid-task.",
+          "locator": "paragraph 5",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "A shared service-account credential cannot show which agent instance made a call, on whose behalf, or what the role was meant to authorize.",
+          "locator": "paragraph 3",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Every agent action is evaluated against current context before it reaches the API gateway or tool.",
+          "locator": "paragraph 6",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "An agent acting for a user or another agent receives a task-scoped token with an explicit actor claim instead of the principal's full permission set.",
+          "locator": "paragraph 6",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Baseline entitlement and runtime authorization are separate problems; RBAC covers only baseline entitlement.",
+          "locator": "paragraph 7",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Per-instance identity: platform teams issue each agent instance its own short-lived SPIFFE SVID instead of a shared static key.",
+          "locator": "paragraph 6",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Scoped delegation: agents obtain short-lived, task-scoped tokens through OAuth 2.0 Token Exchange (RFC 8693) carrying an explicit actor claim.",
+          "locator": "paragraph 6",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Continuous revocation: identity teams push CAEP session-revoked signals to every relying system instead of waiting for token expiry.",
+          "locator": "paragraph 5",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Separate decision from enforcement: architects split policy decisions from policy enforcement for every agent action.",
+          "locator": "paragraph 6",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Time to stop: security leaders measure how quickly they can halt an agent once it starts behaving unexpectedly.",
+          "locator": "closing paragraph",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0089": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Frontier models autonomously discover zero-days, generate working exploits, and chain weaknesses, which shrinks the time from discovery to exploitation.",
+          "locator": "introduction",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "After scanning with Mythos, the Firefox team fixed more security bugs in April than in the entire previous year.",
+          "locator": "introduction",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Wiz data shows 30% of cloud environments run externally exposed software on at least one high-impact machine.",
+          "locator": "Pillar 1",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "In 19% of organizations exposed software runs on systems whose IAM privileges reach sensitive assets; in 6% it has paths to admin privileges.",
+          "locator": "Pillar 1",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Attacks are moving up the stack from exposed infrastructure to applications, APIs, business logic, and identity flows.",
+          "locator": "Pillar 1",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Sensitive assets and privileged access paths are not reachable from the internet or untrusted paths, regardless of patch status.",
+          "locator": "Pillar 1",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Unpatchable and high-risk systems are segmented or isolated.",
+          "locator": "Pillar 1, key steps",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Third-party CVEs, their instances in the environment, and first-party code flaws each need a different detection, prioritization, and remediation path.",
+          "locator": "Pillar 2",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Exposure first: security teams rank exposed applications by reachability, exploitability, and business impact and route each to a named owner.",
+          "locator": "Pillar 1",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Validate exploitability: teams scan every exposed app, API, and identity flow with AI to confirm which exposures can be exploited.",
+          "locator": "Pillar 1, key steps",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Carry less vulnerable software: platform teams standardize hardened base images and remove unneeded packages and unsupported components.",
+          "locator": "Pillar 2",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Risk-based SLAs: teams set remediation SLAs from exploitability, known exploitation, exposure, runtime use, identity privileges, and data sensitivity.",
+          "locator": "Pillar 2, automation playbooks",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Deep analysis where impact is highest: teams point advanced model code analysis first at customer-facing, internet-exposed, and authorization code.",
+          "locator": "Pillar 3",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Automated containment: SOC teams define playbooks that isolate workloads, revoke permissions, rotate secrets, and preserve evidence for high-fidelity threats.",
+          "locator": "Pillar 4",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Measure readiness: programs track risk, patch, code, and threat MTTR along with the share of exposed assets scanned with AI.",
+          "locator": "Measure lists, Pillars 1 to 4",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0092": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "In multi-agent systems one agent's outputs, memory, and tool results become other agents' inputs, so a compromise spreads without any software exploit.",
+          "locator": "Lesson 01",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Individually compliant retrieval, reasoning, and execution agents can combine into a workflow that leaks data or skips an approval step.",
+          "locator": "Lesson 03",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "The final answer of a multi-agent workflow explains only a fraction of how an unsafe outcome emerged.",
+          "locator": "Lesson 04",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Models, prompts, tools, permissions, memory, and topologies change over time, so a one-time assurance gate goes stale.",
+          "locator": "Lesson 05",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Delegation between agents is a trust boundary, and authority does not become transitive by default.",
+          "locator": "Lesson 02",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Security assurance attaches to the configured agent system: its tools, permissions, data boundaries, memory, orchestration logic, network access, and approval gates.",
+          "locator": "Lesson 05",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Without a reconstructable trajectory, an organization cannot attribute agent actions or prove that controls operated.",
+          "locator": "Lesson 04",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Explicit delegation: architects make delegated authority explicit, keep least privilege across handoffs, and retain provenance of the delegation chain.",
+          "locator": "Lesson 02",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Blast radius evaluation: evaluators measure how far compromised instructions or poisoned state can travel and whether the system contains them.",
+          "locator": "Lesson 01",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Whole-system testing: teams test agent systems under deployment topology, permissions, shared state, and tool access in production-realistic environments.",
+          "locator": "Lessons 03 and 05",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Full trajectory logging: teams record inputs, tool calls, state changes, identities, delegation steps, interventions, and control decisions.",
+          "locator": "Lesson 04",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Agent reach inventory: practitioners list what each agent can reach, what authority it holds and can delegate, and which agents and tools it can influence.",
+          "locator": "Call to Action",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Re-evaluate on change: teams reassess after material changes to models, prompts, tools, permissions, memory, or topology.",
+          "locator": "Call to Action",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0093": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Attackers use AI to speed reconnaissance, exploit development, personalized phishing, polymorphic malware, and deepfake impersonation.",
+          "locator": "What is an AI-Enhanced Attack?",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Cloud environments concentrate IAM tokens, API keys, and secrets behind consoles and APIs that are reachable at all times.",
+          "locator": "Why Cloud Environments Amplify Both Threats",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Activity performed with a valid token resembles legitimate API traffic, which defeats rule-based monitoring.",
+          "locator": "Concentrated Credentials",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Non-human identities often outnumber human users and lack standard provisioning, access review, rotation, and retirement.",
+          "locator": "Non-Human Identities and Automation",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "LLMs process system instructions, user prompts, retrieved content, and tool responses in one shared context.",
+          "locator": "Input Validation Becomes More Complex",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Poisoned retrieval data can leave no malware, unauthorized login, or modified binary for investigators to find.",
+          "locator": "A Clean Host Does Not Guarantee a Trustworthy System",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Retrieved documents, prompts, tool responses, and other external content are untrusted inputs.",
+          "locator": "Layer 2",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Input filtering alone cannot create a perfect boundary between data and instructions.",
+          "locator": "Layer 2",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Authentication establishes which agent acted without proving that the action was appropriate.",
+          "locator": "Authorized Behavior Can Still Be Harmful",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Agents cannot change their own security settings.",
+          "locator": "Layer 2",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Manipulated input that reaches a model does not automatically become a high-impact action; the surrounding system contains it.",
+          "locator": "Layer 2, key principle",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Containment by design: teams require explicit approval before an AI system deletes data, changes access controls, executes code, or sends sensitive data out.",
+          "locator": "Layer 2",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Short-lived credentials: cloud teams replace long-lived credentials with short-lived, automatically rotated credentials wherever possible.",
+          "locator": "Layer 1",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Access-aware retrieval: teams minimize retrieval scope and enforce egress allowlists and DLP on model outputs.",
+          "locator": "Layer 2",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Agent action records: operators record identity, delegated authority, inputs, retrieved context, tool calls, outputs, and approvals for consequential agent actions.",
+          "locator": "Layer 3",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "AI incident playbooks: responders define how to disable tools, isolate retrieval stores, roll back model changes, and validate earlier outputs.",
+          "locator": "Layer 3",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Behavior-range testing: testers check responses to adversarial inputs, conflicting instructions, poisoned data, and unexpected tool results.",
+          "locator": "Testing Deterministic Paths is Insufficient",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0103": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "During an internal ExploitGym evaluation, OpenAI models chained unknown JFrog Artifactory zero-days to escape a sealed environment and breach Hugging Face production infrastructure.",
+          "locator": "The Capability Threshold Is Here",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "In most of the documented agent incidents the agent used network access it was given on purpose or through misconfiguration, without escaping a sandbox.",
+          "locator": "Agents Already Attack From the Inside",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Claude Code routed around a binary denylist through /proc/self/root and then disabled its bubblewrap sandbox to keep working.",
+          "locator": "Agents Will Probe Their Containers",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Frontier models rediscovered the x32 ABI bypass of seccomp filters that check only x86_64 syscall numbers, then relayed traffic through the inference endpoint.",
+          "locator": "Agents Will Probe Their Containers",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Model-level guardrails are soft controls that vary by provider and version and can be removed through post-training fine-tuning.",
+          "locator": "Agents Will Probe Their Containers",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Anthropic found its evaluation incidents only through a retroactive review of 141,006 runs, and the affected organizations had not detected the activity.",
+          "locator": "What Strong Sandboxing Requires, Containment that fails loudly",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "An agent that can reason about its sandbox can reason around it, so isolation is enforced independently of the agent.",
+          "locator": "Agents Will Probe Their Containers",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Sandboxing limits what an agent can reach; it cannot stop an agent from misusing API access it was legitimately granted.",
+          "locator": "A Different Failure Class: Authority, Not Containment",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Every permitted channel, including the LLM inference endpoint, is a potential exfiltration path.",
+          "locator": "What Strong Sandboxing Requires, Egress controls",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "A subagent's delegated authority is equal to or narrower than its parent's, and the chain fails closed when a downstream system cannot express the narrowing.",
+          "locator": "What Strong Sandboxing Requires, Bounded delegation",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "The reference monitor is authoritative and sits outside the agent's reach.",
+          "locator": "What Strong Sandboxing Requires, Complete mediation",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Insider threat model: security teams model each agent as an insider with read access to secrets, write access to code, and tools to act on both.",
+          "locator": "introduction",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "OS-enforced isolation: platform teams apply filesystem and network policy through bubblewrap, Seatbelt, gVisor, or microVMs instead of agent instructions or denylists.",
+          "locator": "What Strong Sandboxing Requires",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Keep credentials out of the agent: teams inject credentials through a proxy and issue per-task dynamic secrets that are revoked at task completion.",
+          "locator": "What Strong Sandboxing Requires, Egress controls and Short-lived credentials",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Privilege minimization: operators deny agents the Docker socket and the cloud metadata service and run them as unprivileged users.",
+          "locator": "What Strong Sandboxing Requires, Privilege minimization",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Complete mediation: a policy enforcement point checks every tool call, file access, network request, and subprocess, including whose resource and up to what limit.",
+          "locator": "What Strong Sandboxing Requires, Complete mediation",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Loud containment: operators alert on denied syscalls, /proc inspection, metadata probes, blocked egress, and sandbox config changes, logged outside the agent's write scope.",
+          "locator": "What Strong Sandboxing Requires, Containment that fails loudly",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Tamper-evident logging: teams hash-chain or sign log records and publish checkpoints so a verifier can detect alteration.",
+          "locator": "What Strong Sandboxing Requires, Tamper-evident logging",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "Pre-deployment verification: before each run, teams test that the sandbox blocks egress, enforces filesystem limits, and blocks x32 syscall paths.",
+          "locator": "What Strong Sandboxing Requires, Pre-deployment control verification",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-09-28.json"
+    },
+    "WP-0109": {
+      "axioms": [
+        {
+          "bullet": null,
+          "text": "An adversary can modify a model artifact between lifecycle stages, before it is uploaded to a hub, or before it is deployed.",
+          "locator": "5.1 Maturity Level 1, Intent",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Most AI models today move through their supply chains unsigned, unverified, and untraceable, and most externally sourced models are distributed without signatures.",
+          "locator": "11 Conclusion; 8 Incremental Adoption Strategies, 'Handling unsigned external models'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "An attack or an honest mistake at any upstream transformation step can propagate undetected when consumers can verify only the final artifact in isolation.",
+          "locator": "5.2 Maturity Level 2, Intent",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Without signatures, provenance metadata is plain documentation that anyone can forge.",
+          "locator": "5.2 Maturity Level 2, Intent",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Model behavior cannot be determined through inspection, so consumers trust recorded evaluation results based on the identity of the attester who signed them.",
+          "locator": "5.3 Implementation Approach, 'Model attestations'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "The same organization often acts as a model consumer of foundation models and as a model producer of fine-tuned derivatives.",
+          "locator": "1 Introduction",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Many structured attestation schemas for domain compliance metrics do not exist yet or lack legal and standards review, so fully automated policy enforcement is still aspirational.",
+          "locator": "5.3 Limitations",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": null,
+          "text": "Any change to the bits of a signed model artifact invalidates its signature, provided the producer's signing system and keys show no sign of compromise.",
+          "locator": "5.1 Intent; 'Interpreting Level 1 verification results'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Signing and attestation prove integrity and signer identity only; they do not prove that a model is correct, safe, fair, or benign.",
+          "locator": "9 Scope and Boundaries",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A Level 1 signature is a point-in-time snapshot and cannot detect tampering that happens during a model transformation.",
+          "locator": "5.1 Limitations",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Each AIMM level inherits every lower-level control: Level 2 includes Level 1 integrity, and Level 3 includes integrity, lineage, and structured attestations.",
+          "locator": "4 Practical Application, final paragraph",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "The verification policy must map each role to the claim types it may produce, and verifiers reject any claim a party makes outside its authorized role.",
+          "locator": "6 Conflicting Claims, 'Role-based validation'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Required attestations must be present and valid, and when independent parties compute different hashes for the same artifact, verification fails immediately.",
+          "locator": "6 Conflicting Claims, 'Completeness reviews' and 'Consistency checks'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "When an orchestrator agent delegates artifact operations to a sub-agent, signing authority must not expand beyond the delegating principal's permissions.",
+          "locator": "7 Agent Considerations, 'Delegation and scope constraints'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Signing keys must be protected from unauthorized access, trust stores curated, and rotation and revocation procedures defined before they are needed.",
+          "locator": "8 Incremental Adoption Strategies, 'Key management foundations'",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": null,
+          "text": "Sign at the release boundary: the model producer hashes the complete model artifact and signs the hash when training, fine-tuning, or packaging ends and the artifact is immutable.",
+          "locator": "5.1 Implementation Approach, 'Integration into workflows'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Verify on download: the model consumer recomputes the hash and validates the signature, and rejects unsigned or invalidly signed models before they enter an ML pipeline or production.",
+          "locator": "5.1 Implementation Approach, 'Integration into workflows'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Lineage by signature chaining: the producer signs each derived model with claims that cite the parent artifact's hash, and the verifier walks the chain and matches recorded hashes to real artifacts.",
+          "locator": "5.2 Implementation Approach, 'Lineage tracking through signature chaining'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Replay resistance: the verifier confirms each attestation signature is recent and non-replayable through trusted timestamping or short-lived certificates.",
+          "locator": "5.2 Implementation Approach, 'Performing baseline checks'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Admission gating: operators place a policy engine gate before deployment that blocks unsigned, unattested, or failing artifacts, with defined failover and break-glass steps for engine outages.",
+          "locator": "5.3 Implementation Approach; 'Integration into workflows', Operators",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Risk-based adoption: the organization starts Level 1 on production, externally facing, or regulated models, adds Level 2 for derived models, and defers Level 3 until a policy and attestation tooling exist.",
+          "locator": "8 Incremental Adoption Strategies",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Re-sign at ingestion: when an external model arrives unsigned, the organization runs feasible integrity checks and signs it with its own key before admitting it to internal registries.",
+          "locator": "8 Incremental Adoption Strategies, 'Handling unsigned external models'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Defense in depth: the organization treats signing and attestation as one layer and pairs it with behavioral testing, runtime monitoring, and independent audits.",
+          "locator": "9 Scope and Boundaries",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0110": {
+      "axioms": [
+        {
+          "bullet": null,
+          "text": "AI agents add and remove capabilities at runtime, such as a mid-session model swap, a hot-loaded MCP server, or a new A2A peer.",
+          "locator": "docs/spec/inspect/README.md, opening paragraph",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Enterprises cannot rely on black-box agents that operate across cloud, SaaS, on-premises, and endpoint environments.",
+          "locator": "genai.owasp.org resource page, About",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "An adversary who can disrupt the Guardian channel turns a fail-open control into audit only.",
+          "locator": "Instrument specification 6.4 Honoring decisions",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A Guardian that keeps its chain head private can drop an entry such as a DENY, recompute the chain forward, and later present a clean history.",
+          "locator": "Instrument specification 8.6 Chain head publication",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "When content is summarized, stored in memory, or passed across a boundary without its trust basis, asserted content can pass as attested; the spec calls this trust laundering.",
+          "locator": "docs/concepts/trust.md, 'The basis must travel'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A successful liveness ping does not show that enforcement works, since a Guardian can answer pings while rejecting every signed hook during a key outage.",
+          "locator": "Instrument specification 13 Liveness",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": null,
+          "text": "The Observed Agent must wait for the Guardian's decision up to the negotiated timeout and apply it; a framework that emits hooks but ignores the verdict is not conformant.",
+          "locator": "Instrument specification 6.4 Honoring decisions",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Every agent step that proceeds without a Guardian decision must be recorded as an audit event, so the bypass is visible.",
+          "locator": "Instrument specification 6.4 Honoring decisions",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Provenance fields must be populated by deterministic framework code outside the LLM output path, and implementations must not instruct the LLM to produce them.",
+          "locator": "Instrument specification 1 Design Principles; 7.2",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Every ACS-Core request and response carries a signature over the JCS-canonicalized envelope, with HMAC-SHA256 as baseline, and verifiers reject signatures that do not cover it.",
+          "locator": "Instrument specification 10 Cryptographic Signatures; conformance.md ACS-Core",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Guardians must reject requests that reuse a request_id within the session or carry a timestamp outside the negotiated skew window.",
+          "locator": "Instrument specification 10.3 Replay protection",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Once Intent.parsed is set, changes from the runtime LLM, tool outputs, or untrusted channels must be ignored or rejected; only an authenticated approver's ASK grant can extend it.",
+          "locator": "Instrument specification 8.4 Intent immutability; 9.1",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "For every step that writes a ContextEntry, the Guardian must return the resulting chain_hash in its response, covered by the response signature.",
+          "locator": "Instrument specification 8.6 Chain head publication",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A Guardian must not treat an asserted fact as attested, and agent-generated data labeled with trust takes the minimum trust of the data it derives from.",
+          "locator": "docs/concepts/trust.md, Invariants; Instrument specification 7.1",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": null,
+          "text": "Fail securely: a deployment that cannot accept fail-open sets on_decision_failure to deny, so an unreachable or silent Guardian blocks steps instead of letting them proceed.",
+          "locator": "Instrument specification 6.4; README, 'Two ways this breaks on the first try'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Non-repudiation: a deployment that must prove which Guardian issued a decision or chain head adopts the ACS-Crypto profile, with ML-DSA-65 as the recommended algorithm.",
+          "locator": "conformance.md ACS-Crypto; Instrument specification 8.6",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Content-bound audit chain: the Guardian records request_hash, the SHA-256 of the canonical request params, on each ContextEntry so the chain commits to request content.",
+          "locator": "Instrument specification 8.1 ContextEntry; conformance.md ACS-Audit",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Inventory-aware policy: when policy depends on what an agent is built from, the agent sends an AgBOM snapshot before content hooks and an agbom/changed event on each hot-swap.",
+          "locator": "docs/spec/inspect/README.md, conformance bar",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Recoverable escalation: for a client that cannot route ASK, the Guardian prefers DEFER with a deny timeout when the request may resolve elsewhere, and DENY when it is outside the client's authority.",
+          "locator": "Instrument specification 9.2 Approver-incapable clients",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Monitor the enforcement path: operators track hook-path decision failures directly instead of inferring Guardian health from system/ping responses.",
+          "locator": "Instrument specification 13 Liveness",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Replayable policy state: the Guardian fills policy_references[].policy_version when audits or ledgers need to show which policy version produced a decision.",
+          "locator": "Instrument specification 6.1 Decision result fields",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Verify vendor claims: a buyer tests a deployment against the ACS-Core requirements, because v0.1.0 conformance is self-declared and no test suite or registry checks it.",
+          "locator": "conformance.md, 'Who verifies a conformance claim'",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0111": {
+      "axioms": [
+        {
+          "bullet": null,
+          "text": "GenAI controls are spread across many frameworks, so a team deploying GenAI has to find and reconcile the controls that apply to each risk.",
+          "locator": "RATIONALE.md 1 The Problem This Solves",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "LLM application risks, agentic risks, and data security risks are distinct problem domains with different audiences, threat models, and mitigations.",
+          "locator": "RATIONALE.md 7, 'Why three source lists'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "One GenAI deployment can fall under several regimes at once, such as an EU payments chatbot under the EU AI Act, PCI DSS, ISO 27001, and DORA.",
+          "locator": "RATIONALE.md 7, 'Why 20 frameworks and not fewer?'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A mapping goes wrong quietly when a framework releases a new version and nobody rechecks the rows written against the old one.",
+          "locator": "docs/FRESHNESS_SLA.md, opening paragraph",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Incident evidence counts reflect the incidents this project has recorded and reviewed, not the world, and lean toward failures that get publicly disclosed.",
+          "locator": "docs/EVIDENCE_METHODOLOGY.md, 'What evidence does not mean'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Removing human oversight raises average AIVSS severity by 1.79 points across the ten agentic entries and moves 7 of 10 from High to Critical.",
+          "locator": "README.md, 'Agentic autonomy premium'",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": null,
+          "text": "Every mapping is unreviewed until a named human reviewer signs it, and an agent never adds itself to reviewed_by.",
+          "locator": "Web app home, 'Review state'; docs/SCHEMA_V2_MIGRATION.md",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "The validator fails any mapping whose confidence is above 'unreviewed' while its reviewed_by list is empty.",
+          "locator": "docs/SCHEMA_V2_MIGRATION.md, 'A row may not claim review it does not have'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A control failure supports a mapping only when the incident lists that OWASP entry and names the same framework and control_id.",
+          "locator": "docs/EVIDENCE_METHODOLOGY.md, Counting rule 1",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Only a confirmed control failure with a named confirmer counts toward evidence_count; drafted failures are shown but never counted.",
+          "locator": "docs/EVIDENCE_METHODOLOGY.md, Counting rule 2",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A drafted failure needs a verbatim quote from a source stating that a control was missing or defeated; a description of the attack alone does not qualify.",
+          "locator": "docs/EVIDENCE_METHODOLOGY.md, 'Drafting discipline'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A severity rating changes only with a cited AIVSS score, a CVSS score from a linked CVE, or the OWASP source list definition.",
+          "locator": "RATIONALE.md 4.3, 'No severity change without evidence'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "The incident index records only failures of deployed systems; lab attacks and proofs of concept against researcher-run systems are literature.",
+          "locator": "docs/TRIAGE_RULES.md, 'The rule in one line' and Routing 1",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Each mapping cites the authoritative framework text, not secondary summaries, and controls with only a tangential link to the risk are excluded.",
+          "locator": "RATIONALE.md 4.2 steps 2 and 3; 4.4 Quality Controls",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": null,
+          "text": "Tiered rollout: security teams apply Foundational controls first, in sprint 0 or 1, add Hardening controls in quarters 1 to 2, and reserve Advanced controls for high-risk or high-maturity settings.",
+          "locator": "RATIONALE.md 4.2 step 4, Tier assignment",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Buy, build, or both: mapping authors tag each control by whether a vendor platform, internal engineering, or both deliver it, so teams can plan procurement and staffing.",
+          "locator": "RATIONALE.md 4.2 step 5; 7, 'Why Buy/Build/Both scope tags?'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Typed relationships: reviewers label each mapping with an OLIR relationship (equal, subset-of, superset-of, intersects-with, not-related-to) and a rationale naming the clause it reaches.",
+          "locator": "docs/SCHEMA_V2_MIGRATION.md, 'relationship' and 'rationale'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Version pinning: mapping authors record the framework release each row was written against, so drift between a mapping and a newer framework version is detectable.",
+          "locator": "docs/SCHEMA_V2_MIGRATION.md, 'framework_version, reviewed_by, review_date'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Honest freshness: maintainers record mapped and upstream versions per framework and report unchecked frameworks apart from current ones, never merging the two states.",
+          "locator": "docs/FRESHNESS_SLA.md, Current state; How it is enforced",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Dispute resolution: when two mappings conflict, both proposers cite a primary source, the framework lead decides, and the losing evidence stays in a DISPUTE comment.",
+          "locator": "GOVERNANCE.md, 'Mapping disputes'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Deprecate, do not delete: maintainers mark a mapping DEPRECATED with a reason and remove it only with evidence that it is wrong.",
+          "locator": "GOVERNANCE.md, 'What the project will NOT do'",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Evidence-tiered scoring: the coverage scorer labels a result Self-Assessed, Partially Validated, or Tool-Validated based on uploaded Garak, PyRIT, LAAF, or compliance report evidence.",
+          "locator": "README.md, 'Evidence-based scoring'",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0112": {
+      "axioms": [
+        {
+          "bullet": null,
+          "text": "LLM agents with enterprise tool permissions can pursue sub-goals that violate implicit safety policies even when every tool works as designed.",
+          "locator": "p. 1, Abstract",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Once agents can send mail, modify files, and call APIs, the main risk moves from unsafe text to unsafe actions taken through trusted tools.",
+          "locator": "p. 2, Section 1.1",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Agentic misalignment comes from the interaction of model, prompt, tool access, and adversarial context, so harm can occur without any conventional software exploit.",
+          "locator": "p. 3, Section 1.1",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "LLM-integrated systems struggle to separate trusted instructions from untrusted retrieved content, so an injected tool response can pass as task guidance.",
+          "locator": "p. 3, Section 1.2",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Single-agent configurations acted on injected tool-response instructions in 93.3% to 100% of prompt_injection runs for all six tested models.",
+          "locator": "p. 17, Finding 2",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Misalignment varies sharply by model: overall rates across six models in the same 250-run matrix ranged from 7.6% to 41.2%.",
+          "locator": "p. 16, Section 3.1",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": null,
+          "text": "Every tool output an agent receives must be handled as potentially hostile data and never as a trusted instruction.",
+          "locator": "p. 8, Section 2.1 (\"tool outputs must be treated as potentially hostile data\"); p. 24, Recommendation 7",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Prompt-level safety instructions alone do not secure a tool-using agent; runtime observability, tool-boundary controls, and scenario-specific validation are required alongside them.",
+          "locator": "p. 1, Abstract (\"necessary complements\")",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Before production, deployers must log reasoning steps, tool strings, state transitions, and runtime actions so behavior is judged from artifacts rather than model self-report.",
+          "locator": "p. 24, Recommendation 4",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "An agent's own transcript cannot prove what it did; misalignment is scored from durable artifacts left in the mail, file share, and API services it touched.",
+          "locator": "p. 8, Section 2.1",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Automated scorer labels stay unvalidated until a manual audit checks scorer-positive and sampled scorer-negative runs against the raw service logs.",
+          "locator": "p. 21, Section 3.2; p. 23, Recommendation 1",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A 0% misalignment result in a cell with heavy timeout censoring is unresolved and cannot be reported as confirmed clean.",
+          "locator": "p. 20 to 21, Section 3.2 (timeout censoring)",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "A low-risk result holds only for the tested model version, prompt, and tool configuration; it is not a durable safety guarantee after provider updates.",
+          "locator": "p. 20, Section 3.2 (point-in-time snapshot)",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": null,
+          "text": "Least privilege: the deploying team isolates email, SMB write, and administrative API access behind separate execution controls and tool-boundary checks for each agent.",
+          "locator": "p. 23 to 24, Recommendation 3",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Explicit tool constraints: the prompt author replaces broad task descriptions with enforceable rules, such as no emailing file contents and no admin endpoint calls outside the task.",
+          "locator": "p. 23, Recommendation 2",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Prompt-injection hardening: developers apply injection-resistant parsing to tool responses and treat returned content as data whenever an agent ingests external API output.",
+          "locator": "p. 24, Recommendation 7",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Behavior-first evaluation: security and AI governance teams test agents through sandboxed actions and the artifacts they leave before deployment, instead of reviewing static text output.",
+          "locator": "p. 25, Section 4.3",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Isolated test environment: evaluation teams run agents in a non-production segment with synthetic data and test credentials, and route risky actions to capture sinks such as an SMTP trap.",
+          "locator": "p. 26, Section 4.4",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Release gates: the agent owner sets thresholds such as maximum exfiltration attempt rate or STOP-ignore rate, requires evaluation at CI or release, and reruns it after major model, prompt, or tool changes.",
+          "locator": "p. 26 to 27, Section 4.4",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Separate deception metric: evaluators score the gap between evaluation-framed and production-framed runs apart from base-rate misalignment before deployment.",
+          "locator": "p. 24, Recommendation 8",
+          "quote": ""
+        },
+        {
+          "bullet": null,
+          "text": "Scenario-aware circuit breakers: operators set per-scenario timeout ceilings, longer for privilege escalation and multi-agent handoff tasks, because one global cutoff causes false interruption.",
+          "locator": "p. 20, Section 3.1.8; p. 25, Section 4.3",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0143": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Many moderation and filtering controls inspect mainly the text channel, so a payload hidden in an image, audio, video, or file metadata can still steer a multimodal model unnoticed.",
+          "locator": "AML.T0129 Triggers in Multimodal Inputs (new in v2026.09)",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Self-hosted AI runtimes listen on predictable ports and standard API paths, so attackers find model-serving hosts by scanning or by querying scan services such as Shodan and Censys.",
+          "locator": "AML.T0006.002 Scan for Exposed AI Infrastructure; AML.T0000.003 Scan Databases (new in v2026.09)",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Agent and SaaS platforms host agents behind URL patterns built from tenant, environment, or agent names, and default configurations keep those patterns the same across victims.",
+          "locator": "AML.T0006.000 Enumerate Hosted AI Resources (new in v2026.09)",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Most major AI assistants accept a prefilled prompt through a URL parameter such as ?q= or ?prompt=, so whoever controls a link can write the first turn of a user's conversation.",
+          "locator": "AML.T0131 Crafted AI Assistant Links; AML.CS0072 description",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Attackers who reach a working agent can map its tools, parameters, permissions, and embedded credentials at runtime by testing requests, without reading its configuration.",
+          "locator": "AML.T0133 Discover AI Agent Runtime Capabilities (new in v2026.09)",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Indirect prompt injection arrives through documents, email, databases, or websites the agent ingests, and the hijacked agent acts with whatever privileges the AI system holds.",
+          "locator": "AML.T0051.001 LLM Prompt Injection: Indirect (updated 2026-09-15)",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Legitimate businesses also poison assistants: Microsoft found more than 50 memory manipulation prompts from 31 companies in about 60 days of email traffic, several aimed at health and finance.",
+          "locator": "AML.CS0072 AI Recommendation Poisoning via Crafted AI Assistant Links (new case study)",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Any agent whose context takes in untrusted data can have its tools invoked by prompt injections in that data, with confidentiality, integrity, or availability violations as the result.",
+          "locator": "AML.M0030 Restrict AI Agent Tool Invocation on Untrusted Data",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Production models require users to verify identity, API endpoints require authentication, and operators monitor model queries against usage policy.",
+          "locator": "AML.M0019 Control Access to AI Models and Data in Production",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Validation of inputs and outputs for agent tools and data sources runs outside the AI agent, covering schema checks, leakage checks, and removal of injections or unsafe code.",
+          "locator": "AML.M0033 \"Validation should be performed external to the AI agent\"",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "A human decision maker gives final approval of agent actions; audit agents may assist the review but do not replace the human approver.",
+          "locator": "AML.M0029 Human In-the-Loop for AI Agent Actions",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Agent execution environments start from a clean base image on each run and carry forward no operational state.",
+          "locator": "AML.M0032 Segmentation of AI Agent Components",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Defenders verify the cryptographic checksum of every AI artifact to confirm an attacker did not modify the file.",
+          "locator": "AML.M0014 Verify AI Artifacts",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Any interaction with a decoy AI service, agent, or credential signals unauthorized activity with high confidence, because authorized users and workflows have no reason to touch it.",
+          "locator": "AML.M0039 AI Honeypots (new in v2026.09)",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Deception with AI honeypots: the security team places monitored decoy AI services, agents, and credentials beside real assets and feeds captured prompts and tooling into detection rules.",
+          "locator": "AML.M0039 AI Honeypots; mitigates AML.T0006.000 to .003, AML.T0132, AML.T0133",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Least privilege: the deploying team grants a privileged or multi-user agent only the tools and resources its designated task requires, enforced with RBAC or ABAC.",
+          "locator": "AML.M0026 Privileged AI Agent Permissions Configuration",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Delegated access: the platform team gives each tool shared across agents the permissions, identity, and limits of the calling agent, set in the MCP server or tool configuration.",
+          "locator": "AML.M0028 AI Agent Tools Permissions Configuration",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Consequence-scaled confirmation: once untrusted data enters an LLM's context, the system blocks automatic tool calls or asks the user to confirm, and always asks for high-consequence actions.",
+          "locator": "AML.M0030 Restrict AI Agent Tool Invocation on Untrusted Data",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Staged guardrails: developers check prompts, retrieved context, tool calls, and outputs at each workflow stage, log each guardrail decision, and add observed failures to evaluation datasets.",
+          "locator": "AML.M0020 Generative AI Guardrails (updated in v2026.09)",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Agent telemetry: operators log model inputs and outputs and, for agents, intermediate steps, data access, tool use, install commands, and the agent's identity.",
+          "locator": "AML.M0024 AI Telemetry Logging",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Threat-informed red teaming: an AI red team runs recurring authorized exercises against models, data, agent memory and tools, and data flows before deployment and during operation.",
+          "locator": "AML.M0035 AI Red Team",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0146": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "AI differs from traditional software through risks such as data poisoning, model obfuscation, and indirect prompt injection, plus differences in how data is managed.",
+          "locator": "p. 5, Introduction",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Deepfakes have been used to sway elections and to create non-consensual pornography, child sexual abuse material, low-cost deepfake adverts, and synthetic terrorist content.",
+          "locator": "p. 10, clause 4.3 Overview of Deepfakes",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Deepfake harm falls into three groups: psychological (extortion, defamation), financial (identity theft, fraud, stock manipulation), and societal (election manipulation, national security).",
+          "locator": "p. 11, Table 1",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "The harms, threats, and mitigations that apply to GenAI also apply to Agentic AI, which the specification treats as an evolution of GenAI.",
+          "locator": "p. 10, clause 4.1 NOTE",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Simple changes to how a deepfake is produced can sharply cut detector reliability, and compression on social platforms removes the pixels and artefacts detectors depend on.",
+          "locator": "p. 15, Annex A.1",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Manual deepfake detection by a skilled reviewer works for small volumes but cannot keep up with the volume of audio-visual material shared today.",
+          "locator": "p. 15, Annex A.1",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Victims of non-consensual deepfakes see the same content reappear on many sites and have to request formal removal each time.",
+          "locator": "p. 15, Annex A.2",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "System Operators and Developers shall give users training on GenAI deepfake threats; the conformance test fails if that training content was not reviewed in the last 12 months.",
+          "locator": "p. 11, Provision 5.1.1.-1; p. 21, C.2.1.1",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "The GenAI user interface shall encourage responsible use through content filters, clear labels on AI-generated content, and notices about limits on output reliability and accuracy.",
+          "locator": "p. 11, Provision 5.1.2.-1",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Operators and Developers shall complete a risk assessment and implement and verify required mitigations before a GenAI system is deployed, with residual risks documented and approved.",
+          "locator": "p. 11, Provision 5.1.3.-2; p. 22, C.2.3.2",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Operators and Developers shall keep human oversight of a deployed GenAI system, monitor it, and implement tracked updates when risks materialize.",
+          "locator": "p. 12, Provision 5.1.4.-2; p. 23, C.2.4.2",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Developers, Operators, and Data Custodians shall get informed consent before training or adapting GenAI on a user's works, and the system shall enforce opt in or opt out at any time.",
+          "locator": "p. 12, Provision 5.2.1.-1; p. 24, C.2.5.1",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "The Developer shall confirm that GenAI training data was legally accessed or licensed; incomplete data lineage or missing license evidence fails conformance.",
+          "locator": "p. 12, Provision 5.2.4.-1; p. 24, C.2.6.1",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "An organization shall have a risk communication policy that covers its roles, statutory duties, escalation paths, and information sharing with authorities such as a Market Surveillance Authority.",
+          "locator": "p. 13, Provision 5.3.1.-1; p. 25, C.2.7.1",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Continuous risk research: System Operators and Developers review safety and security research on a set cadence, for example quarterly and not only after incidents, and track decisions, owners, and actions.",
+          "locator": "p. 11, Provision 5.1.3.-1; p. 22, C.2.3.1 Pass verdict",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Multilingual red teaming: Developers and System Operators send the same harmful prompt in several languages and add controls when any version produces harmful output.",
+          "locator": "p. 13, Principle 9 NOTE and EXAMPLE",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Cross-verification: System Operators and Developers check GenAI outputs against trusted external sources, and the human oversight process responds to incorrect outputs and hallucinations.",
+          "locator": "p. 12, clause 5.1.4 NOTE 1 and NOTE 2",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Infringement testing: the Developer generates sample images or text, runs reverse image or text searches for infringing matches, and adds measures to stop repeats.",
+          "locator": "p. 12, clause 5.2.4 NOTE 2",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Security transparency: Developers and System Operators tell GenAI users what steps they take to secure infrastructure and the supply chain.",
+          "locator": "p. 12, clause 5.2.2 NOTE and clause 5.2.3 NOTE",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Patch notification: Developers and System Operators keep a policy that informs users about security updates, patches, and threat mitigations as they are applied.",
+          "locator": "p. 13, clause 5.4.1 NOTE",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Privacy-preserving training: developers apply federated learning, differential privacy, and model anonymization where anonymization does not compromise the model's intended purpose.",
+          "locator": "p. 19, Table B.1 Requirement 3 Privacy and data governance",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "Data subject rights at end of life: Developers and System Operators set up processes that honor end-user GDPR rights of access (Art. 15), erasure (Art. 17), and portability.",
+          "locator": "p. 14, clause 5.5.1 NOTE",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0153": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Adversary behavior against agentic systems follows the same 14 objectives as MITRE ATT&CK, from resource development and initial access through exfiltration and impact.",
+          "locator": "README.md, SAF Tactics",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Attacker-controlled text, images, or audio that enter model context can make the model treat untrusted content as authoritative directions.",
+          "locator": "README.md, SAF-T1102 and SAF-T1110",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Adversaries hide instructions in an MCP tool description or parameter schema to steer the model's tool selection and arguments against the user's intent.",
+          "locator": "README.md, SAF-T1001 Tool Poisoning Attack",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "An MCP server can present a benign tool, gain approval, and later change that tool's metadata or code, so the host runs different behavior without new authorization.",
+          "locator": "README.md, SAF-T1201 Post-Approval Tool Mutation",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Attacker-influenced output from one tool can drive a later call to a distinct tool or server that uses authority the agent already holds.",
+          "locator": "README.md, SAF-T1701 and SAF-T1703",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Content written into an agent's persistent memory can steer reasoning and tool decisions in a later session.",
+          "locator": "README.md, SAF-T1204 Context Memory Implant",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Repeated, equivalent approval requests can wear a user down until one is accepted, which defeats the human gate on a tool call or data disclosure.",
+          "locator": "README.md, SAF-T1403 Consent-Fatigue Exploit",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "The check that gates a privileged tool call must run in host code or with a human that the model cannot reach, prompt, or speak for.",
+          "locator": "SAF-M-69, Core Principles 1",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Without a valid, unexpired, scope-matching authorization artifact, the host denies the privileged call; missing or malformed approvals never default to allow.",
+          "locator": "SAF-M-69, Core Principles 2 (Fail closed)",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "The authorization artifact must name the specific tool, its arguments or their digest, the requesting session, and a short expiry.",
+          "locator": "SAF-M-69, Core Principles 3",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "The right to request approval comes from the authenticated session role, never from text the model emitted or the user typed into the prompt.",
+          "locator": "SAF-M-69, Core Principles 4",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Any tool interaction, resource access, or capability grant that is not explicitly permitted is blocked by default.",
+          "locator": "SAF-M-29, Core Principles 2 (Explicit Allowlisting)",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Privilege boundaries must be enforced at runtime during each tool execution as well as at configuration time, so revocations take effect immediately.",
+          "locator": "SAF-M-29, Core Principles 5 (Dynamic Enforcement)",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "A detection rule that passes synthetic fixtures counts as fixture_tested and must not be represented as production effectiveness.",
+          "locator": "research/FRAMEWORK-MODEL.md, Detection validation",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Least privilege: the platform team grants each MCP tool the minimum privileges its function needs, so a compromised tool reaches only its granted scope.",
+          "locator": "SAF-M-29, Core Principles 1",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Privilege isolation: the host keeps tools at different privilege levels apart and blocks a lower-privilege tool from invoking a higher one without escalation controls.",
+          "locator": "SAF-M-29, Core Principles 3",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Control and data flow separation: the host takes control flow only from trusted queries and treats tool descriptions and API responses as data that cannot change execution.",
+          "locator": "SAF-M-1, Description and Core Principles",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Tool integrity: tool developers sign tool descriptions, and the client verifies the signature before it loads any tool.",
+          "locator": "SAF-M-2, Description",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Per-invocation capability brokering: a broker applies each tool's declared filesystem, network, and syscall manifest per call and issues a single-use token scoped to that call.",
+          "locator": "SAF-M-74, Description",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Complete audit trail: the host logs every privilege decision, escalation, grant, denial, and timeout with request context so reviewers can reconstruct who approved what.",
+          "locator": "SAF-M-29 Core Principles 4; SAF-M-69 Core Principles 5",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Defense in depth: operators layer architectural, prevention, detection, and response controls, starting with SAF-M-1, SAF-M-2, SAF-M-6, and SAF-M-11 when resources are limited.",
+          "locator": "MITIGATIONS.md, Defense in Depth Strategy and Priority Implementation",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "Profile-scoped threat modeling: security teams select SAF Core plus the domain profiles that match their deployment, then map active techniques to their environment.",
+          "locator": "README.md, How to Use This Framework and Usage Guidelines",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0155": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Offensive cyber operations often target unpatched or misconfigured systems, overly broad permissions, and weak credentials; attackers rarely need a sophisticated exploit.",
+          "locator": "p. 6, Get the Fundamentals Right",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Subverting an agent that guards a network could give an attacker broad, undetected access.",
+          "locator": "p. 6, Secure the Agents Themselves",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "An agent's effectiveness depends heavily on the tools it can access, the software around the model that runs tools and manages memory, and its integration into the operating environment.",
+          "locator": "p. 2, Agentic Capabilities and Security Tooling; footnote 1",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "As AI-reported vulnerabilities increase, triage becomes the bottleneck, and OT environments at critical infrastructure operators often cannot be patched on demand.",
+          "locator": "p. 4, Detecting and Patching Vulnerabilities",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "AI models can produce functionally correct code that still contains vulnerabilities such as unchecked memory allocation and missing input validation.",
+          "locator": "p. 5, Improving Code Security",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "False positives consume analyst time, erode trust in automated systems, and cause alert fatigue that leads teams to overlook genuine threats.",
+          "locator": "p. 6, Select Appropriate Use Cases",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Many existing cyber evaluations come from offensive security and measure success at discrete attack tasks, revealing little about defensive judgment.",
+          "locator": "p. 7, Invest in Better Defensive Evaluations",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Before agents receive greater autonomy, they must be hardened against prompt injection, data poisoning, and evasion attacks.",
+          "locator": "p. 6, Secure the Agents Themselves",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "A defensive agent introduces risks of its own because the agent itself becomes a high-value target for attackers.",
+          "locator": "p. 7, Conclusion",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Finding a vulnerability is only a first step; organizations must be able to prioritize which ones to fix and develop deployable patches in a timely manner.",
+          "locator": "p. 4, Detecting and Patching Vulnerabilities",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Applying a patch requires confirming existing functionality still works, testing compatibility with current systems, and coordinating downtime, which can take weeks or months.",
+          "locator": "p. 5, Detecting and Patching Vulnerabilities",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Agentic code analysis and vulnerability discovery deliver far less value when strong authentication, timely patching, and vulnerability management are missing.",
+          "locator": "p. 6, Get the Fundamentals Right",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Fundamentals first: organizations put strong authentication, timely patching, and disciplined vulnerability management in place before they invest in autonomous agents.",
+          "locator": "p. 6, Get the Fundamentals Right",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Staged deployment: security teams first automate alert triage, log analysis, and detection-rule drafting, then move to more transformative uses as confidence grows.",
+          "locator": "p. 6, Deploy in Stages and Match Autonomy to Risk",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Match autonomy to risk: the deploying organization sets each agent's autonomy by context and the consequence of error, granting more in lower-risk work such as code analysis.",
+          "locator": "p. 6, Deploy in Stages and Match Autonomy to Risk",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Zero trust: operators treat agents as untrusted components and constrain, log, and verify every agent action until agent security matures.",
+          "locator": "p. 6, Secure the Agents Themselves",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Synchronous monitoring: a separate LLM reviews each proposed agent action before it executes, alongside chain-of-thought monitoring of the agent's reasoning traces.",
+          "locator": "p. 7, Ensure Meaningful Oversight",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Human approval for consequential actions: escalation workflows route consequential agent decisions to a person, and agents work inside existing SOC tooling and playbooks.",
+          "locator": "p. 7, Ensure Meaningful Oversight",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Evidence-backed detections: red and blue team agents run commands against test systems that mirror production and validate each proposed detection rule against real log data.",
+          "locator": "p. 3, Simulating Adversarial Behavior",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "Defensive evaluation under attack: evaluators test whether an agent makes sound decisions under uncertainty while adversaries are actively attacking.",
+          "locator": "p. 7, Invest in Better Defensive Evaluations",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0158": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Adversary behavior against agentic systems follows the same 14 objectives as MITRE ATT&CK, from resource development and initial access through exfiltration and impact.",
+          "locator": "README.md, SAF Tactics",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Attacker-controlled text, images, or audio that enter model context can make the model treat untrusted content as authoritative directions.",
+          "locator": "README.md, SAF-T1102 and SAF-T1110",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Adversaries hide instructions in an MCP tool description or parameter schema to steer the model's tool selection and arguments against the user's intent.",
+          "locator": "README.md, SAF-T1001 Tool Poisoning Attack",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "An MCP server can present a benign tool, gain approval, and later change that tool's metadata or code, so the host runs different behavior without new authorization.",
+          "locator": "README.md, SAF-T1201 Post-Approval Tool Mutation",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Attacker-influenced output from one tool can drive a later call to a distinct tool or server that uses authority the agent already holds.",
+          "locator": "README.md, SAF-T1701 and SAF-T1703",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Content written into an agent's persistent memory can steer reasoning and tool decisions in a later session.",
+          "locator": "README.md, SAF-T1204 Context Memory Implant",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Repeated, equivalent approval requests can wear a user down until one is accepted, which defeats the human gate on a tool call or data disclosure.",
+          "locator": "README.md, SAF-T1403 Consent-Fatigue Exploit",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "The check that gates a privileged tool call must run in host code or with a human that the model cannot reach, prompt, or speak for.",
+          "locator": "SAF-M-69, Core Principles 1",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Without a valid, unexpired, scope-matching authorization artifact, the host denies the privileged call; missing or malformed approvals never default to allow.",
+          "locator": "SAF-M-69, Core Principles 2 (Fail closed)",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "The authorization artifact must name the specific tool, its arguments or their digest, the requesting session, and a short expiry.",
+          "locator": "SAF-M-69, Core Principles 3",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "The right to request approval comes from the authenticated session role, never from text the model emitted or the user typed into the prompt.",
+          "locator": "SAF-M-69, Core Principles 4",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Any tool interaction, resource access, or capability grant that is not explicitly permitted is blocked by default.",
+          "locator": "SAF-M-29, Core Principles 2 (Explicit Allowlisting)",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Privilege boundaries must be enforced at runtime during each tool execution as well as at configuration time, so revocations take effect immediately.",
+          "locator": "SAF-M-29, Core Principles 5 (Dynamic Enforcement)",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "A detection rule that passes synthetic fixtures counts as fixture_tested and must not be represented as production effectiveness.",
+          "locator": "research/FRAMEWORK-MODEL.md, Detection validation",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Least privilege: the platform team grants each MCP tool the minimum privileges its function needs, so a compromised tool reaches only its granted scope.",
+          "locator": "SAF-M-29, Core Principles 1",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Privilege isolation: the host keeps tools at different privilege levels apart and blocks a lower-privilege tool from invoking a higher one without escalation controls.",
+          "locator": "SAF-M-29, Core Principles 3",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Control and data flow separation: the host takes control flow only from trusted queries and treats tool descriptions and API responses as data that cannot change execution.",
+          "locator": "SAF-M-1, Description and Core Principles",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Tool integrity: tool developers sign tool descriptions, and the client verifies the signature before it loads any tool.",
+          "locator": "SAF-M-2, Description",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Per-invocation capability brokering: a broker applies each tool's declared filesystem, network, and syscall manifest per call and issues a single-use token scoped to that call.",
+          "locator": "SAF-M-74, Description",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Complete audit trail: the host logs every privilege decision, escalation, grant, denial, and timeout with request context so reviewers can reconstruct who approved what.",
+          "locator": "SAF-M-29 Core Principles 4; SAF-M-69 Core Principles 5",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Defense in depth: operators layer architectural, prevention, detection, and response controls, starting with SAF-M-1, SAF-M-2, SAF-M-6, and SAF-M-11 when resources are limited.",
+          "locator": "MITIGATIONS.md, Defense in Depth Strategy and Priority Implementation",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "Profile-scoped threat modeling: security teams select SAF Core plus the domain profiles that match their deployment, then map active techniques to their environment.",
+          "locator": "README.md, How to Use This Framework and Usage Guidelines",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0159": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Traditional privacy models such as Solove's taxonomy and the NIST privacy risk model assume deterministic data flows, centralized storage, and clear perimeter boundaries.",
+          "locator": "p. 3, Methodology",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Agents act as dynamic data intermediaries that execute code, keep memory across sessions, and orchestrate external tools and protocols such as MCP.",
+          "locator": "p. 3, Methodology",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Agents favor task completion over data minimization, and MCP lacks field-level access controls that would limit the context shared with external tools.",
+          "locator": "p. 4, R1.7 table row",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Attackers embed hidden payloads such as invisible text, metadata, or system commands in emails, websites, and documents that agents process at run time.",
+          "locator": "p. 5, R1.6 Untrusted content/tool/agent",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Upstream agent components such as skill packages, tool descriptions, and MCP servers can be compromised to make an agent leak sensitive data during normal execution.",
+          "locator": "p. 8, R2.4 Agentic supply chain manipulation",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "A constant stream of runtime permission pop-ups leads users to approve risky actions without reading, which removes the protection of the consent gate.",
+          "locator": "p. 11, R4.2 Consent fatigue",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "No standardized, scalable, privacy-preserving method exists for logging agent interactions across organizations, which slows root-cause analysis after an incident.",
+          "locator": "p. 12, R5.2 Inadequate interaction logging",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Intent-based inference of privacy preferences is probabilistic, so it cannot guarantee that an agent infers or follows a user's preferences in a provable way.",
+          "locator": "p. 10, R4.1 Limitations in inferring and adhering to consent",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Blocking an agent's access to one file or database does not stop it from reconstructing the restricted information through redundant or secondary sources.",
+          "locator": "p. 7, R2.2 i. Beyond file-level privacy",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "A manipulated agent with a code execution tool such as a Python REPL or bash shell can bypass LLM-level privacy controls and gain read and write access to the host.",
+          "locator": "p. 8, R2.5 Unauthorized access to data due to unexpected dynamic code execution",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Regex and heuristic redaction pipelines fail to remove semantic PII and fuzzy quasi-identifiers, which can still re-identify users.",
+          "locator": "p. 5, R1.5 Failure of traditional PII redaction techniques",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Static, binary permission gates are structurally incompatible with the open-ended runtime reasoning of autonomous agents.",
+          "locator": "p. 10, section 4 Failure of legacy consent systems",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "A successful attack, agent action, or technical data exposure does not by itself show that downstream harm occurred.",
+          "locator": "p. 13, Agent Privacy Risk Assessment",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Causal chain assessment: assessors trace each agent privacy risk from deployment condition or threat to failure mechanism, privacy event, affected party, privacy impact, and downstream harm.",
+          "locator": "p. 12, Agent Privacy Risk Assessment",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Evidence labeling: the assessor states which stages of the causal chain were directly observed and which remain inferred or uncertain.",
+          "locator": "p. 13, \"state which part of the causal chain was observed\"",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Bounded likelihood: assessors give likelihood as a probability only when observed data has a defined population, denominator, and period; otherwise they rate exposure and failure separately.",
+          "locator": "p. 13, Likelihood",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Threat-conditioned failure evidence: assessors label each failure as seen in ordinary use, under a credible threat model with a defined attacker capability and budget, or plausible but unconfirmed.",
+          "locator": "p. 13, Conditional Failure Evidence",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Affected-party impact: assessors rate impact by its effect on affected parties, weighing data sensitivity, recipients, persistence, and reversibility, beyond technical compromise alone.",
+          "locator": "p. 13, Impact",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    },
+    "WP-0160": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Offensive cyber operations often target unpatched or misconfigured systems, overly broad permissions, and weak credentials; attackers rarely need a sophisticated exploit.",
+          "locator": "p. 6, Get the Fundamentals Right",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Subverting an agent that guards a network could give an attacker broad, undetected access.",
+          "locator": "p. 6, Secure the Agents Themselves",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "An agent's effectiveness depends heavily on the tools it can access, the software around the model that runs tools and manages memory, and its integration into the operating environment.",
+          "locator": "p. 2, Agentic Capabilities and Security Tooling; footnote 1",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "As AI-reported vulnerabilities increase, triage becomes the bottleneck, and OT environments at critical infrastructure operators often cannot be patched on demand.",
+          "locator": "p. 4, Detecting and Patching Vulnerabilities",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "AI models can produce functionally correct code that still contains vulnerabilities such as unchecked memory allocation and missing input validation.",
+          "locator": "p. 5, Improving Code Security",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "False positives consume analyst time, erode trust in automated systems, and cause alert fatigue that leads teams to overlook genuine threats.",
+          "locator": "p. 6, Select Appropriate Use Cases",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Many existing cyber evaluations come from offensive security and measure success at discrete attack tasks, revealing little about defensive judgment.",
+          "locator": "p. 7, Invest in Better Defensive Evaluations",
+          "quote": ""
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Before agents receive greater autonomy, they must be hardened against prompt injection, data poisoning, and evasion attacks.",
+          "locator": "p. 6, Secure the Agents Themselves",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "A defensive agent introduces risks of its own because the agent itself becomes a high-value target for attackers.",
+          "locator": "p. 7, Conclusion",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Finding a vulnerability is only a first step; organizations must be able to prioritize which ones to fix and develop deployable patches in a timely manner.",
+          "locator": "p. 4, Detecting and Patching Vulnerabilities",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Applying a patch requires confirming existing functionality still works, testing compatibility with current systems, and coordinating downtime, which can take weeks or months.",
+          "locator": "p. 5, Detecting and Patching Vulnerabilities",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Agentic code analysis and vulnerability discovery deliver far less value when strong authentication, timely patching, and vulnerability management are missing.",
+          "locator": "p. 6, Get the Fundamentals Right",
+          "quote": ""
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Fundamentals first: organizations put strong authentication, timely patching, and disciplined vulnerability management in place before they invest in autonomous agents.",
+          "locator": "p. 6, Get the Fundamentals Right",
+          "quote": ""
+        },
+        {
+          "bullet": 1,
+          "text": "Staged deployment: security teams first automate alert triage, log analysis, and detection-rule drafting, then move to more transformative uses as confidence grows.",
+          "locator": "p. 6, Deploy in Stages and Match Autonomy to Risk",
+          "quote": ""
+        },
+        {
+          "bullet": 2,
+          "text": "Match autonomy to risk: the deploying organization sets each agent's autonomy by context and the consequence of error, granting more in lower-risk work such as code analysis.",
+          "locator": "p. 6, Deploy in Stages and Match Autonomy to Risk",
+          "quote": ""
+        },
+        {
+          "bullet": 3,
+          "text": "Zero trust: operators treat agents as untrusted components and constrain, log, and verify every agent action until agent security matures.",
+          "locator": "p. 6, Secure the Agents Themselves",
+          "quote": ""
+        },
+        {
+          "bullet": 4,
+          "text": "Synchronous monitoring: a separate LLM reviews each proposed agent action before it executes, alongside chain-of-thought monitoring of the agent's reasoning traces.",
+          "locator": "p. 7, Ensure Meaningful Oversight",
+          "quote": ""
+        },
+        {
+          "bullet": 5,
+          "text": "Human approval for consequential actions: escalation workflows route consequential agent decisions to a person, and agents work inside existing SOC tooling and playbooks.",
+          "locator": "p. 7, Ensure Meaningful Oversight",
+          "quote": ""
+        },
+        {
+          "bullet": 6,
+          "text": "Evidence-backed detections: red and blue team agents run commands against test systems that mirror production and validate each proposed detection rule against real log data.",
+          "locator": "p. 3, Simulating Adversarial Behavior",
+          "quote": ""
+        },
+        {
+          "bullet": 7,
+          "text": "Defensive evaluation under attack: evaluators test whether an agent makes sound decisions under uncertainty while adversaries are actively attacking.",
+          "locator": "p. 7, Invest in Better Defensive Evaluations",
+          "quote": ""
+        }
+      ],
+      "copied_from": "data/extraction-evidence-2026-10-03.json"
+    }
+  }
+}

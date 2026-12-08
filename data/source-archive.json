@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "papers": {
+    "WP-0025": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "source_sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261207053856id_/https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    "WP-0154": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf",
+      "source_sha256": "e088c8bc75716824dae7c36a987f408364638561d381ed001b5c12254a7b10d8",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261201154153id_/https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf"
+    },
+    "WP-0582": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+      "source_sha256": "0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261204045129id_/https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+    }
+  }
+}

@@ -12,7 +12,7 @@ Install the schema checker once per environment:
 python3 -m pip install -r scripts/requirements.txt
 ```
 
-Check the JSON file against the schema and the WP- id rules. This does not call GitHub:
+Check the JSON file against the schema, the WP- id rules, the locator file, and the source archive file. This does not call GitHub:
 
 ```bash
 python3 scripts/validate_whitepapers.py --schema-only
@@ -35,6 +35,13 @@ List included papers that have no evidence level. The default batch is 25. This 
 ```bash
 python3 scripts/missing_evidence.py
 python3 scripts/missing_evidence.py --offset 25
+```
+
+Record a SHA-256, the fetch time, and a Wayback Machine capture URL for one paper or a batch. A second run reports a changed hash and does not replace the stored hash. The command does not edit issues. Source files are not committed.
+
+```bash
+python3 scripts/archive_source.py WP-0025
+python3 scripts/archive_source.py --batch work/archive-ids.txt
 ```
 
 File one batch from a screened queue. The default batch size is 25. Use a batch size from 25 to 50. The run file is `runs/<date>.json`. A second invocation resumes that file.
@@ -65,6 +72,7 @@ python3 scripts/open_site_pr.py --from /tmp/site-inventory
 ## Rules
 
 - `raw/` is read-only. Do not add, edit, or delete files under `raw/`.
+- Locators for axioms, invariants, and principles go in `data/extraction-evidence.json`. Do not put page refs in the issue body. Do not invent a locator. A paper with no locator stays out of that file.
 - Do not close or delete GitHub issues. File a new issue only through `scripts/file_issues.py`. That command searches for the `<!-- wp-id: WP-0000 -->` marker first. It does not edit an issue that already exists.
 - Do not print `GITHUB_PROJECTS_TOKEN`, `GITHUB_TOKEN`, or `GH_TOKEN`. Do not write them into the run file, the log, or a pull request body.
 - Do not read or write the retired Google Sheet. `scripts/sheet_sync.py` and `scripts/extraction.py` exit on purpose.
