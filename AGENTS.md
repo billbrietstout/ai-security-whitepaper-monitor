@@ -84,7 +84,7 @@ python3 scripts/open_site_pr.py --from /tmp/site-inventory
 - Do not print `GITHUB_PROJECTS_TOKEN`, `GITHUB_TOKEN`, or `GH_TOKEN`. Do not write them into the run file, the log, or a pull request body.
 - Do not read or write the retired Google Sheet. `scripts/sheet_sync.py` and `scripts/extraction.py` exit on purpose.
 - Data changes go through a pull request into `master`. Do not push to `master` or `main`. Do not force-push.
-- Do not print `SITE_REPO_TOKEN`. Site inventory pull requests go to `billbrietstout/ai-shared-responsibility`. They do not rewrite the principle catalogs.
+- Do not print `SITE_REPO_TOKEN`. Site inventory pull requests go to `billbrietstout/ai-shared-responsibility`. They do not rewrite the principle catalogs. Commit the HTML pages the site build stamps with the data files. The site checks fail when those pages stay at the old counts.
 
 ## Known traps
 
@@ -93,3 +93,4 @@ python3 scripts/open_site_pr.py --from /tmp/site-inventory
 - Project adds use the same check. Set `GITHUB_PROJECTS_TOKEN` in the environment for GitHub Project 2. The script reads it and does not print it.
 - `jsonschema` is not part of the Python standard library. If the schema check fails on import, run the pip command above.
 - The November 3, 2026 export was pushed straight to `master`. Later data changes use `scripts/open_inventory_pr.py`.
+- `scripts/open_site_pr.py` runs `build/generate_whitepaper_inventory.py` in the site checkout. That build writes `data/whitepaper-inventory.slim.json` and stamps `agentic-ai-security/index.html` and `assess/whitepaper-assessment/index.html`. The publish commits those paths with the data files. On December 8, 2026, site pull request #320 failed `validate-principles` and `verify` because the pages were left at the old counts.

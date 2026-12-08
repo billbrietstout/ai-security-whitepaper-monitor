@@ -226,7 +226,7 @@ python3 scripts/open_inventory_pr.py
 
 ## Site publish
 
-Included papers also land on aisharedresponsibility.com as `/data/whitepapers.json` and `/data/whitepapers.slim.json`. After the export is on `master`, GitHub Actions opens a pull request on `billbrietstout/ai-shared-responsibility`. The workflow needs a repository secret named `SITE_REPO_TOKEN` that can push a branch and open a pull request on that repo.
+Included papers also land on aisharedresponsibility.com as `/data/whitepapers.json` and `/data/whitepapers.slim.json`. After the export is on `master`, GitHub Actions opens a pull request on `billbrietstout/ai-shared-responsibility`. The workflow needs a repository secret named `SITE_REPO_TOKEN` that can push a branch and open a pull request on that repo. The pull request also commits the slim inventory and the inventory counts on `agentic-ai-security/index.html` and `assess/whitepaper-assessment/index.html`. The site build stamps those pages. The site checks fail when the pages stay at the old counts.
 
 To publish by hand:
 
@@ -300,7 +300,7 @@ The site files from `scripts/site_inventory.py` do not copy these fields.
 - `scripts/gh_rate.py` paces GitHub writes, keeps the hourly budget, and retries rate limits. `runs/gh-write-log.json` stores the write times.
 - `scripts/open_inventory_pr.py` commits the export on the current branch and opens a pull request. It does not push `master`.
 - `scripts/site_inventory.py` writes the included-paper JSON files that the site serves.
-- `scripts/open_site_pr.py` copies those files into `billbrietstout/ai-shared-responsibility` and opens a pull request. It needs `SITE_REPO_TOKEN`.
+- `scripts/open_site_pr.py` copies those files into `billbrietstout/ai-shared-responsibility`, commits the pages the site build stamps, and opens a pull request. It needs `SITE_REPO_TOKEN`.
 - `runs/` holds the checkpoint for each weekly pass. `runs/latest.txt` names the date to resume.
 - `AGENTS.md` lists the commands, the rules, and the known traps.
 - `docs/extraction-handoff.md` explains how to extract Axioms, Invariants, Principles, and OpenCRE Topics from a paper into an issue.
