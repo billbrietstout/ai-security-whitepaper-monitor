@@ -5544,7 +5544,10 @@
         "Input Validation",
         "Supply Chain",
         "Log Management"
-      ]
+      ],
+      "source_sha256": "410815680200580613cdd603f553f663b580dd27eb05714d17e38fdbebe05b5e",
+      "source_archived_at": "2026-12-08T06:45:08Z",
+      "source_archive": "https://web.archive.org/web/20261027010814id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/model-context-protocol-security-v2.0.pdf"
     },
     {
       "wp_id": "WP-0051",
@@ -5592,7 +5595,10 @@
         "Cryptography",
         "Data Protection",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "06d834cdba0b0dbe2c68717f209b1bd180e6b4be6aee9ec05be32e669d9fbc46",
+      "source_archived_at": "2026-12-08T06:45:27Z",
+      "source_archive": "https://web.archive.org/web/20261208064510id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/Addendum-MCP-and-PQC.pdf"
     },
     {
       "wp_id": "WP-0052",
@@ -5647,7 +5653,10 @@
         "Data Protection",
         "Log Management",
         "Supply Chain"
-      ]
+      ],
+      "source_sha256": "7ea4057304765a08c0d16bcfd99398c909274d314330e54fc2b073debb0c2e84",
+      "source_archived_at": "2026-12-08T06:45:34Z",
+      "source_archive": "https://web.archive.org/web/20261121081908id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/Zero-Trust-for-AI-Systems.pdf"
     },
     {
       "wp_id": "WP-0053",
@@ -5745,7 +5754,9 @@
         "Supply Chain",
         "Vulnerability Management",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "d973164614ee71c70a673ddda5ad39a1042fa5de786761851226f05ef381a1fb",
+      "source_archived_at": "2026-12-08T06:46:11Z"
     },
     {
       "wp_id": "WP-0056",
@@ -5915,7 +5926,9 @@
         "Access Control",
         "Log Management",
         "Vulnerability Management"
-      ]
+      ],
+      "source_sha256": "47eb8e6e8d79bd98e16ffc5ac699ab1abaebf378a79abb452422fd45c51862c1",
+      "source_archived_at": "2026-12-08T06:47:46Z"
     },
     {
       "wp_id": "WP-0062",
@@ -6560,7 +6573,9 @@
         "Authentication",
         "Access Control",
         "Session Management"
-      ]
+      ],
+      "source_sha256": "4cc7487a45ac8e3c5ee565980409d9f0fdf97d1cd03bc13b6b79fbe7876e7dbe",
+      "source_archived_at": "2026-12-08T06:48:17Z"
     },
     {
       "wp_id": "WP-0088",
@@ -6631,7 +6646,9 @@
         "Incident Response",
         "Log Management",
         "Access Control"
-      ]
+      ],
+      "source_sha256": "b065c4f97a7685658da3b4b47bdeae5ac928e1743d8d0b54cba528f5c53ddb03",
+      "source_archived_at": "2026-12-08T06:48:48Z"
     },
     {
       "wp_id": "WP-0090",
@@ -6724,7 +6741,9 @@
         "Log Management",
         "Threat Modeling",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "58a5219fdb80fbd49d012093b36a05745c17f0af8b4ae3c3e3bc832275cb443b",
+      "source_archived_at": "2026-12-08T06:49:20Z"
     },
     {
       "wp_id": "WP-0093",
@@ -6775,7 +6794,9 @@
         "Log Management",
         "Secrets Management",
         "Threat Modeling"
-      ]
+      ],
+      "source_sha256": "fa917c9de29d91d4fdc78890e4f90f3e0cc340fbe72e3591c9961f58afcf97ed",
+      "source_archived_at": "2026-12-08T06:49:50Z"
     },
     {
       "wp_id": "WP-0094",
@@ -7043,7 +7064,9 @@
         "Log Management",
         "Vulnerability Management",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "bbc1a7dc3e607870bb1eaea79b9ac9fe15439351f2258c4d5e3222108cc73e29",
+      "source_archived_at": "2026-12-08T06:50:28Z"
     },
     {
       "wp_id": "WP-0104",
@@ -7195,7 +7218,9 @@
       ],
       "opencre_topics": [
         "Supply Chain · - Cryptography · - Governance-Risk-Compliance · - Access Control"
-      ]
+      ],
+      "source_sha256": "be648790ad6748feec070259391f2ce8425ec52909ec1d7f99c7856ac64c9d2a",
+      "source_archived_at": "2026-12-08T06:50:45Z"
     },
     {
       "wp_id": "WP-0110",
@@ -7227,7 +7252,9 @@
       ],
       "opencre_topics": [
         "Access Control · - Log Management · - Cryptography · - Session Management · - Supply Chain"
-      ]
+      ],
+      "source_sha256": "6288b4923a197c63432ca973e6df8fe1b746c2af577f297426e035b12cef77f2",
+      "source_archived_at": "2026-12-08T06:51:27Z"
     },
     {
       "wp_id": "WP-0111",
@@ -7259,7 +7286,9 @@
       ],
       "opencre_topics": [
         "Governance-Risk-Compliance · - Threat Modeling · - Vulnerability Management"
-      ]
+      ],
+      "source_sha256": "e46ee5a8cbc13e0b1ccdfde68be5870e29ac2aad6d424a6ff94530f4e8b97312",
+      "source_archived_at": "2026-12-08T06:52:58Z"
     },
     {
       "wp_id": "WP-0112",
@@ -7291,7 +7320,9 @@
       ],
       "opencre_topics": [
         "Input Validation · - Access Control · - Log Management · - Secure Product Design · - Threat Modeling · - Governance-Risk-Compliance"
-      ]
+      ],
+      "source_sha256": "9a7e87b9b239552ab5e545b15dde151fc49164d4eb7304c8483c6dd6edd4a751",
+      "source_archived_at": "2026-12-08T06:53:30Z"
     },
     {
       "wp_id": "WP-0113",
@@ -8339,7 +8370,10 @@
         "Log Management",
         "Vulnerability Management",
         "Supply Chain"
-      ]
+      ],
+      "source_sha256": "235cbec92e2fb1e917addee53c70e6c899ea93300247a1fb3f2a5b9070a4e7c8",
+      "source_archived_at": "2026-12-08T06:53:35Z",
+      "source_archive": "https://web.archive.org/web/20261201203534id_/https://atlas.mitre.org/"
     },
     {
       "wp_id": "WP-0144",
@@ -8458,7 +8492,10 @@
         "Training and Awareness",
         "Secure Product Design",
         "Threat Modeling"
-      ]
+      ],
+      "source_sha256": "a190326ed863124197fa8135de2f14d22d44123df87ea52a5b8bdbca2be80a43",
+      "source_archived_at": "2026-12-08T06:53:41Z",
+      "source_archive": "https://web.archive.org/web/20261119020240id_/https://www.etsi.org/deliver/etsi_ts/104200_104299/104275/01.01.01_60/ts_104275v010101p.pdf"
     },
     {
       "wp_id": "WP-0147",
@@ -8706,7 +8743,9 @@
         "Supply Chain",
         "Input Validation",
         "Log Management"
-      ]
+      ],
+      "source_sha256": "7d177542d57baf97e35eacef777ee807685479766470b06dd272ba63c3cd91e9",
+      "source_archived_at": "2026-12-08T06:54:14Z"
     },
     {
       "wp_id": "WP-0154",
@@ -8817,7 +8856,9 @@
         "Secure Product Design",
         "Log Management",
         "Access Control"
-      ]
+      ],
+      "source_sha256": "1aab12d9b579eb718b0019c7f51ded7baf41e9a4764bf2727dd3dbbf385f6b2f",
+      "source_archived_at": "2026-12-08T06:54:47Z"
     },
     {
       "wp_id": "WP-0156",
@@ -8921,7 +8962,9 @@
         "Supply Chain",
         "Input Validation",
         "Log Management"
-      ]
+      ],
+      "source_sha256": "95914b93080c9808ef16f732d9e6477fd21eca671bba30dea23d9deac752c69f",
+      "source_archived_at": "2026-12-08T06:55:06Z"
     },
     {
       "wp_id": "WP-0159",
@@ -8974,7 +9017,10 @@
         "Access Control",
         "Log Management",
         "Supply Chain"
-      ]
+      ],
+      "source_sha256": "a2be3f0ff4d32c0e9b1d4927666a711a8036c013ae4c10acb7af8649e46a1880",
+      "source_archived_at": "2026-12-08T06:55:12Z",
+      "source_archive": "https://web.archive.org/web/20261006012351id_/https://mlcommons.org/wp-content/uploads/2026/10/ML-Commons-Agent-Privacy-Taxonomy-v01.pdf"
     },
     {
       "wp_id": "WP-0160",
@@ -9027,7 +9073,9 @@
         "Secure Product Design",
         "Log Management",
         "Access Control"
-      ]
+      ],
+      "source_sha256": "1aab12d9b579eb718b0019c7f51ded7baf41e9a4764bf2727dd3dbbf385f6b2f",
+      "source_archived_at": "2026-12-08T06:55:31Z"
     },
     {
       "wp_id": "WP-0161",

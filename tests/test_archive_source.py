@@ -70,6 +70,15 @@ class CaptureUrlTests(unittest.TestCase):
             archive_source.reject_body("https://example.org/paper.pdf", "text/html", b"<html>", 10),
             "response is not a PDF",
         )
+        self.assertEqual(
+            archive_source.reject_body(
+                "https://github.com/org/repo/blob/main/paper.pdf",
+                "text/html",
+                b"<html>",
+                10,
+            ),
+            "",
+        )
         self.assertEqual(archive_source.reject_body("https://example.org/notes", "text/html", b"<html>", 10), "")
 
     def test_a_non_http_url_is_refused_before_a_download(self):

@@ -44,6 +44,13 @@ python3 scripts/archive_source.py WP-0025
 python3 scripts/archive_source.py --batch work/archive-ids.txt
 ```
 
+Confirm filled quotes against the archived sources. This downloads each source and reads PDF text with `pdftotext`. CI does not run it:
+
+```bash
+python3 scripts/check_quotes.py
+python3 scripts/validate_whitepapers.py --check-quotes
+```
+
 File one batch from a screened queue. The default batch size is 25. Use a batch size from 25 to 50. The run file is `runs/<date>.json`. A second invocation resumes that file.
 
 GitHub writes go through `scripts/gh_rate.py`: one request at a time, 1 second apart, 400 writes an hour. A batch of 25 is 50 writes (one issue create and one project add per paper). Exit code 2 means the hourly budget is spent and the run file is saved. Wait until the printed time, then run the same command. For a long backfill, use `--batch-size 50` and repeat after each budget stop. One filing command at a time. `GITHUB_WRITE_DELAY` (minimum 1) and `GITHUB_HOURLY_WRITE_BUDGET` (maximum 450) change the defaults.

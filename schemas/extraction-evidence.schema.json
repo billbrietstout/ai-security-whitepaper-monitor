@@ -65,7 +65,17 @@
         "quote": {
           "type": "string",
           "maxLength": 400,
-          "description": "Short exact words from that page or section. Empty when the source run did not record a quotation."
+          "description": "Short exact words from that page or section. Empty when those words could not be copied."
+        },
+        "quote_status": {
+          "type": "string",
+          "enum": ["not_found_at_locator", "proposed_page"],
+          "description": "Set only when quote is empty. not_found_at_locator means the recorded page or section had no sentence to copy. proposed_page means a different page had one, and quote_note names that page."
+        },
+        "quote_note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Why quote is empty, or the proposed page. Omitted when quote is filled."
         }
       }
     }

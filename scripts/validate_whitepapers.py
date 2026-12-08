@@ -9,6 +9,7 @@ The check fails when:
 - a WP- id is repeated, malformed, or tied to two URLs
 - data/extraction-evidence.json does not match its schema, names an unknown WP- id, or points a bullet index at the wrong claim
 - data/source-archive.json does not match its schema, names an unknown WP- id, or disagrees with the paper fields
+- --check-quotes is set and a filled quote is not in the extracted text of its archived source
 - an id in an earlier export on the base branch has moved to another URL
 - a record points at an issue number that does not exist
 - the file does not match a fresh read of the issues
@@ -19,9 +20,12 @@ Set VALIDATION_BASE_REF to the branch that holds the last accepted export
 history check is skipped and this file becomes the first id registry.
 
   python3 scripts/validate_whitepapers.py --schema-only
+  python3 scripts/validate_whitepapers.py --check-quotes
 
 --schema-only checks the schema and the WP- id rules. It does not call
-GitHub. Install the checker with:
+GitHub. --check-quotes downloads each archived source and checks that every
+filled quote appears in its extracted text. That flag needs network access.
+CI does not pass it. Install the checker with:
 
   python3 -m pip install -r scripts/requirements.txt
 """
@@ -140,6 +144,16 @@ def check_extraction_evidence(document: dict, evidence: dict | None = None) -> l
                 quote = claim.get("quote")
                 if isinstance(locator, str) and isinstance(quote, str) and not locator.strip() and not quote.strip():
                     problems.append(f"extraction evidence: {wp_id} {field}[{index}] needs a locator or a quote")
+                status = claim.get("quote_status")
+                note = claim.get("quote_note")
+                if isinstance(quote, str) and quote.strip() and status:
+                    problems.append(
+                        f"extraction evidence: {wp_id} {field}[{index}] sets quote_status on a filled quote"
+                    )
+                if status == "proposed_page" and (not isinstance(note, str) or "proposed page:" not in note):
+                    problems.append(
+                        f"extraction evidence: {wp_id} {field}[{index}] proposed page needs a note"
+                    )
                 bullet = claim.get("bullet")
                 if not isinstance(bullet, int):
                     continue
@@ -398,6 +412,11 @@ def main() -> None:
         action="store_true",
         help="check the schema and the WP- id rules, and do not call GitHub",
     )
+    parser.add_argument(
+        "--check-quotes",
+        action="store_true",
+        help="download archived sources and confirm each filled quote is in the extracted text. Needs network. CI does not pass this flag.",
+    )
     args = parser.parse_args()
     if not inventory.JSON_PATH.exists():
         raise SystemExit(f"Missing {inventory.JSON_PATH}.")
@@ -405,6 +424,10 @@ def main() -> None:
     problems = check_schema(document) + check_ids(document)
     problems.extend(check_extraction_evidence(document))
     problems.extend(check_source_archive(document))
+    if args.check_quotes and not problems:
+        import check_quotes
+
+        problems.extend(check_quotes.quote_problems())
     if args.schema_only:
         if problems:
             print("\n".join(problems))

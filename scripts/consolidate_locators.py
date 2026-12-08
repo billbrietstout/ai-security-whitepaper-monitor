@@ -194,11 +194,21 @@ def merge_kept(generated: dict, existing: dict | None) -> dict:
             stored = {}
             for claim in previous.get(field) or []:
                 if isinstance(claim, dict):
-                    stored[(claim.get("text"), claim.get("locator"))] = str(claim.get("quote") or "")
+                    stored[(claim.get("text"), claim.get("locator"))] = claim
             for claim in entry[field]:
-                quote = stored.get((claim["text"], claim["locator"])) or ""
+                previous_claim = stored.get((claim["text"], claim["locator"]))
+                if not isinstance(previous_claim, dict):
+                    continue
+                quote = str(previous_claim.get("quote") or "")
                 if quote:
                     claim["quote"] = quote
+                    continue
+                status = previous_claim.get("quote_status")
+                note = previous_claim.get("quote_note")
+                if isinstance(status, str) and status:
+                    claim["quote_status"] = status
+                if isinstance(note, str) and note:
+                    claim["quote_note"] = note
     for wp_id, previous in old_papers.items():
         if wp_id not in generated["papers"] and isinstance(previous, dict):
             generated["papers"][wp_id] = previous

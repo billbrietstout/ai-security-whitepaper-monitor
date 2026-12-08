@@ -77,11 +77,23 @@ class FetchResult:
 
 
 def reject_body(url: str, content_type: str, prefix: bytes, size: int) -> str:
-    """Return an error string when the body is empty or is not the PDF the URL names."""
+    """Return an error string when the body is empty or is not the PDF the URL names.
+
+    A github.com page can end in ``.pdf`` and still be HTML for the file view.
+    That HTML is the inventory URL, so it is archived. Any other HTML body for
+    a PDF URL is refused, because it is usually an error page.
+    """
     if size <= 0:
         return "response was empty"
     path = urlsplit(url).path.lower()
-    expects_pdf = path.endswith(".pdf") or "pdf" in (content_type or "").lower()
+    host = urlsplit(url).netloc.lower()
+    ctype = (content_type or "").lower()
+    if "pdf" in ctype:
+        expects_pdf = True
+    elif path.endswith(".pdf") and "html" in ctype and host.endswith("github.com"):
+        expects_pdf = False
+    else:
+        expects_pdf = path.endswith(".pdf")
     if expects_pdf and not prefix.startswith(b"%PDF"):
         return "response is not a PDF"
     return ""

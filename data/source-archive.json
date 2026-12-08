@@ -7,11 +7,122 @@
       "source_archived_at": "2026-12-08T06:15:19Z",
       "source_archive": "https://web.archive.org/web/20261207053856id_/https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
     },
+    "WP-0050": {
+      "url": "https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/model-context-protocol-security-v2.0.pdf",
+      "source_sha256": "410815680200580613cdd603f553f663b580dd27eb05714d17e38fdbebe05b5e",
+      "source_archived_at": "2026-12-08T06:45:08Z",
+      "source_archive": "https://web.archive.org/web/20261027010814id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/model-context-protocol-security-v2.0.pdf"
+    },
+    "WP-0051": {
+      "url": "https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/Addendum-MCP-and-PQC.pdf",
+      "source_sha256": "06d834cdba0b0dbe2c68717f209b1bd180e6b4be6aee9ec05be32e669d9fbc46",
+      "source_archived_at": "2026-12-08T06:45:27Z",
+      "source_archive": "https://web.archive.org/web/20261208064510id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/Addendum-MCP-and-PQC.pdf"
+    },
+    "WP-0052": {
+      "url": "https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/Zero-Trust-for-AI-Systems.pdf",
+      "source_sha256": "7ea4057304765a08c0d16bcfd99398c909274d314330e54fc2b073debb0c2e84",
+      "source_archived_at": "2026-12-08T06:45:34Z",
+      "source_archive": "https://web.archive.org/web/20261121081908id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/Zero-Trust-for-AI-Systems.pdf"
+    },
+    "WP-0055": {
+      "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/",
+      "source_sha256": "d973164614ee71c70a673ddda5ad39a1042fa5de786761851226f05ef381a1fb",
+      "source_archived_at": "2026-12-08T06:46:11Z"
+    },
+    "WP-0061": {
+      "url": "https://genai.owasp.org/2025/07/14/owasp-gen-ai-incident-exploit-round-up-q225/",
+      "source_sha256": "47eb8e6e8d79bd98e16ffc5ac699ab1abaebf378a79abb452422fd45c51862c1",
+      "source_archived_at": "2026-12-08T06:47:46Z"
+    },
+    "WP-0087": {
+      "url": "https://cloudsecurityalliance.org/articles/shadow-ai-does-not-read-your-org-chart-rethinking-identity-governance-for-autonomous-agents",
+      "source_sha256": "4cc7487a45ac8e3c5ee565980409d9f0fdf97d1cd03bc13b6b79fbe7876e7dbe",
+      "source_archived_at": "2026-12-08T06:48:17Z"
+    },
+    "WP-0089": {
+      "url": "https://cloudsecurityalliance.org/articles/a-framework-for-ai-threat-readiness",
+      "source_sha256": "b065c4f97a7685658da3b4b47bdeae5ac928e1743d8d0b54cba528f5c53ddb03",
+      "source_archived_at": "2026-12-08T06:48:48Z"
+    },
+    "WP-0092": {
+      "url": "https://cloudsecurityalliance.org/articles/lessons-learned-on-securing-multi-agent-systems-nist-agent-security-rfi",
+      "source_sha256": "58a5219fdb80fbd49d012093b36a05745c17f0af8b4ae3c3e3bc832275cb443b",
+      "source_archived_at": "2026-12-08T06:49:20Z"
+    },
+    "WP-0093": {
+      "url": "https://cloudsecurityalliance.org/articles/cloud-security-2026-when-ai-is-the-weapon-and-the-target",
+      "source_sha256": "fa917c9de29d91d4fdc78890e4f90f3e0cc340fbe72e3591c9961f58afcf97ed",
+      "source_archived_at": "2026-12-08T06:49:50Z"
+    },
+    "WP-0103": {
+      "url": "https://www.coalitionforsecureai.org/treat-your-agent-like-an-insider-threat-why-ai-sandboxing-cant-wait/",
+      "source_sha256": "bbc1a7dc3e607870bb1eaea79b9ac9fe15439351f2258c4d5e3222108cc73e29",
+      "source_archived_at": "2026-12-08T06:50:28Z"
+    },
+    "WP-0109": {
+      "url": "https://github.com/cosai-oasis/ws1-supply-chain/blob/main/whitepapers/aimm-artifact-integrity-maturity-model.pdf",
+      "source_sha256": "be648790ad6748feec070259391f2ce8425ec52909ec1d7f99c7856ac64c9d2a",
+      "source_archived_at": "2026-12-08T06:50:45Z"
+    },
+    "WP-0110": {
+      "url": "https://github.com/GenAI-Security-Project/agent-control-standard",
+      "source_sha256": "6288b4923a197c63432ca973e6df8fe1b746c2af577f297426e035b12cef77f2",
+      "source_archived_at": "2026-12-08T06:51:27Z"
+    },
+    "WP-0111": {
+      "url": "https://github.com/GenAI-Security-Project/crosswalk",
+      "source_sha256": "e46ee5a8cbc13e0b1ccdfde68be5870e29ac2aad6d424a6ff94530f4e8b97312",
+      "source_archived_at": "2026-12-08T06:52:58Z"
+    },
+    "WP-0112": {
+      "url": "https://www.sans.org/white-papers/quantifying-agentic-misalignment-multi-agent-systems",
+      "source_sha256": "9a7e87b9b239552ab5e545b15dde151fc49164d4eb7304c8483c6dd6edd4a751",
+      "source_archived_at": "2026-12-08T06:53:30Z"
+    },
+    "WP-0143": {
+      "url": "https://atlas.mitre.org/",
+      "source_sha256": "235cbec92e2fb1e917addee53c70e6c899ea93300247a1fb3f2a5b9070a4e7c8",
+      "source_archived_at": "2026-12-08T06:53:35Z",
+      "source_archive": "https://web.archive.org/web/20261201203534id_/https://atlas.mitre.org/"
+    },
+    "WP-0146": {
+      "url": "https://www.etsi.org/deliver/etsi_ts/104200_104299/104275/01.01.01_60/ts_104275v010101p.pdf",
+      "source_sha256": "a190326ed863124197fa8135de2f14d22d44123df87ea52a5b8bdbca2be80a43",
+      "source_archived_at": "2026-12-08T06:53:41Z",
+      "source_archive": "https://web.archive.org/web/20261119020240id_/https://www.etsi.org/deliver/etsi_ts/104200_104299/104275/01.01.01_60/ts_104275v010101p.pdf"
+    },
+    "WP-0153": {
+      "url": "https://github.com/secure-agentic-framework/saf-mcp",
+      "source_sha256": "7d177542d57baf97e35eacef777ee807685479766470b06dd272ba63c3cd91e9",
+      "source_archived_at": "2026-12-08T06:54:14Z"
+    },
     "WP-0154": {
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf",
       "source_sha256": "e088c8bc75716824dae7c36a987f408364638561d381ed001b5c12254a7b10d8",
       "source_archived_at": "2026-12-08T06:15:19Z",
       "source_archive": "https://web.archive.org/web/20261201154153id_/https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf"
+    },
+    "WP-0155": {
+      "url": "https://www.frontiermodelforum.org/issue-briefs/agents-for-cyber-defense/",
+      "source_sha256": "1aab12d9b579eb718b0019c7f51ded7baf41e9a4764bf2727dd3dbbf385f6b2f",
+      "source_archived_at": "2026-12-08T06:54:47Z"
+    },
+    "WP-0158": {
+      "url": "https://github.com/secure-agentic-framework/saf-mcp",
+      "source_sha256": "95914b93080c9808ef16f732d9e6477fd21eca671bba30dea23d9deac752c69f",
+      "source_archived_at": "2026-12-08T06:55:06Z"
+    },
+    "WP-0159": {
+      "url": "https://mlcommons.org/wp-content/uploads/2026/10/ML-Commons-Agent-Privacy-Taxonomy-v01.pdf",
+      "source_sha256": "a2be3f0ff4d32c0e9b1d4927666a711a8036c013ae4c10acb7af8649e46a1880",
+      "source_archived_at": "2026-12-08T06:55:12Z",
+      "source_archive": "https://web.archive.org/web/20261006012351id_/https://mlcommons.org/wp-content/uploads/2026/10/ML-Commons-Agent-Privacy-Taxonomy-v01.pdf"
+    },
+    "WP-0160": {
+      "url": "https://www.frontiermodelforum.org/issue-briefs/agents-for-cyber-defense/",
+      "source_sha256": "1aab12d9b579eb718b0019c7f51ded7baf41e9a4764bf2727dd3dbbf385f6b2f",
+      "source_archived_at": "2026-12-08T06:55:31Z"
     },
     "WP-0582": {
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",

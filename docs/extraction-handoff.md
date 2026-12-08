@@ -41,7 +41,7 @@ Paywalled standards: take claims only from official public abstracts, previews, 
 3. Take every claim from the document. Do not add claims the document does not make.
 4. Each bullet should name who does what, to which object, under what condition. Prefer concrete verbs: measure, assign, log, block, revoke, attest, map, require.
 
-Record a locator for each axiom, invariant, and principle bullet in `data/extraction-evidence.json`. The issue body stays the bullet text only. For each bullet, store the page or section in `locator` (`p. 12` or a section title) and a short exact quote in `quote`. Set `bullet` to the 0-based index of that bullet. Do not invent a page, a section, or a quote. OpenCRE topics do not get locators.
+Record a locator for each axiom, invariant, and principle bullet in `data/extraction-evidence.json`. The issue body stays the bullet text only. For each bullet, store the page or section in `locator` (`p. 12` or a section title) and a short exact quote in `quote`. Set `bullet` to the 0-based index of that bullet. Do not invent a page, a section, or a quote. If you cannot copy a sentence from that page or section, leave `quote` empty. OpenCRE topics do not get locators.
 
 The file is checked by `scripts/validate_whitepapers.py`. Every WP- id in it must already be in the inventory. When `bullet` is a number, it must match the current inventory bullet.
 

@@ -245,9 +245,15 @@ Each extracted axiom, invariant, and principle can keep a page or section and a 
 
 A paper with no locator is left out of that file. The September 28 and October 3, 2026 runs stored a page or section in `ref` and did not store a separate quote. `scripts/consolidate_locators.py` copies the rows that map to a WP- id. It does not invent locators. A quote already typed into the tracked file is kept.
 
+A quote is copied from the recorded page or section. It is the document's own words. `scripts/fill_quotes.py` reads each archived source and fills a quote only when that place contains a sentence it can copy. When it cannot, it leaves `quote` empty and sets `quote_status` and `quote_note`. A note can name a different page. The locator stays as recorded.
+
+`scripts/check_quotes.py` downloads the archived sources and checks that every filled quote appears in the extracted text. The comparison ignores extra spaces and line-break hyphenation. PDF text is read with `pdftotext`. The check needs network access, so CI does not run it. Pass `--check-quotes` to `scripts/validate_whitepapers.py` to run it with the other checks.
+
 ```bash
 python3 scripts/consolidate_locators.py
 python3 scripts/consolidate_locators.py --write
+python3 scripts/fill_quotes.py --write
+python3 scripts/check_quotes.py
 ```
 
 The writing rules are in [docs/extraction-prompt.md](docs/extraction-prompt.md).
