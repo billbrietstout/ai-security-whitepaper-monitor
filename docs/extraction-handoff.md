@@ -41,7 +41,11 @@ Paywalled standards: take claims only from official public abstracts, previews, 
 3. Take every claim from the document. Do not add claims the document does not make.
 4. Each bullet should name who does what, to which object, under what condition. Prefer concrete verbs: measure, assign, log, block, revoke, attest, map, require.
 
-Keep a short locator for each bullet while you draft (`p. 12`, a section title, or a short quote). Locators help you check your work. They do not go into the issue body. If you need to keep them for later review, write them next to the bullets in a local file under `work/` (gitignored). Older sheet runs stored locators in `data/extraction-evidence-YYYY-MM-DD.json`.
+Record a locator for each axiom, invariant, and principle bullet in `data/extraction-evidence.json`. The issue body stays the bullet text only. For each bullet, store the page or section in `locator` (`p. 12` or a section title) and a short exact quote in `quote`. Set `bullet` to the 0-based index of that bullet. Do not invent a page, a section, or a quote. If you cannot copy a sentence from that page or section, leave `quote` empty. OpenCRE topics do not get locators.
+
+The file is checked by `scripts/validate_whitepapers.py`. Every WP- id in it must already be in the inventory. When `bullet` is a number, it must match the current inventory bullet.
+
+Older sheet runs stored a `ref` and no separate quote in `data/extraction-evidence-2026-09-28.json` and `data/extraction-evidence-2026-10-03.json`. Those locators were copied into `data/extraction-evidence.json`. A quote on those papers is empty until someone fills it from the page. `scripts/consolidate_locators.py` refreshes that copy and keeps a quote that is already filled in. A local draft under `work/` can still hold `ref` while you write. Copy it into the tracked file before you open the pull request.
 
 ## How the four fields differ
 
@@ -102,7 +106,7 @@ Do not invent a principle that the paper never recommends. Do not promote a topi
 - Axioms contain no must, never, or shall.
 - Every Principle has a colon after its name.
 
-The old sheet apply step enforced those checks in code. On issues, you enforce them by hand before you save the edit. When you draft in `work/extraction/results.json` style first, keep the same shape as [extraction-prompt.md](extraction-prompt.md) and check the counts and banned words yourself.
+The old sheet apply step enforced those checks in code. On issues, you enforce them by hand before you save the edit. When you draft in `work/extraction/results.json` first, use the same fields as [extraction-prompt.md](extraction-prompt.md) and check the counts and banned words yourself.
 
 ## Put the result on the issue
 
@@ -123,7 +127,7 @@ Replace `_Not filled yet._` under each heading with real bullets. Example:
 - Supply Chain
 ```
 
-Do not put page refs in the issue body. Do not change `**Source:**` or `**Link:**` unless the paper URL itself changed. Do not close or delete an issue from a script. After the issue edit, rebuild the export on a branch and open a pull request:
+Do not put page refs in the issue body. Record them in `data/extraction-evidence.json` instead. Do not change `**Source:**` or `**Link:**` unless the paper URL itself changed. Do not close or delete an issue from a script. After the issue edit, rebuild the export on a branch and open a pull request:
 
 ```bash
 git checkout -b extract/wp-NNNN
@@ -171,9 +175,12 @@ A new issue may ship with empty extraction sections. That is allowed. Fill them 
 
 ## Related files
 
-- [extraction-prompt.md](extraction-prompt.md): full definitions, banned-word list, and the old JSON draft format.
+- [extraction-prompt.md](extraction-prompt.md): full definitions, banned-word list, the locator file, and the old JSON draft format.
 - [README.md](../README.md): issue format, include rules, weekly pass, export and PR steps.
 - [AGENTS.md](../AGENTS.md): short command list and traps.
+- `data/extraction-evidence.json`: page or section and quote for each extracted bullet, keyed by WP- id.
+- `schemas/extraction-evidence.schema.json`: contract for that file.
 - `scripts/inventory.py`: parses the four `###` sections into the export.
 - `scripts/filing.py`: writes the `_Not filled yet._` placeholders on new issues.
+- `scripts/consolidate_locators.py`: copies locators from the dated evidence files. It does not invent any.
 - `schemas/whitepapers.schema.json`: each paper must have the four arrays (empty arrays are valid). The second array is `invariants`.

@@ -4,6 +4,10 @@
 The Google Sheet was retired on 2026-10-31. This script does not call the
 sheet. The live inventory is GitHub issues. See README.md.
 
+The tracked locators live in data/extraction-evidence.json. This command
+still writes data/extraction-evidence-<date>.json from a local refresh
+folder. It does not update the tracked file.
+
 Turn refresh-run extraction results into Google Sheets paste files.
 
   python3 scripts/results-to-paste.py work/refresh-2026-10-03 --date 2026-10-03 --mosaic-start 107

@@ -7,6 +7,9 @@ The check fails when:
 
 - the file does not match schemas/whitepapers.schema.json
 - a WP- id is repeated, malformed, or tied to two URLs
+- data/extraction-evidence.json does not match its schema, names an unknown WP- id, or points a bullet index at the wrong claim
+- data/source-archive.json does not match its schema, names an unknown WP- id, or disagrees with the paper fields
+- --check-quotes is set and a filled quote is not in the extracted text of its archived source
 - an id in an earlier export on the base branch has moved to another URL
 - a record points at an issue number that does not exist
 - the file does not match a fresh read of the issues
@@ -17,9 +20,12 @@ Set VALIDATION_BASE_REF to the branch that holds the last accepted export
 history check is skipped and this file becomes the first id registry.
 
   python3 scripts/validate_whitepapers.py --schema-only
+  python3 scripts/validate_whitepapers.py --check-quotes
 
 --schema-only checks the schema and the WP- id rules. It does not call
-GitHub. Install the checker with:
+GitHub. --check-quotes downloads each archived source and checks that every
+filled quote appears in its extracted text. That flag needs network access.
+CI does not pass it. Install the checker with:
 
   python3 -m pip install -r scripts/requirements.txt
 """
@@ -29,6 +35,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -39,6 +46,10 @@ import inventory  # noqa: E402
 
 ROOT = inventory.ROOT
 SCHEMA_PATH = ROOT / "schemas" / "whitepapers.schema.json"
+EVIDENCE_PATH = ROOT / "data" / "extraction-evidence.json"
+EVIDENCE_SCHEMA_PATH = ROOT / "schemas" / "extraction-evidence.schema.json"
+ARCHIVE_SCHEMA_PATH = ROOT / "schemas" / "source-archive.schema.json"
+CLAIM_FIELDS = ("axioms", "invariants", "principles")
 MISSING_JSONSCHEMA = (
     "jsonschema is not installed. "
     "Run: python3 -m pip install -r scripts/requirements.txt"
@@ -49,17 +60,172 @@ def load_schema() -> dict:
     return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 
-def check_schema(document: dict) -> list[str]:
+def schema_problems(document: dict, schema: dict, label: str) -> list[str]:
     try:
         from jsonschema import Draft202012Validator
     except ImportError:
         raise SystemExit(MISSING_JSONSCHEMA) from None
 
-    validator = Draft202012Validator(load_schema())
+    validator = Draft202012Validator(schema)
     problems = []
     for error in sorted(validator.iter_errors(document), key=lambda item: list(item.path)):
         location = "/".join(str(part) for part in error.path) or "(file)"
-        problems.append(f"schema: {location}: {error.message}")
+        problems.append(f"{label}: {location}: {error.message}")
+    return problems
+
+
+def check_schema(document: dict) -> list[str]:
+    return schema_problems(document, load_schema(), "schema")
+
+
+def _load_object(path: Path, label: str) -> tuple[dict | None, list[str]]:
+    rel = path.relative_to(ROOT)
+    if not path.exists():
+        return None, [f"{label}: missing {rel}"]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None, [f"{label}: {rel} is not valid JSON"]
+    if not isinstance(data, dict):
+        return None, [f"{label}: {rel} must be a JSON object"]
+    return data, []
+
+
+def _same_text(left: str, right: str) -> bool:
+    return re.sub(r"\s+", " ", left.strip()) == re.sub(r"\s+", " ", right.strip())
+
+
+def check_extraction_evidence(document: dict, evidence: dict | None = None) -> list[str]:
+    """Check locator structure, WP- ids, and bullet indexes.
+
+    When bullet is an integer, that index must exist on the current paper and
+    the stored claim text must match that bullet. A null bullet is allowed.
+    A claim needs a locator or a quote.
+    """
+    if evidence is None:
+        evidence, problems = _load_object(EVIDENCE_PATH, "extraction evidence")
+        if evidence is None:
+            return problems
+    else:
+        problems = []
+    schema = json.loads(EVIDENCE_SCHEMA_PATH.read_text(encoding="utf-8"))
+    problems.extend(schema_problems(evidence, schema, "extraction evidence"))
+    entries = evidence.get("papers")
+    if not isinstance(entries, dict):
+        return problems
+    papers = {
+        paper["wp_id"]: paper
+        for paper in document.get("papers", [])
+        if isinstance(paper, dict) and isinstance(paper.get("wp_id"), str)
+    }
+    registry = {
+        entry["wp_id"]
+        for entry in document.get("id_registry", [])
+        if isinstance(entry, dict) and isinstance(entry.get("wp_id"), str)
+    }
+    for wp_id, entry in entries.items():
+        if wp_id not in registry:
+            problems.append(f"extraction evidence: {wp_id} is not in the inventory")
+            continue
+        if not isinstance(entry, dict):
+            continue
+        paper = papers.get(wp_id)
+        claim_count = 0
+        for field in CLAIM_FIELDS:
+            claims = entry.get(field)
+            if not isinstance(claims, list):
+                continue
+            claim_count += len(claims)
+            bullets = list(paper.get(field) or []) if paper is not None else []
+            for index, claim in enumerate(claims):
+                if not isinstance(claim, dict):
+                    continue
+                locator = claim.get("locator")
+                quote = claim.get("quote")
+                if isinstance(locator, str) and isinstance(quote, str) and not locator.strip() and not quote.strip():
+                    problems.append(f"extraction evidence: {wp_id} {field}[{index}] needs a locator or a quote")
+                status = claim.get("quote_status")
+                note = claim.get("quote_note")
+                if isinstance(quote, str) and quote.strip() and status:
+                    problems.append(
+                        f"extraction evidence: {wp_id} {field}[{index}] sets quote_status on a filled quote"
+                    )
+                if status == "proposed_page" and (not isinstance(note, str) or "proposed page:" not in note):
+                    problems.append(
+                        f"extraction evidence: {wp_id} {field}[{index}] proposed page needs a note"
+                    )
+                bullet = claim.get("bullet")
+                if not isinstance(bullet, int):
+                    continue
+                if paper is None:
+                    problems.append(f"extraction evidence: {wp_id} sets a bullet index and has no current paper")
+                    continue
+                if bullet >= len(bullets):
+                    problems.append(
+                        f"extraction evidence: {wp_id} {field}[{index}] bullet {bullet} is outside the current list"
+                    )
+                    continue
+                text = claim.get("text")
+                if isinstance(text, str) and not _same_text(text, str(bullets[bullet])):
+                    problems.append(
+                        f"extraction evidence: {wp_id} {field} bullet {bullet} does not match the current inventory bullet"
+                    )
+        if claim_count == 0:
+            problems.append(f"extraction evidence: {wp_id} has no locators")
+    return problems
+
+
+def check_source_archive(document: dict, archive: dict | None = None) -> list[str]:
+    """Check archive structure, WP- ids, and that the paper fields match the record."""
+    if archive is None:
+        archive, problems = _load_object(inventory.SOURCE_ARCHIVE_PATH, "source archive")
+        if archive is None:
+            return problems
+    else:
+        problems = []
+    schema = json.loads(ARCHIVE_SCHEMA_PATH.read_text(encoding="utf-8"))
+    problems.extend(schema_problems(archive, schema, "source archive"))
+    records = archive.get("papers")
+    if not isinstance(records, dict):
+        return problems
+    registry = {
+        entry["wp_id"]: entry
+        for entry in document.get("id_registry", [])
+        if isinstance(entry, dict) and isinstance(entry.get("wp_id"), str)
+    }
+    papers = {
+        paper["wp_id"]: paper
+        for paper in document.get("papers", [])
+        if isinstance(paper, dict) and isinstance(paper.get("wp_id"), str)
+    }
+    for wp_id, record in records.items():
+        entry = registry.get(wp_id)
+        if entry is None:
+            problems.append(f"source archive: {wp_id} is not in the inventory")
+            continue
+        if not isinstance(record, dict):
+            continue
+        url = record.get("url")
+        if isinstance(url, str) and inventory.normalize_url(url) != entry.get("url"):
+            problems.append(f"source archive: {wp_id} URL does not match the inventory")
+        paper = papers.get(wp_id)
+        if paper is None:
+            continue
+        for key in inventory.ARCHIVE_FIELDS:
+            recorded = record.get(key) or ""
+            exported = paper.get(key) or ""
+            if recorded != exported:
+                problems.append(f"source archive: {wp_id} {key} does not match the inventory")
+    for paper in document.get("papers", []):
+        if not isinstance(paper, dict):
+            continue
+        wp_id = paper.get("wp_id")
+        sha = paper.get("source_sha256") or ""
+        when = paper.get("source_archived_at") or ""
+        if bool(sha) != bool(when):
+            problems.append(f"source archive: {wp_id} needs both source_sha256 and source_archived_at")
+        if any(paper.get(key) for key in inventory.ARCHIVE_FIELDS) and wp_id not in records:
+            problems.append(f"source archive: {wp_id} has archive fields and no archive record")
     return problems
 
 
@@ -246,16 +412,34 @@ def main() -> None:
         action="store_true",
         help="check the schema and the WP- id rules, and do not call GitHub",
     )
+    parser.add_argument(
+        "--check-quotes",
+        action="store_true",
+        help="download archived sources and confirm each filled quote is in the extracted text. Needs network. CI does not pass this flag.",
+    )
     args = parser.parse_args()
     if not inventory.JSON_PATH.exists():
         raise SystemExit(f"Missing {inventory.JSON_PATH}.")
     document = json.loads(inventory.JSON_PATH.read_text(encoding="utf-8"))
     problems = check_schema(document) + check_ids(document)
+    problems.extend(check_extraction_evidence(document))
+    problems.extend(check_source_archive(document))
+    if args.check_quotes and not problems:
+        import check_quotes
+
+        problems.extend(check_quotes.quote_problems())
     if args.schema_only:
         if problems:
             print("\n".join(problems))
             raise SystemExit(1)
-        print(f"validate-whitepapers: schema ok ({len(document['papers'])} papers)")
+        evidence, _ = _load_object(EVIDENCE_PATH, "extraction evidence")
+        archive, _ = _load_object(inventory.SOURCE_ARCHIVE_PATH, "source archive")
+        locator_count = len(evidence.get("papers", {})) if isinstance(evidence, dict) else 0
+        archive_count = len(archive.get("papers", {})) if isinstance(archive, dict) else 0
+        print(
+            "validate-whitepapers: schema ok "
+            f"({len(document['papers'])} papers, {locator_count} with locators, {archive_count} archived sources)"
+        )
         return
     if problems:
         print("\n".join(problems))
@@ -286,12 +470,18 @@ def main() -> None:
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)
-    print(f"validate-whitepapers: ok ({len(document['papers'])} papers, {len(issues)} issues)")
+    evidence, _ = _load_object(EVIDENCE_PATH, "extraction evidence")
+    archive, _ = _load_object(inventory.SOURCE_ARCHIVE_PATH, "source archive")
+    locator_count = len(evidence.get("papers", {})) if isinstance(evidence, dict) else 0
+    archive_count = len(archive.get("papers", {})) if isinstance(archive, dict) else 0
+    print(
+        "validate-whitepapers: ok "
+        f"({len(document['papers'])} papers, {len(issues)} issues, "
+        f"{locator_count} with locators, {archive_count} archived sources)"
+    )
 
 
 def re_fullmatch_ref(ref: str) -> bool:
-    import re
-
     return bool(re.fullmatch(r"[A-Za-z0-9._/-]+", ref)) and ".." not in ref and not ref.startswith("-")
 
 

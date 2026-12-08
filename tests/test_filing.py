@@ -761,7 +761,13 @@ class PullRequestGuardTests(unittest.TestCase):
         self.assertIn("--", command)
         self.assertEqual(
             command[command.index("--") + 1 :],
-            ["data/whitepapers.json", "data/whitepapers.csv", "runs"],
+            [
+                "data/whitepapers.json",
+                "data/whitepapers.csv",
+                "data/extraction-evidence.json",
+                "data/source-archive.json",
+                "runs",
+            ],
         )
 
 

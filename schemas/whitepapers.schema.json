@@ -111,6 +111,21 @@
         "title": { "type": "string", "minLength": 1 },
         "source_org": { "type": "string", "minLength": 1 },
         "url": { "type": "string", "pattern": "^https?://\\S+$" },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex of the bytes fetched from url. Absent until scripts/archive_source.py records them. The source file is not stored in this repo."
+        },
+        "source_archived_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time of the fetch that produced source_sha256. A later run leaves this time in place when the hash still matches."
+        },
+        "source_archive": {
+          "type": "string",
+          "pattern": "^https://web\\.archive\\.org/web/[0-9]{14}id_/https?://\\S+$",
+          "description": "Wayback Machine capture of the original bytes. Present only when that capture hashes to source_sha256. The id_ form returns the original file."
+        },
         "date_published": { "type": "string" },
         "category": { "type": "string" },
         "file_type": { "type": "string" },

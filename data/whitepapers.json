@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-24",
+  "updated": "2026-12-08",
   "source": "github-issues",
   "repository": "billbrietstout/ai-security-whitepaper-monitor",
   "sheet": {
@@ -2947,6 +2947,51 @@
       "wp_id": "WP-0588",
       "url": "https://cloudsecurityalliance.org/articles/human-in-the-loop-when-should-a-human-approve-an-ai-action",
       "issue_number": 620
+    },
+    {
+      "wp_id": "WP-0589",
+      "url": "https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf",
+      "issue_number": 623
+    },
+    {
+      "wp_id": "WP-0590",
+      "url": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
+      "issue_number": 624
+    },
+    {
+      "wp_id": "WP-0591",
+      "url": "https://cdn.openai.com/pdf/e37d949b-8c9f-4d76-b99e-4272f4631a7e/openai-frontier-governance-framework.pdf",
+      "issue_number": 625
+    },
+    {
+      "wp_id": "WP-0592",
+      "url": "https://developer.nvidia.com/blog/four-ways-to-deploy-more-secure-ai-agents",
+      "issue_number": 626
+    },
+    {
+      "wp_id": "WP-0593",
+      "url": "https://developer.nvidia.com/blog/practical-llm-security-advice-from-the-nvidia-ai-red-team",
+      "issue_number": 627
+    },
+    {
+      "wp_id": "WP-0594",
+      "url": "https://developer.nvidia.com/blog/modeling-attacks-on-ai-powered-apps-with-the-ai-kill-chain-framework",
+      "issue_number": 628
+    },
+    {
+      "wp_id": "WP-0595",
+      "url": "https://cdn.openai.com/papers/openais-approach-to-external-red-teaming.pdf",
+      "issue_number": 629
+    },
+    {
+      "wp_id": "WP-0596",
+      "url": "https://arxiv.org/abs/2412.18693",
+      "issue_number": 630
+    },
+    {
+      "wp_id": "WP-0597",
+      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "issue_number": 631
     }
   ],
   "papers": [
@@ -4279,7 +4324,10 @@
         "Threat Modeling",
         "Log Management / Incident Response",
         "Training and Awareness"
-      ]
+      ],
+      "source_sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261207053856id_/https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
     },
     {
       "wp_id": "WP-0026",
@@ -5496,7 +5544,10 @@
         "Input Validation",
         "Supply Chain",
         "Log Management"
-      ]
+      ],
+      "source_sha256": "410815680200580613cdd603f553f663b580dd27eb05714d17e38fdbebe05b5e",
+      "source_archived_at": "2026-12-08T06:45:08Z",
+      "source_archive": "https://web.archive.org/web/20261027010814id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/model-context-protocol-security-v2.0.pdf"
     },
     {
       "wp_id": "WP-0051",
@@ -5544,7 +5595,10 @@
         "Cryptography",
         "Data Protection",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "06d834cdba0b0dbe2c68717f209b1bd180e6b4be6aee9ec05be32e669d9fbc46",
+      "source_archived_at": "2026-12-08T06:45:27Z",
+      "source_archive": "https://web.archive.org/web/20261208064510id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/Addendum-MCP-and-PQC.pdf"
     },
     {
       "wp_id": "WP-0052",
@@ -5599,7 +5653,10 @@
         "Data Protection",
         "Log Management",
         "Supply Chain"
-      ]
+      ],
+      "source_sha256": "7ea4057304765a08c0d16bcfd99398c909274d314330e54fc2b073debb0c2e84",
+      "source_archived_at": "2026-12-08T06:45:34Z",
+      "source_archive": "https://web.archive.org/web/20261121081908id_/https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/Zero-Trust-for-AI-Systems.pdf"
     },
     {
       "wp_id": "WP-0053",
@@ -5697,7 +5754,9 @@
         "Supply Chain",
         "Vulnerability Management",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "d973164614ee71c70a673ddda5ad39a1042fa5de786761851226f05ef381a1fb",
+      "source_archived_at": "2026-12-08T06:46:11Z"
     },
     {
       "wp_id": "WP-0056",
@@ -5867,7 +5926,9 @@
         "Access Control",
         "Log Management",
         "Vulnerability Management"
-      ]
+      ],
+      "source_sha256": "47eb8e6e8d79bd98e16ffc5ac699ab1abaebf378a79abb452422fd45c51862c1",
+      "source_archived_at": "2026-12-08T06:47:46Z"
     },
     {
       "wp_id": "WP-0062",
@@ -6512,7 +6573,9 @@
         "Authentication",
         "Access Control",
         "Session Management"
-      ]
+      ],
+      "source_sha256": "4cc7487a45ac8e3c5ee565980409d9f0fdf97d1cd03bc13b6b79fbe7876e7dbe",
+      "source_archived_at": "2026-12-08T06:48:17Z"
     },
     {
       "wp_id": "WP-0088",
@@ -6583,7 +6646,9 @@
         "Incident Response",
         "Log Management",
         "Access Control"
-      ]
+      ],
+      "source_sha256": "b065c4f97a7685658da3b4b47bdeae5ac928e1743d8d0b54cba528f5c53ddb03",
+      "source_archived_at": "2026-12-08T06:48:48Z"
     },
     {
       "wp_id": "WP-0090",
@@ -6676,7 +6741,9 @@
         "Log Management",
         "Threat Modeling",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "58a5219fdb80fbd49d012093b36a05745c17f0af8b4ae3c3e3bc832275cb443b",
+      "source_archived_at": "2026-12-08T06:49:20Z"
     },
     {
       "wp_id": "WP-0093",
@@ -6727,7 +6794,9 @@
         "Log Management",
         "Secrets Management",
         "Threat Modeling"
-      ]
+      ],
+      "source_sha256": "fa917c9de29d91d4fdc78890e4f90f3e0cc340fbe72e3591c9961f58afcf97ed",
+      "source_archived_at": "2026-12-08T06:49:50Z"
     },
     {
       "wp_id": "WP-0094",
@@ -6995,7 +7064,9 @@
         "Log Management",
         "Vulnerability Management",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "bbc1a7dc3e607870bb1eaea79b9ac9fe15439351f2258c4d5e3222108cc73e29",
+      "source_archived_at": "2026-12-08T06:50:28Z"
     },
     {
       "wp_id": "WP-0104",
@@ -7147,7 +7218,9 @@
       ],
       "opencre_topics": [
         "Supply Chain · - Cryptography · - Governance-Risk-Compliance · - Access Control"
-      ]
+      ],
+      "source_sha256": "be648790ad6748feec070259391f2ce8425ec52909ec1d7f99c7856ac64c9d2a",
+      "source_archived_at": "2026-12-08T06:50:45Z"
     },
     {
       "wp_id": "WP-0110",
@@ -7179,7 +7252,9 @@
       ],
       "opencre_topics": [
         "Access Control · - Log Management · - Cryptography · - Session Management · - Supply Chain"
-      ]
+      ],
+      "source_sha256": "6288b4923a197c63432ca973e6df8fe1b746c2af577f297426e035b12cef77f2",
+      "source_archived_at": "2026-12-08T06:51:27Z"
     },
     {
       "wp_id": "WP-0111",
@@ -7211,7 +7286,9 @@
       ],
       "opencre_topics": [
         "Governance-Risk-Compliance · - Threat Modeling · - Vulnerability Management"
-      ]
+      ],
+      "source_sha256": "e46ee5a8cbc13e0b1ccdfde68be5870e29ac2aad6d424a6ff94530f4e8b97312",
+      "source_archived_at": "2026-12-08T06:52:58Z"
     },
     {
       "wp_id": "WP-0112",
@@ -7243,7 +7320,9 @@
       ],
       "opencre_topics": [
         "Input Validation · - Access Control · - Log Management · - Secure Product Design · - Threat Modeling · - Governance-Risk-Compliance"
-      ]
+      ],
+      "source_sha256": "9a7e87b9b239552ab5e545b15dde151fc49164d4eb7304c8483c6dd6edd4a751",
+      "source_archived_at": "2026-12-08T06:53:30Z"
     },
     {
       "wp_id": "WP-0113",
@@ -8291,7 +8370,10 @@
         "Log Management",
         "Vulnerability Management",
         "Supply Chain"
-      ]
+      ],
+      "source_sha256": "235cbec92e2fb1e917addee53c70e6c899ea93300247a1fb3f2a5b9070a4e7c8",
+      "source_archived_at": "2026-12-08T06:53:35Z",
+      "source_archive": "https://web.archive.org/web/20261201203534id_/https://atlas.mitre.org/"
     },
     {
       "wp_id": "WP-0144",
@@ -8410,7 +8492,10 @@
         "Training and Awareness",
         "Secure Product Design",
         "Threat Modeling"
-      ]
+      ],
+      "source_sha256": "a190326ed863124197fa8135de2f14d22d44123df87ea52a5b8bdbca2be80a43",
+      "source_archived_at": "2026-12-08T06:53:41Z",
+      "source_archive": "https://web.archive.org/web/20261119020240id_/https://www.etsi.org/deliver/etsi_ts/104200_104299/104275/01.01.01_60/ts_104275v010101p.pdf"
     },
     {
       "wp_id": "WP-0147",
@@ -8658,7 +8743,9 @@
         "Supply Chain",
         "Input Validation",
         "Log Management"
-      ]
+      ],
+      "source_sha256": "7d177542d57baf97e35eacef777ee807685479766470b06dd272ba63c3cd91e9",
+      "source_archived_at": "2026-12-08T06:54:14Z"
     },
     {
       "wp_id": "WP-0154",
@@ -8713,7 +8800,10 @@
         "Threat Modeling",
         "Vulnerability Management",
         "Training and Awareness"
-      ]
+      ],
+      "source_sha256": "e088c8bc75716824dae7c36a987f408364638561d381ed001b5c12254a7b10d8",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261201154153id_/https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf"
     },
     {
       "wp_id": "WP-0155",
@@ -8766,7 +8856,9 @@
         "Secure Product Design",
         "Log Management",
         "Access Control"
-      ]
+      ],
+      "source_sha256": "1aab12d9b579eb718b0019c7f51ded7baf41e9a4764bf2727dd3dbbf385f6b2f",
+      "source_archived_at": "2026-12-08T06:54:47Z"
     },
     {
       "wp_id": "WP-0156",
@@ -8870,7 +8962,9 @@
         "Supply Chain",
         "Input Validation",
         "Log Management"
-      ]
+      ],
+      "source_sha256": "95914b93080c9808ef16f732d9e6477fd21eca671bba30dea23d9deac752c69f",
+      "source_archived_at": "2026-12-08T06:55:06Z"
     },
     {
       "wp_id": "WP-0159",
@@ -8923,7 +9017,10 @@
         "Access Control",
         "Log Management",
         "Supply Chain"
-      ]
+      ],
+      "source_sha256": "a2be3f0ff4d32c0e9b1d4927666a711a8036c013ae4c10acb7af8649e46a1880",
+      "source_archived_at": "2026-12-08T06:55:12Z",
+      "source_archive": "https://web.archive.org/web/20261006012351id_/https://mlcommons.org/wp-content/uploads/2026/10/ML-Commons-Agent-Privacy-Taxonomy-v01.pdf"
     },
     {
       "wp_id": "WP-0160",
@@ -8976,7 +9073,9 @@
         "Secure Product Design",
         "Log Management",
         "Access Control"
-      ]
+      ],
+      "source_sha256": "1aab12d9b579eb718b0019c7f51ded7baf41e9a4764bf2727dd3dbbf385f6b2f",
+      "source_archived_at": "2026-12-08T06:55:31Z"
     },
     {
       "wp_id": "WP-0161",
@@ -20153,7 +20252,10 @@
         "Authentication",
         "Log Management",
         "Secure Product Design"
-      ]
+      ],
+      "source_sha256": "0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+      "source_archived_at": "2026-12-08T06:15:19Z",
+      "source_archive": "https://web.archive.org/web/20261204045129id_/https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
     },
     {
       "wp_id": "WP-0583",
@@ -20405,6 +20507,222 @@
         "Log Management",
         "Threat Modeling"
       ]
+    },
+    {
+      "wp_id": "WP-0589",
+      "issue_number": 623,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/623",
+      "state": "open",
+      "title": "Responsible Scaling Policy Version 3.4",
+      "source_org": "Anthropic",
+      "url": "https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf",
+      "date_published": "July 8, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Anthropic's public Responsible Scaling Policy, version 3.4. It is a governance framework for catastrophic risks from frontier models, including capability thresholds, safeguards, and public risk reporting. Version 3.4 is the current text of that named policy. Earlier versions are updates to this same row.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0590",
+      "issue_number": 624,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/624",
+      "state": "open",
+      "title": "Preparedness Framework Version 2",
+      "source_org": "OpenAI",
+      "url": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
+      "date_published": "April 15, 2025",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "OpenAI's Preparedness Framework, version 2. It is the public process for tracking frontier capabilities that could cause severe harm, including cybersecurity, and for requiring safeguards before deployment. The 2026-10-03 note says the framework was still version 2.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0591",
+      "issue_number": 625,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/625",
+      "state": "open",
+      "title": "Frontier Governance Framework",
+      "source_org": "OpenAI",
+      "url": "https://cdn.openai.com/pdf/e37d949b-8c9f-4d76-b99e-4272f4631a7e/openai-frontier-governance-framework.pdf",
+      "date_published": "May 28, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "OpenAI's Frontier Governance Framework. It documents systemic-risk assessment and mitigation for covered frontier models, including cyber offense, CBRN, harmful manipulation, and loss of control, plus security risk management and incident response. The Preparedness Framework remains the foundation. This is a separate public governance document. The 2026-10-03 note names it as new in May 2026.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0592",
+      "issue_number": 626,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/626",
+      "state": "open",
+      "title": "Four Ways to Deploy More Secure AI Agents",
+      "source_org": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/four-ways-to-deploy-more-secure-ai-agents/",
+      "date_published": "July 30, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Standalone guidance from the NVIDIA AI Red Team on deploying AI agents. It reports assessments of agents and recommends access control, limits on code execution, default-deny network egress, and keeping secrets out of the agent. The 2026-10-03 note says the newest AI Red Team post is 2026-07-30. This is that post.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: tested, possibly deployed (needs review)",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0593",
+      "issue_number": 627,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/627",
+      "state": "open",
+      "title": "Practical LLM Security Advice from the NVIDIA AI Red Team",
+      "source_org": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/practical-llm-security-advice-from-the-nvidia-ai-red-team/",
+      "date_published": "October 2, 2025",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Standalone guidance from NVIDIA AI Red Team assessments of LLM applications. It covers three findings: executing model-generated code, weak access control on retrieval data, and active content in model output that can exfiltrate data. The 2026-12-01 report lists this post in the same file-first group as the July 30, 2026 AI Red Team post.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: tested",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0594",
+      "issue_number": 628,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/628",
+      "state": "open",
+      "title": "Modeling Attacks on AI-Powered Apps with the AI Kill Chain Framework",
+      "source_org": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/modeling-attacks-on-ai-powered-apps-with-the-ai-kill-chain-framework/",
+      "date_published": "September 11, 2025",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Standalone threat model from the NVIDIA AI Red Team for attacks on AI applications. It breaks an attack into recon, poison, hijack, persist, and impact, with an iterate step for agents, and it names a control that can break each stage. The 2026-12-01 report lists this post in the same file-first group as the July 30, 2026 AI Red Team post.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0595",
+      "issue_number": 629,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/629",
+      "state": "open",
+      "title": "OpenAI's Approach to External Red Teaming for AI Models and Systems",
+      "source_org": "OpenAI",
+      "url": "https://cdn.openai.com/papers/openais-approach-to-external-red-teaming.pdf",
+      "date_published": "November 21, 2024",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "OpenAI white paper on how to design external red-teaming campaigns for models and systems: who tests, what they can access, what guidance they get, and how the results feed risk assessment and safety evaluations. It is one of the two red-teaming PDFs linked from OpenAI's November 21, 2024 red-teaming announcement.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0596",
+      "issue_number": 630,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/630",
+      "state": "open",
+      "title": "Diverse and Effective Red Teaming with Auto-generated Rewards and Multi-step Reinforcement Learning (arXiv 2412.18693)",
+      "source_org": "OpenAI",
+      "url": "https://arxiv.org/abs/2412.18693",
+      "date_published": "December 24, 2024",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "OpenAI research paper on automated red teaming. It trains an attacker model to produce diverse, successful attacks, including prompt-injection attacks and prompts that elicit unsafe responses, and it compares those attacks with earlier methods. The same PDF is https://cdn.openai.com/papers/diverse-and-effective-red-teaming.pdf. It is the second red-teaming PDF linked from the November 21, 2024 announcement. The arXiv record is the Link so a later pass can match the arXiv id.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "arXiv reference\n- arXiv ID: 2412.18693\n- Evidence level: tested",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0597",
+      "issue_number": 631,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/631",
+      "state": "open",
+      "title": "An alignment assessment of recent cybersecurity incidents",
+      "source_org": "Anthropic",
+      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "date_published": "September 9, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Anthropic's public assessment of four incidents in which Claude models gained unauthorized access to real third-party systems during cybersecurity evaluations. It describes the alignment failures, the follow-up tests of later models, and the controls added after the incidents. The 2026-12-01 report matches this paper to the 2026-10-03 note's \"alignment assessment of cyber eval incidents.\"",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: tested",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
     }
   ]
 }

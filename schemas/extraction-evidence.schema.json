@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/schemas/extraction-evidence.schema.json",
+  "title": "Extraction locators",
+  "description": "Page or section and a short exact quote for each extracted axiom, invariant, and principle. Keyed by WP- id. The issue body keeps the bullet text only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "description", "papers"],
+  "properties": {
+    "version": { "const": 1 },
+    "updated": {
+      "type": "string",
+      "description": "Calendar date this file was last written from the dated locator runs, YYYY-MM-DD.",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "description": { "type": "string", "minLength": 1 },
+    "papers": {
+      "type": "object",
+      "description": "One entry per paper that has at least one locator. Papers with no locator are omitted.",
+      "propertyNames": { "pattern": "^WP-[0-9]{4}$" },
+      "additionalProperties": { "$ref": "#/$defs/paper" }
+    }
+  },
+  "$defs": {
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axioms", "invariants", "principles"],
+      "properties": {
+        "copied_from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Dated locator file these entries were copied from. A later hand edit can omit this."
+        },
+        "axioms": { "$ref": "#/$defs/claims" },
+        "invariants": { "$ref": "#/$defs/claims" },
+        "principles": { "$ref": "#/$defs/claims" }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bullet", "text", "locator", "quote"],
+      "properties": {
+        "bullet": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Index of the inventory bullet this locator supports. Null when the stored claim is not the whole current bullet."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The claim this locator supports."
+        },
+        "locator": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Page or section, such as p. 12 or a section title. Empty only when quote is set."
+        },
+        "quote": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Short exact words from that page or section. Empty when those words could not be copied."
+        },
+        "quote_status": {
+          "type": "string",
+          "enum": ["not_found_at_locator", "proposed_page"],
+          "description": "Set only when quote is empty. not_found_at_locator means the recorded page or section had no sentence to copy. proposed_page means a different page had one, and quote_note names that page."
+        },
+        "quote_note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Why quote is empty, or the proposed page. Omitted when quote is filled."
+        }
+      }
+    }
+  }
+}

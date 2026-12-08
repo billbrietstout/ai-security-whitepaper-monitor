@@ -20,7 +20,7 @@ A closed issue with no Decision line stops the export.
 
 3. Extract when the four sections are missing, empty, or hold only an unfilled marker. The markers are `_Not filled yet._`, `Not extracted yet.`, and `Not extracted yet. The next pass will fill this from the paper.` The November 3, 2026 arXiv issues use the last two, with no leading dash.
 4. Replace each unfilled marker with real bullets. Each bullet is its own line and starts with `- `. A wrapped line with no dash continues the bullet above it. A line with no dash and no bullet above it is left out of the export. The heading for the second field is `### Invariants`. Leave an existing `### Invariables` heading in place, or rename that heading when you edit the section.
-5. Keep `**Source:**`, `**Link:**`, and any `### arXiv reference` section. Do not put page refs in the issue body. Locators can live in a local file under `work/` (gitignored).
+5. Keep `**Source:**`, `**Link:**`, and any `### arXiv reference` section. Do not put page refs in the issue body. Record each locator in `data/extraction-evidence.json` under the paper's WP- id. See Locators below.
 6. Set an evidence level on every included paper. Delete candidates and duplicates do not need one. Judge the level from what the work did, not from the abstract alone. An organization guidance document that describes controls and reports no experiments is `theoretical`, unless it reports tested or deployed practice.
 7. Check the writing rules below yourself. Nothing in the export enforces them.
 8. Rebuild the export on a branch and open a pull request. Do not push to `master`.
@@ -106,11 +106,35 @@ Pick a label only when the document gives a control, threat, or requirement in t
 Check these by hand before you save the issue. The old sheet apply step enforced them in code. That command is retired.
 
 - 3 to 8 bullets each for Axioms, Invariants, and Principles; 240 characters or fewer per bullet.
-- Keep a locator for each bullet while you draft: a page (`p. 12`), a section title, or a short quote. The locator stays out of the issue.
+- Record a locator for each axiom, invariant, and principle bullet in `data/extraction-evidence.json`. The issue body stays the bullet text only. For each bullet, put the page or section in `locator` and a short exact quote in `quote`. The quote is the document's own words, 400 characters or fewer. Do not paraphrase the quote. If that page or section does not contain a sentence you can copy, leave `quote` empty. Set `bullet` to the 0-based index of that bullet under the heading. Do not invent a page, a section, or a quote.
 - No em dashes or en dashes.
 - None of these words: delve, dive into, unpack, leverage, harness, unlock, foster, empower, elevate, streamline, navigate, landscape, ecosystem, tapestry, realm, multifaceted, robust, seamless, cutting-edge, groundbreaking, holistic, comprehensive, end-to-end, pivotal, crucial, vital, underscore, highlight, showcase, illuminate, best practices, industry standards, ensure. Replace each with the concrete verb or object the sentence needs.
 - Axioms contain no must, never, or shall.
 - Every Principle contains a colon after its name.
+
+## Locators
+
+The issue body does not carry page numbers. `data/extraction-evidence.json` does. It is keyed by WP- id. Validation checks the file against `schemas/extraction-evidence.schema.json` and checks that every WP- id in it is in the inventory. When `bullet` is a number, that index must exist and the stored claim must match the current inventory bullet.
+
+Add or update the paper when you extract. Leave a paper out when you have no locator for it. OpenCRE topics do not get locators. One claim looks like this:
+
+```json
+{
+  "bullet": 0,
+  "text": "Every AI system must be documented and auditable.",
+  "locator": "p. 12",
+  "quote": "Every AI system must be documented and auditable."
+}
+```
+
+`locator` is a page (`p. 12`), a section title, or both. `quote` is a short exact passage from that place. Use null for `bullet` only when the claim is not the whole inventory bullet.
+
+The September 28 and October 3, 2026 runs kept a `ref` on each bullet and did not keep a separate quote. Those locators were copied into this file. `scripts/consolidate_locators.py` can refresh that copy. It keeps a quote you already filled in, and it does not invent locators.
+
+```bash
+python3 scripts/consolidate_locators.py
+python3 scripts/consolidate_locators.py --write
+```
 
 ## Optional local draft
 
@@ -135,4 +159,4 @@ You can draft in `work/extraction/results.json` before you edit the issue. That 
 ]
 ```
 
-Items with `include: false` need only `link`, `include`, and `include_reason`. Copy the bullet text into the issue. Leave the `ref` values in the local file.
+Items with `include: false` need only `link`, `include`, and `include_reason`. Copy the bullet text into the issue. The local draft can still use `ref`. When you record the WP- id, copy `ref` into `locator` and add `quote` in `data/extraction-evidence.json`.
