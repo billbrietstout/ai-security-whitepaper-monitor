@@ -8,7 +8,10 @@ GITHUB_TOKEN, or GH_TOKEN. It does not print those values.
     python3 scripts/site_inventory.py --out /tmp/site-inventory
     python3 scripts/open_site_pr.py --from /tmp/site-inventory
 
-It does not force-push. It does not merge the pull request.
+It copies the included-paper files into the site checkout, runs
+build/generate_whitepaper_inventory.py there, and commits the data files
+plus the HTML pages that build stamps. It does not force-push. It does
+not merge the pull request.
 """
 
 from __future__ import annotations
@@ -30,6 +33,24 @@ DEFAULT_BASE = "develop"
 BOT_NAME = "github-actions[bot]"
 BOT_EMAIL = "41898283+github-actions[bot]@users.noreply.github.com"
 URL_CREDENTIALS = re.compile(r"(https?://)[^/@\s]+@")
+
+# One list for the change check and the commit.
+# The fixture, the slim inventory, and the two HTML pages follow
+# PUBLISHED_PATHS in billbrietstout/ai-shared-responsibility
+# scripts/monitor_sync_pr.py, in that same order. That tuple also names
+# proposal reports under reports/. This publish does not write those
+# reports. build/generate_whitepaper_inventory.py writes the slim inventory
+# and stamps the two HTML pages. The site checks validate-principles and
+# verify compare those pages with a fresh run of the build.
+SITE_PATHS = (
+    "data/whitepapers.json",
+    "data/whitepapers.slim.json",
+    "data/index.json",
+    "build/fixtures/whitepapers.json",
+    "data/whitepaper-inventory.slim.json",
+    "agentic-ai-security/index.html",
+    "assess/whitepaper-assessment/index.html",
+)
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import gh_rate  # noqa: E402
@@ -63,6 +84,91 @@ def run(cmd: list[str], cwd: Path, env: dict[str, str] | None = None) -> subproc
     return subprocess.run(cmd, cwd=cwd, env=env, text=True, capture_output=True, check=False)
 
 
+def present_paths(root: Path) -> list[str]:
+    """Return SITE_PATHS that exist after the site build.
+
+    The site generator skips a page that is not in the tree. A missing
+    page must not make git add fail.
+    """
+    return [rel for rel in SITE_PATHS if (root / rel).is_file()]
+
+
+def apply_inventory(
+    work: Path,
+    built: Path,
+    monitor_export: Path,
+    secrets: list[str] | None = None,
+) -> dict:
+    """Copy the inventory into a site checkout and run the site build."""
+    full_path = built / "whitepapers.json"
+    slim_path = built / "whitepapers.slim.json"
+    if not full_path.is_file() or not slim_path.is_file():
+        raise SystemExit("Missing whitepapers.json or whitepapers.slim.json in --from")
+    full = json.loads(full_path.read_text(encoding="utf-8"))
+    dest_full = work / "data" / "whitepapers.json"
+    dest_slim = work / "data" / "whitepapers.slim.json"
+    dest_full.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(full_path, dest_full)
+    # The site CI check (whitepapers-fixture) compares this copy with the monitor export.
+    dest_fixture = work / "build" / "fixtures" / "whitepapers.json"
+    dest_fixture.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(monitor_export, dest_fixture)
+    # The site builds its slim inventory from the fixture and stamps the
+    # HTML pages. CI fails when either result is stale.
+    generator = work / "build" / "generate_whitepaper_inventory.py"
+    if generator.is_file():
+        built_slim = run([sys.executable, str(generator)], cwd=work)
+        if built_slim.returncode != 0:
+            raise SystemExit(
+                "The site inventory build failed.\n" + git_error(built_slim, secrets or [])
+            )
+    shutil.copyfile(slim_path, dest_slim)
+    site_inventory.patch_index(
+        work / "data" / "index.json",
+        full["count"],
+        full["count"],
+        full["updated"],
+    )
+    return full
+
+
+def published_status(root: Path) -> subprocess.CompletedProcess[str]:
+    paths = present_paths(root)
+    if not paths:
+        return subprocess.CompletedProcess(args=["git", "status"], returncode=0, stdout="", stderr="")
+    return run(["git", "status", "--porcelain", "--", *paths], cwd=root)
+
+
+def stage_published(root: Path) -> subprocess.CompletedProcess[str]:
+    paths = present_paths(root)
+    if not paths:
+        return subprocess.CompletedProcess(args=["git", "add"], returncode=0, stdout="", stderr="")
+    return run(["git", "add", "--", *paths], cwd=root)
+
+
+def commit_published(root: Path, message: str) -> subprocess.CompletedProcess[str]:
+    paths = present_paths(root)
+    if not paths:
+        raise SystemExit("No site inventory paths to commit.")
+    return run(["git", "commit", "-m", message, "--", *paths], cwd=root)
+
+
+def pull_request_body(full: dict) -> str:
+    count = full["count"]
+    extracted = full.get("extracted_count", 0)
+    return (
+        "Copies included papers from `billbrietstout/ai-security-whitepaper-monitor` "
+        "into `/data/whitepapers.json` and `/data/whitepapers.slim.json`.\n"
+        "\n"
+        "Refreshes `/data/whitepaper-inventory.slim.json` and the inventory "
+        "counts on `/agentic-ai-security/index.html` and "
+        "`/assess/whitepaper-assessment/index.html`.\n"
+        "\n"
+        f"Count: {count} included papers, {extracted} with extraction.\n"
+        "This is an inventory, not a principle-catalog change.\n"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--from", dest="source_dir", default="")
@@ -81,10 +187,9 @@ def main() -> None:
 
     full_path = built / "whitepapers.json"
     slim_path = built / "whitepapers.slim.json"
-    if not full_path.exists() or not slim_path.exists():
+    if not full_path.is_file() or not slim_path.is_file():
         raise SystemExit("Missing whitepapers.json or whitepapers.slim.json in --from")
 
-    full = json.loads(full_path.read_text(encoding="utf-8"))
     auth = token()
     env = os.environ.copy()
     env["GH_TOKEN"] = auth
@@ -109,39 +214,23 @@ def main() -> None:
             "Could not clone the site repository. Check SITE_REPO_TOKEN and SITE_PR_BASE."
         ) from None
 
-    dest_full = work / "data" / "whitepapers.json"
-    dest_slim = work / "data" / "whitepapers.slim.json"
-    dest_full.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(full_path, dest_full)
-    # The site CI check (whitepapers-fixture) compares this copy with the monitor export.
-    dest_fixture = work / "build" / "fixtures" / "whitepapers.json"
-    dest_fixture.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / "data" / "whitepapers.json", dest_fixture)
-    # The site builds its slim inventory from the fixture. CI fails if it is stale.
-    generator = work / "build" / "generate_whitepaper_inventory.py"
-    if generator.exists():
-        built_slim = run([sys.executable, str(generator)], cwd=work)
-        if built_slim.returncode != 0:
-            raise SystemExit("The site inventory build failed.\n" + git_error(built_slim, [auth]))
-    shutil.copyfile(slim_path, dest_slim)
-    site_inventory.patch_index(
-        work / "data" / "index.json",
-        full["count"],
-        full["count"],
-        full["updated"],
-    )
+    full = apply_inventory(work, built, ROOT / "data" / "whitepapers.json", secrets=[auth])
 
-    status = run(["git", "status", "--porcelain", "--", "data/whitepapers.json", "data/whitepapers.slim.json", "data/index.json", "build/fixtures/whitepapers.json", "data/whitepaper-inventory.slim.json"], cwd=work)
+    status = published_status(work)
+    if status.returncode != 0:
+        raise SystemExit("git status failed on the site clone.\n" + git_error(status, [auth]))
     if not status.stdout.strip():
         print("Site inventory is already current. No pull request.")
         return
 
     run(["git", "checkout", "-b", branch], cwd=work)
-    run(["git", "add", "--", "data/whitepapers.json", "data/whitepapers.slim.json", "data/index.json", "build/fixtures/whitepapers.json", "data/whitepaper-inventory.slim.json"], cwd=work)
-    message = f"Update the whitepaper inventory from the monitor ({today})"
+    staged = stage_published(work)
+    if staged.returncode != 0:
+        raise SystemExit("git add failed on the site clone.\n" + git_error(staged, [auth]))
     run(["git", "config", "user.name", BOT_NAME], cwd=work)
     run(["git", "config", "user.email", BOT_EMAIL], cwd=work)
-    commit = run(["git", "commit", "-m", message], cwd=work)
+    message = f"Update the whitepaper inventory from the monitor ({today})"
+    commit = commit_published(work, message)
     if commit.returncode != 0:
         raise SystemExit("git commit failed on the site clone.\n" + git_error(commit, [auth]))
     push = run(
@@ -156,13 +245,6 @@ def main() -> None:
     )
     if push.returncode != 0:
         raise SystemExit("git push to the site repository failed.\n" + git_error(push, [auth]))
-    body = (
-        "Copies included papers from `billbrietstout/ai-security-whitepaper-monitor` "
-        "into `/data/whitepapers.json` and `/data/whitepapers.slim.json`.\n"
-        "\n"
-        f"Count: {full['count']} included papers, {full.get('extracted_count', 0)} with extraction.\n"
-        "This is an inventory, not a principle-catalog change.\n"
-    )
     try:
         opened = gh_rate.run_github_cli(
             [
@@ -171,7 +253,7 @@ def main() -> None:
                 "--base", args.base,
                 "--head", branch,
                 "--title", message,
-                "--body", body,
+                "--body", pull_request_body(full),
             ],
             write=True,
             cwd=work,
