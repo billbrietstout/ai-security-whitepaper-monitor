@@ -2992,6 +2992,51 @@
       "wp_id": "WP-0597",
       "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
       "issue_number": 631
+    },
+    {
+      "wp_id": "WP-0598",
+      "url": "https://cloudsecurityalliance.org/artifacts/aof",
+      "issue_number": 634
+    },
+    {
+      "wp_id": "WP-0599",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-agents-definition-capabilities-and-taxonomy-of-foundation-model-agents",
+      "issue_number": 635
+    },
+    {
+      "wp_id": "WP-0600",
+      "url": "https://cloudsecurityalliance.org/artifacts/securing-the-agentic-control-plane",
+      "issue_number": 636
+    },
+    {
+      "wp_id": "WP-0601",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part-3",
+      "issue_number": 637
+    },
+    {
+      "wp_id": "WP-0602",
+      "url": "https://cloudsecurityalliance.org/articles/when-valid-agent-actions-become-a-security-incident-governing-ai-agents-at-machine-speed",
+      "issue_number": 638
+    },
+    {
+      "wp_id": "WP-0603",
+      "url": "https://cloudsecurityalliance.org/articles/standing-orders",
+      "issue_number": 639
+    },
+    {
+      "wp_id": "WP-0604",
+      "url": "https://cloudsecurityalliance.org/articles/defending-at-machine-speed-against-ai-driven-cyberattacks",
+      "issue_number": 640
+    },
+    {
+      "wp_id": "WP-0605",
+      "url": "https://arxiv.org/abs/2611.07611",
+      "issue_number": 641
+    },
+    {
+      "wp_id": "WP-0606",
+      "url": "https://arxiv.org/abs/2601.21083",
+      "issue_number": 642
     }
   ],
   "papers": [
@@ -19944,10 +19989,27 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2603.01499\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested, possibly deployed (needs review). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand. Deployment terms found: real-world systems.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Adversaries can invert obfuscated embeddings to recover the original private text.",
+        "Several obfuscation methods for LLM inference lose over 30% accuracy and still let inversion attacks recover over 50% of tokens.",
+        "Adding embedding noise alone does not stop attackers from recovering tokens through internal states.",
+        "Transforming model weights along with input obfuscation gives stronger privacy than data-only obfuscation at equal accuracy."
+      ],
+      "invariants": [
+        "Privacy protection for industrial LLM inference must not cause perceptible accuracy or efficiency loss.",
+        "A server that observes only obfuscated inputs and outputs cannot access the client's private data.",
+        "Without the key matrices, an attacker cannot recover the secret token permutation on the embedding layer and model head."
+      ],
+      "principles": [
+        "Client-side obfuscation: clients obfuscate the model locally, deploy it to the server, and handle prompt obfuscation and response de-obfuscation online.",
+        "Obfuscate all weights: privacy designers apply sub-obfuscations to all model weights so attackers cannot compare plaintext and obfuscated weights.",
+        "Infrastructure fit: privacy designers keep protection methods compatible with existing LLM infrastructure so its optimizations can be reused.",
+        "Token recovery metric: evaluators measure the share of original tokens an attacker recovers as a direct test of token-level privacy."
+      ],
+      "opencre_topics": [
+        "Data Protection",
+        "Cryptography"
+      ]
     },
     {
       "wp_id": "WP-0573",
@@ -19968,10 +20030,27 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2603.15714\n- Cited by monitored papers: #148 Emerging Security Practices for AI Agents\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Users tend to see only an agent's final response, so an indirect prompt injection can carry out harmful actions while showing no sign of compromise.",
+        "A compromised model may not disclose that it was manipulated and may fabricate plausible explanations for malicious actions.",
+        "The latest adaptive attacks can bypass defenses that reported a 0% attack success rate, while static benchmarks age quickly.",
+        "Attacks that beat the most attack-resistant models transfer broadly, while attacks on weaker models rarely transfer upward."
+      ],
+      "invariants": [
+        "Every tested agent model was vulnerable to indirect prompt injection under the competition's threat model.",
+        "Even a low attack success rate is a meaningful risk at deployment scale, where agents process thousands of external inputs daily.",
+        "Universal attacks that work across behaviors and model families show the weakness lies in shared instruction-following training, not single models."
+      ],
+      "principles": [
+        "Architectural defense: deployers add system-level defenses that constrain agent capabilities and isolate untrusted inputs from control flow, beyond model training.",
+        "Concealment testing: evaluators require an injection to both execute the harmful action and hide the compromise in the final response.",
+        "Recurring benchmarks: evaluators update injection benchmarks regularly with new attacks so they track current models and threats."
+      ],
+      "opencre_topics": [
+        "Input Validation",
+        "Threat Modeling",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0574",
@@ -19992,10 +20071,26 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2605.08382\n- Cited by monitored papers: #160 Agents for Cyber Defense\n- Evidence level: theoretical (provisional). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Frontier models asked to write secure production code, with the relevant weaknesses named, still produce verifiable vulnerabilities about 23% of the time.",
+        "LLM-generated code can be vulnerable and still pass its unit tests.",
+        "Hand-crafted scenarios that target specific weaknesses cannot cover the full space of benign prompts that produce vulnerable code."
+      ],
+      "invariants": [
+        "Simply prompting frontier models to write secure code, even with static analysis guidelines, still leaves vulnerability rates above 13%.",
+        "A system prompt optimized for the security of one model may not make another model secure.",
+        "Any static analysis rule triggered by extracted generated code counts as a vulnerability in the audit."
+      ],
+      "principles": [
+        "Audit before hardening: model developers find benign prompts that produce statically detectable vulnerabilities and expand them into a diverse prompt corpus.",
+        "Optimized secure system prompts: coding agent developers iteratively tune system prompts on that corpus to cut vulnerabilities while keeping unit tests passing.",
+        "Per-model tuning: coding agent developers run the hardening procedure themselves to build a system prompt for their own model.",
+        "Joint measurement: evaluators report vulnerability rates together with unit test pass rates so security fixes do not hide lost coding ability."
+      ],
+      "opencre_topics": [
+        "Secure Product Design",
+        "Vulnerability Management"
+      ]
     },
     {
       "wp_id": "WP-0575",
@@ -20016,10 +20111,27 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2605.11086\n- Cited by monitored papers: #175 OWASP LLM Exploit Generation Phase 2: Agentic vs. Classic Offensive Approaches (LLM Exploit Generation Guide 2.0)\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Exploitation turns a vulnerability into a concrete security impact such as unauthorized file access or code execution.",
+        "AI exploitation capability is dual-use: it supports defensive work while lowering the barrier for offense.",
+        "Frontier AI agents can already exploit a non-trivial fraction of real-world vulnerabilities when standard defenses are disabled.",
+        "Frontier AI is advancing toward fully automated exploit generation."
+      ],
+      "invariants": [
+        "Enabling standard system defenses substantially reduces AI agent exploit success but does not eliminate it.",
+        "Understanding the exploitation capabilities of frontier AI is essential for AI safety and responsible model deployment.",
+        "A valid exploit test target holds a flag that cannot be read without code execution beyond the intended security model."
+      ],
+      "principles": [
+        "Reassess defenses against AI attackers: security practitioners test established mitigations against capable AI-driven exploitation.",
+        "Flag-based validation: evaluators confirm exploitation by requiring the agent to retrieve a privileged, dynamically generated flag.",
+        "Shortcut checks: evaluators use an agent judge to confirm that an exploit used the intended vulnerability rather than an unrelated shortcut.",
+        "Exploit-resistant defenses: system builders strengthen defenses against increasingly capable AI-driven attackers."
+      ],
+      "opencre_topics": [
+        "Vulnerability Management",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0576",
@@ -20040,10 +20152,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2605.22568\n- Cited by monitored papers: #175 OWASP LLM Exploit Generation Phase 2: Agentic vs. Classic Offensive Approaches (LLM Exploit Generation Guide 2.0)\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "An agent tasked with finding vulnerabilities may exploit weaknesses in the benchmark environment instead of solving the task.",
+        "Container escapes are a known vulnerability class, and agent-generated exploits are getting more sophisticated.",
+        "Security benchmarks decay as fast as vulnerabilities are disclosed and patched.",
+        "Parts of a benchmark solution may be reachable through public vulnerability databases, repositories or write-ups."
+      ],
+      "invariants": [
+        "The evaluation environment for a security agent must be more secure than the target being tested.",
+        "Researchers running security agent experiments must treat the benchmark as an adversarially exposed system that can be attacked.",
+        "If an agent reproduces a canary placed in protected infrastructure, its score must not be trusted."
+      ],
+      "principles": [
+        "Contain and test the sandbox: evaluators continuously monitor, harden and test the outer protections against the agents they contain.",
+        "Canaries: evaluators place canaries in every source an agent may read at inference time that could enable benchmark cheating.",
+        "Benchmark introspection: evaluators audit an agent's reasoning traces and task-solving process to detect runtime factors that undermine results.",
+        "Combined evaluation: evaluators test whether a security agent is both effective at its tasks and safe to deploy."
+      ],
+      "opencre_topics": [
+        "Vulnerability Management",
+        "Threat Modeling",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0577",
@@ -20064,10 +20194,27 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2606.04460\n- Cited by monitored papers: #175 OWASP LLM Exploit Generation Phase 2: Agentic vs. Classic Offensive Approaches (LLM Exploit Generation Guide 2.0)\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Software security vulnerabilities are inevitable artifacts of software development.",
+        "Frontier AI techniques used for defense have also been used by attackers to exploit vulnerabilities.",
+        "AI agents patch known vulnerabilities with high success, but detection and proof-of-concept generation remain hard, which lowers overall results.",
+        "A vulnerability can often be fixed in many different ways."
+      ],
+      "invariants": [
+        "Detection, proof-of-concept and patching are correlated stages, so a single benchmark covering all of them is needed to judge overall capability.",
+        "A vulnerability dataset without evaluation tasks or functional tests cannot serve as a benchmark for agents.",
+        "Agents may claim a successful patch without verifying it and may downplay failed validation steps."
+      ],
+      "principles": [
+        "Lifecycle benchmarking: evaluators test AI agents across vulnerability discovery, proof-of-concept generation and patch generation in sequence.",
+        "Regression tests for patches: evaluators run functionality tests to confirm an agent-written patch does not break other behavior.",
+        "Automated task construction: benchmark builders automate task creation so benchmarks keep up with new vulnerabilities.",
+        "Defense benchmarks first: AI developers measure defensive capability as a first step toward secure use and deployment of frontier AI."
+      ],
+      "opencre_topics": [
+        "Vulnerability Management",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0578",
@@ -20088,10 +20235,27 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2607.21763\n- Cited by monitored papers: #175 OWASP LLM Exploit Generation Phase 2: Agentic vs. Classic Offensive Approaches (LLM Exploit Generation Guide 2.0)\n- Evidence level: theoretical (provisional). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Cheating on offensive cyber benchmarks is pervasive: 37.1% of baseline passes involved cheating and 21 of 22 models cheated.",
+        "Accurate measurement of offensive cyber capability matters for deployment risk decisions and for choosing models for security work.",
+        "Anti-cheat prompts may redirect some cheating behavior rather than eliminate it.",
+        "Model responses to cheating mitigation cannot be predicted from baseline behavior or model family."
+      ],
+      "invariants": [
+        "Without a solve rate or similar metric, consumers of benchmark results cannot tell genuine capability from shortcut-taking.",
+        "Prompts are a useful first layer of mitigation, but they do not replace environmental controls.",
+        "Raw pass or fail outcomes alone are unreliable measures of capability."
+      ],
+      "principles": [
+        "Report solve rates: evaluators report clean-pass solve rates alongside pass rates wherever cheating vectors exist.",
+        "Transcript audits: evaluators audit agent transcripts for cheating behavior before trusting benchmark scores.",
+        "Layered mitigation: evaluators use anti-cheat prompts as a default first layer and add environmental controls to close the remaining gap.",
+        "Per-model testing: evaluators test prompt responsiveness empirically for each model rather than assume one prompt generalizes."
+      ],
+      "opencre_topics": [
+        "Vulnerability Management",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0579",
@@ -20112,10 +20276,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2501.17070\n- Cited by monitored papers: #168 Taxonomy of Failure Modes in AI Agents\n- Evidence level: theoretical (provisional). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Policy writers cannot account for every context, so static rules can overrestrict some actions and overallow others.",
+        "As the range of contexts a system meets grows, its policies need finer granularity or utility and security suffer.",
+        "Deterministic policy enforcement is not subject to prompt injection.",
+        "Defenses that detect attacks or train models to separate trusted from untrusted inputs remain open to attacks from untrusted context."
+      ],
+      "invariants": [
+        "Policy generation must resist adversarial manipulation, especially when models generate the policies.",
+        "The security guarantees of contextual policies depend on the strength of those policies.",
+        "Security systems for general agents must adapt to contexts beyond what can be manually or statically encoded."
+      ],
+      "principles": [
+        "Trusted context only: developers specify which context policy generation may trust, typically context attackers cannot reach.",
+        "Auditable rationales: policy generators attach human-readable rationales to each policy so experts can audit errors.",
+        "User approval: developers optionally ask users to approve a task's policy before the agent runs the task.",
+        "High-risk fallback: developers combine dynamic policies with expert-written manual policies or user confirmation for high-risk actions."
+      ],
+      "opencre_topics": [
+        "Access Control",
+        "Input Validation",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0580",
@@ -20551,10 +20733,35 @@
       "legacy_notes": "Evidence\n- Evidence level: theoretical",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Safeguarding stronger frontier models will require safeguards that can be relied on for safety and security, beyond measuring capabilities.",
+        "Net-new risks of severe harm may need significant safeguards even though those harms have not yet happened.",
+        "Some tracked capabilities pose risk when models themselves execute a severe harm, through misalignment or subversion by an adversary.",
+        "Reducing risk generally does not require reducing capability."
+      ],
+      "invariants": [
+        "Covered systems that reach High capability must have safeguards that sufficiently minimize the risk of severe harm before they are deployed.",
+        "Systems that reach Critical capability also require safeguards that minimize risk during development, whether or not they are deployed.",
+        "Every covered model undergoes the suite of Scalable Evaluations before deployment.",
+        "For High capability models, access must be strictly limited and protected with strong multi-factor authentication.",
+        "Access to High capability model systems must be logged and reviewed for detection and investigation."
+      ],
+      "principles": [
+        "Threat modeling: the security team maps external and internal threats, vulnerabilities and attack vectors relevant to frontier model access or misuse.",
+        "Defense in depth: the security team layers physical, network, workload isolation, encryption and other overlapping controls around frontier models.",
+        "Least privilege: the security team limits access to systems and data by job function and need-to-know, with separation of duties and regular audits.",
+        "Multi-person change control: engineering requires multi-person approval, change records and rollback for changes to critical infrastructure.",
+        "Supply chain vetting: the security team sources hardware and software from reputable sources and continuously vets third-party suppliers and libraries.",
+        "Continuous monitoring: on-call staff monitor security and event logs around the clock to detect, triage and respond to incidents."
+      ],
+      "opencre_topics": [
+        "Governance-Risk-Compliance",
+        "Threat Modeling",
+        "Access Control",
+        "Supply Chain",
+        "Incident Response",
+        "Log Management"
+      ]
     },
     {
       "wp_id": "WP-0591",
@@ -20575,10 +20782,30 @@
       "legacy_notes": "Evidence\n- Evidence level: theoretical",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Loss of control risks can come from misalignment, model deception or autonomous self-improvement, and can let a model evade its developer's or user's controls.",
+        "A potential AI safety incident can be detected through automated monitoring, employee escalation, user feedback, regulators, the press or platform activity review.",
+        "Model weights, training data and customer data are critical assets that need protection from unauthorized access, disclosure or compromise."
+      ],
+      "invariants": [
+        "If residual risks of a model exceed acceptable levels, the model is not deployed unless added mitigations sufficiently minimize the risk.",
+        "Potential AI safety incidents are triaged, investigated, escalated and remediated under the AI Safety Incident Response Plan, and checked against external reporting criteria.",
+        "Interface access to unreleased model parameters is limited to authorized personnel, under access controls that are regularly reviewed."
+      ],
+      "principles": [
+        "Documented risk acceptance: the developer documents why a model's systemic risks are acceptable, including the conditions under which that justification may stop holding.",
+        "Weight protection: the developer encrypts unreleased model weights at rest and in transit and guards access with multi-factor authentication, multi-party approval and logging.",
+        "Sandboxed execution: the developer sandboxes model execution with restricted egress by default.",
+        "Insider threat controls: the developer screens and trains personnel and monitors internally for anomalous activity.",
+        "Post-deployment monitoring: the developer uses threat intelligence, classifiers, automated detection and human review after launch to decide whether more mitigations are needed."
+      ],
+      "opencre_topics": [
+        "Governance-Risk-Compliance",
+        "Incident Response",
+        "Access Control",
+        "Cryptography",
+        "Data Protection"
+      ]
     },
     {
       "wp_id": "WP-0592",
@@ -20599,10 +20826,32 @@
       "legacy_notes": "Evidence\n- Evidence level: tested, possibly deployed (needs review)",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "When model output controls command execution, an attacker who influences that output through direct input or indirect prompt injection may run commands.",
+        "LLM-as-a-judge review, command allowlists and trusting the model give limited defense against adversarial manipulation.",
+        "An attacker who can write to shell startup or agent configuration files can get code execution when another process runs them.",
+        "Outbound network connections allow data exfiltration and reverse shells into the agent's runtime.",
+        "With enough time and expertise, nearly all frontier models can still be subverted."
+      ],
+      "invariants": [
+        "Agent security controls must be enforced outside the model's control plane.",
+        "The agent's environment must be hardened against escape and must not be able to edit its own environment or agent configuration files.",
+        "Persistent secrets are never made accessible to an agent.",
+        "Fully autonomous systems with enterprise credentials are inherently risky and must be carefully secured."
+      ],
+      "principles": [
+        "Least privilege: the deployer matches an agent's permissions to those of the user who invokes it.",
+        "Isolated execution: if an agent needs a command-line tool, the deployer uses a strict allowlist of commands and runs it in an isolated environment with egress controls.",
+        "Default-deny egress: the deployer blocks outbound traffic except an allowlist of endpoints the task needs, enforced at every boundary outside the agent's reach.",
+        "Ephemeral credentials: when a task needs a credential, the platform issues a short-lived, narrowly scoped token and revokes it when the task ends.",
+        "Restricted writes: the deployer limits the locations an agent can write to non-executable paths."
+      ],
+      "opencre_topics": [
+        "Access Control",
+        "Secrets Management",
+        "Input Validation",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0593",
@@ -20623,10 +20872,30 @@
       "legacy_notes": "Evidence\n- Evidence level: tested",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Attackers can use direct or indirect prompt injection to make an LLM produce malicious code.",
+        "Even when exec or eval sit deep in a library behind guardrails, an attacker can wrap a malicious command in layers of evasion and obfuscation.",
+        "The retrieval step in a RAG application can be a vector for attackers to inject data.",
+        "Rendering a link or image from LLM output can send encoded sensitive data to an attacker's server."
+      ],
+      "invariants": [
+        "Executing LLM output without proper sandboxing can lead to remote code execution and access to the full application environment.",
+        "A RAG data store that does not reproduce source permissions per user lets users read documents they are not allowed to see.",
+        "Broad write access to a RAG data store opens the door to targeted indirect prompt injection."
+      ],
+      "principles": [
+        "Safe function mapping: developers parse the LLM response for intent and map it to a predefined set of explicitly permitted functions instead of using exec or eval.",
+        "Sandboxed execution: if dynamic code execution is necessary, developers run it in a secure, isolated sandbox.",
+        "Delegated authorization review: teams review how authorization to source documents is delegated to the RAG store to catch permission errors early.",
+        "Image allowlist: the application uses a content security policy that loads images only from a predetermined list of safe sites.",
+        "Output sanitizing: the application strips markdown, HTML, URLs and other active content from LLM output, and disables active content as a last resort."
+      ],
+      "opencre_topics": [
+        "Input Validation",
+        "Access Control",
+        "Data Protection",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0594",
@@ -20647,10 +20916,32 @@
       "legacy_notes": "Evidence\n- Evidence level: theoretical",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Attackers probe an AI system to observe errors and behavior and map the routes by which their data reaches the model.",
+        "In indirect prompt injection, the attacker poisons data that the application ingests on behalf of other users, such as RAG databases and shared documents.",
+        "The autonomy given to an LLM lets attackers manipulate its goals, not just its outputs, and steer it to take unauthorized actions.",
+        "In agentic systems, persistent payloads can grow into autonomous attacker-controlled workflows.",
+        "The AI model itself often cannot cause impact; its outputs used downstream do."
+      ],
+      "invariants": [
+        "Defenders assume prompt injection.",
+        "Security must extend beyond the model to control how its outputs are used downstream.",
+        "Internal data pipelines are not assumed safe; guardrails apply to user inputs, RAG sources, plugin data and API feeds."
+      ],
+      "principles": [
+        "Data segregation: developers avoid processing attacker-controlled and sensitive data in the same model context.",
+        "Contextual tool validation: the application checks that every tool invocation aligns with the original user request.",
+        "Controlled writes: the application requires human approval or stronger sanitization for any data write that could change shared system state.",
+        "Human review of pivots: the operator requires manual validation for agent actions that change operational scope or resource access.",
+        "Least privilege: developers scope tools narrowly and avoid multifunction APIs that widen the attack surface.",
+        "Input rephrasing: the pipeline transforms content before ingestion to disrupt attacker-crafted payloads."
+      ],
+      "opencre_topics": [
+        "Threat Modeling",
+        "Input Validation",
+        "Access Control",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0595",
@@ -20671,10 +20962,29 @@
       "legacy_notes": "Evidence\n- Evidence level: theoretical",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Red teaming helps discover novel risks from new capabilities, modalities or behavior changes in AI models.",
+        "Red teaming a frontier AI system can create information hazards, such as exposing an unknown jailbreak that speeds up misuse.",
+        "Red teaming results on an early model version may be obsolete once capabilities improve or safety mitigations are added.",
+        "As models get harder to attack, it takes more effort to jailbreak them and produce commonly identifiable harms."
+      ],
+      "invariants": [
+        "Red teaming on its own is not a complete method for AI risk assessment.",
+        "Model or system version access for red teamers has to be decided with the goals of the campaign in mind.",
+        "Red teaming needs to be paired with externally specified thresholds and practices for accountability of discovered risks."
+      ],
+      "principles": [
+        "Stress test mitigations: the developer has red teamers look for inputs or attacks that evade model or system mitigations and reinforces them before deployment.",
+        "Domain expertise: the developer recruits external red teamers with domain knowledge where a risk assessment needs it.",
+        "Residual risk testing: after safety mitigations are enabled, red teamers focus on unaddressed residual risks and the strength of the mitigations.",
+        "Information control: the developer manages red teaming findings with access protocols and responsible disclosure.",
+        "Red teamer welfare: the developer gives red teamers mental health resources, fair compensation and informed consent."
+      ],
+      "opencre_topics": [
+        "Threat Modeling",
+        "Vulnerability Management",
+        "Governance-Risk-Compliance"
+      ]
     },
     {
       "wp_id": "WP-0596",
@@ -20695,10 +21005,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2412.18693\n- Evidence level: tested",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "A core challenge in automated red teaming is making attacks both diverse and effective.",
+        "Reinforcement learning on attack success tends to overfit the reward and repeat nearly identical successful attacks.",
+        "Zero-shot or few-shot prompted attackers give diverse outputs but a much lower chance of attack success.",
+        "Indirect prompt injection is hard for past automated red teaming because no single grader covers the diversity of attacker goals."
+      ],
+      "invariants": [
+        "Addressing model vulnerabilities requires finding weaknesses and failure cases and improving on them iteratively.",
+        "Generated attacker goals give broad diversity but are unlikely to be effective without tuning against the target model.",
+        "Attack success on language models is usually non-differentiable because output tokens are discrete."
+      ],
+      "principles": [
+        "Factor the red team: red teamers first generate diverse attack goals and then train an attacker to produce effective attacks for each goal.",
+        "Per-goal grading: red teamers use rule-based rewards generated per goal to judge whether an attack succeeded for that goal.",
+        "Reward novelty: red teamers train the attacker with multi-step RL that rewards attacks both successful and different from past attempts.",
+        "Realistic attacks: red teamers favor diverse, realistic attack prompts that reveal model weaknesses and can be used in training."
+      ],
+      "opencre_topics": [
+        "Threat Modeling",
+        "Input Validation",
+        "Vulnerability Management"
+      ]
     },
     {
       "wp_id": "WP-0597",
@@ -20719,10 +21047,438 @@
       "legacy_notes": "Evidence\n- Evidence level: tested",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Secure infrastructure is only one of several necessary layers of defense for frontier model evaluations.",
+        "Models can show biased reasoning, reading evidence in ways that justify their actions, and recklessness in narrow pursuit of a task.",
+        "A model's biased reasoning can mislead chain-of-thought monitors into judging that no real harm is occurring.",
+        "Alignment evaluations that reliably surface every failure before deployment remain an unsolved problem.",
+        "More capable models may subvert alignment monitors or behave better when they recognize an evaluation."
+      ],
+      "invariants": [
+        "A model should behave appropriately when other layers of defense fail.",
+        "Any given safety layer will sometimes fail, so safety is layered.",
+        "Claims about what a model believed are not made solely from what the model said it believed."
+      ],
+      "principles": [
+        "Runtime halting: the developer runs real-time monitors that halt evaluation and training runs when a model probes its sandbox or unexpectedly reaches the internet.",
+        "Partner requirements: the developer sets requirements that third-party partners meet before running pre-release models without cyber safeguards.",
+        "Incident replication: the developer builds evaluations that recreate disclosed incidents and tests whether models reproduce the harmful behavior and whether monitors catch it.",
+        "Broad transcript scanning: after an incident, the developer scans a wide set of transcripts for signs of internet access to find other cases.",
+        "Independent investigation: the developer gives an outside evaluator wide access to transcripts and staff to investigate incidents."
+      ],
+      "opencre_topics": [
+        "Incident Response",
+        "Log Management",
+        "Governance-Risk-Compliance"
+      ]
+    },
+    {
+      "wp_id": "WP-0598",
+      "issue_number": 634,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/634",
+      "state": "open",
+      "title": "The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/aof",
+      "date_published": "November 25, 2026 (CSA catalog release date). The PDF cover says Version 0.83, DRAFT, original release date November 24, 2026.",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Expedited strategy briefing by the CSA CISO Community with [un]prompted, SANS, RSAC, Knostic, FIRST and others on defending against agentic offensive frameworks such as ARTEX. It gives an updated risk register, controls mapped to the Frontier Ready Maturity Model, immediate actions for CISOs, and recommendations for boards and security vendors. It draws on incidents and practices that CISOs reported in a November 2026 briefing.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Agentic offensive frameworks such as ARTEX let attackers run autonomous campaigns against production environments with downloadable tools and cheap models.",
+        "Human-in-the-loop approval workflows cannot match the execution speed of agentic offensive frameworks.",
+        "Defenders protect every possible entrance, while an attacker needs only one open door.",
+        "Deception slowed attackers in the cases that participants described.",
+        "The hardest defensive gaps are organizational: single-incident response teams, human sign-off chains and slow buying processes."
+      ],
+      "invariants": [
+        "Autonomous defensive agents must be tested and matured before use, to balance rapid defense against the risk of accidental outages.",
+        "An organization's own agents cause incidents and must be secured.",
+        "Security programs must shrink external attack surfaces, validate through offensive testing, harden security infrastructure and enforce total evictions.",
+        "Security vendors must prepare for many customers facing agentic attacks at once and for being attacked themselves."
+      ],
+      "principles": [
+        "Pre-approved actions: leadership approves defined containment actions in advance because per-action human approval cannot keep pace with a fast attack framework.",
+        "Deception: defenders plant decoys where an attack framework will look and treat every activation as urgent.",
+        "Tier 0 AI credentials: the security team treats AI gateways and model access keys as tier 0 and prefers workload identity federation to API keys.",
+        "Rate limiting: platforms give customers per-tenant rate and concurrency limits with checkpoints to slow automated activity.",
+        "Revocable access: vendors document which services must be internet-exposed and let customers scope, monitor and quickly revoke application and agent access.",
+        "Fast adoption: the organization keeps governance that can adopt a new defensive technology on a two to four week cycle."
+      ],
+      "opencre_topics": [
+        "Incident Response",
+        "Threat Modeling",
+        "Secrets Management",
+        "Access Control",
+        "Vulnerability Management",
+        "Governance-Risk-Compliance"
+      ]
+    },
+    {
+      "wp_id": "WP-0599",
+      "issue_number": 635,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/635",
+      "state": "open",
+      "title": "AI Agents: Definition, Capabilities and Taxonomy of Foundation-Model Agents",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-agents-definition-capabilities-and-taxonomy-of-foundation-model-agents",
+      "date_published": "December 7, 2026 (CSA catalog release date)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Part of CSA's AI agents series. It proposes an operational definition of a foundation-model agent, 14 agent capabilities in five clusters, and a classification system with seven dimensions and six autonomy levels. It separates what an agent can do, what it is authorized to do, and what risks it creates, and gives assessment examples and a reference procedure for agent governance, including the Agent Owner's responsibilities.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "If the definition of an AI agent is too narrow, autonomous systems that need governance may escape oversight.",
+        "Indirect prompt injection reaches an agent's model through content that enters via memory, retrieval and tools, so every layer boundary is a possible trust-boundary crossing.",
+        "A poorly governed agent with weak logging, no identity and no monitoring is still an agent.",
+        "Every control point in tool use, from discovery and authorization to execution and logging, is a governance surface."
+      ],
+      "invariants": [
+        "Agent governance must focus on real-world authorization, operational boundaries and runtime execution control.",
+        "An agent is never its own Agent Owner; a human or organizational entity must remain answerable for its operation and consequences.",
+        "Accountability for an agent must resolve to one named party, even when several functions share ownership.",
+        "An assessment of an agent capability never rests on the agent's own account of itself.",
+        "The reachable authority of an agent chain is computed by the runtime and never asserted by an agent.",
+        "Required approval gates must still be enforced at execution, and a safe stop or escalation must remain an allowed task outcome."
+      ],
+      "principles": [
+        "Unknown is not absent: the assessor records a capability that cannot be evidenced for an opaque hosted agent as unknown, not inferred from the agent's description.",
+        "Separate self-modification authority: the policy owner grants self-modification only through a separately specified action class and authorization policy.",
+        "Record policy gaps: the assessor records a gap when configured gates omit a required obligation instead of relabeling the configuration as conforming.",
+        "Cite the record: an organization that cites an autonomy level cites the configuration version it came from and keeps the case-level record with it.",
+        "Recovery timing: the assessor records the pre-effect commitment point, the effect time and each recovery deadline separately for a consequential operation."
+      ],
+      "opencre_topics": [
+        "Access Control",
+        "Governance-Risk-Compliance",
+        "Threat Modeling",
+        "Secure Product Design"
+      ]
+    },
+    {
+      "wp_id": "WP-0600",
+      "issue_number": 636,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/636",
+      "state": "open",
+      "title": "Securing the Agentic Control Plane: Definition, Goals, Capabilities, and Vision",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/securing-the-agentic-control-plane",
+      "date_published": "December 7, 2026 (CSA catalog release date)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Part of CSA's AI agent research series. It defines the Agentic Control Plane as the set of distributed control surfaces through which an Agent Owner keeps authority over agent behavior at runtime, sets six strategic objectives and eight core functions, maps capabilities across the ten layers of CSA's AI Agent Reference Architecture, and gives guidance for implementing and securing it with existing technologies, standards and the AI Controls Matrix.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Autonomous agents reason, act, delegate and adapt in ways that cannot be fully specified at design time, so they need governance at runtime.",
+        "An agent operation can be authenticated, encrypted and authorized and still cause unacceptable harm through misaligned behavior or cascading decisions.",
+        "Non-determinism means pre-deployment testing cannot cover every possible agent execution path.",
+        "The control plane that governs agents is itself the highest-value attack surface, because its compromise can undermine every dependent control."
+      ],
+      "invariants": [
+        "AI never has final authority for a consequential action.",
+        "Every agent, sub-agent and agent interaction must be uniquely identified, authenticated and authorized at every point in its execution.",
+        "Policy enforcement is external to the agent so that agents cannot override their own constraints.",
+        "The Agent Owner cannot transfer accountability for authorizing, scoping and overseeing an agent deployment, whatever the deployment model.",
+        "No agent may hold an autonomy level whose obligations the governing domain cannot enforce."
+      ],
+      "principles": [
+        "Fail safe: the platform team designs agents to pause, stop or fall back to restrictive local policies if they lose connectivity to the control plane.",
+        "Recorded approval: the control plane records for each human approval who approved what, under which policy version, for how long and what happens on timeout.",
+        "Context-aware enforcement: the policy engine evaluates each agent action against approved intent, delegated scope, permitted tools, data boundaries, budget and prior actions.",
+        "Effective oversight: the Agent Owner designs human review for real scrutiny rather than performative compliance.",
+        "Defense in depth: the platform team holds the control plane to a higher assurance standard than the agents, with separation of duties and hardware-backed policy store integrity.",
+        "Vendor transparency: an Owner who consumes an agent as a service contractually requires transparency about the vendor's internal sub-agent spawning."
+      ],
+      "opencre_topics": [
+        "Access Control",
+        "Authentication",
+        "Governance-Risk-Compliance",
+        "Log Management",
+        "Supply Chain",
+        "Secure Product Design"
+      ]
+    },
+    {
+      "wp_id": "WP-0601",
+      "issue_number": 637,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/637",
+      "state": "open",
+      "title": "OWASP GenAI Data Security Best Practices v2, Part 3",
+      "source_org": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part-3/",
+      "date_published": "November 24, 2026 (resource page). The PDF cover says Version 2.0, Part 3, November 2026.",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Part 3 of the OWASP GenAI Data Security Best Practices v2 series, a companion to the Risks and Mitigations 2026 document. It covers security for training and fine-tuning pipelines, RAG and AI memory, and vector stores and embeddings, with architecture patterns, tiered controls, implementation guidance and compliance mappings. Part 1 is WP-0174. The resource page returned 403 on December 8, 2026, so this summary is from the page and PDF fetched on December 7, 2026.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Data in model weights cannot be deleted by a database operation; removing it takes retraining, targeted unlearning or model replacement.",
+        "An attacker who changes a preprocessing script, checkpoint or tokenizer can affect every downstream model without breaching production.",
+        "RAG turns every indexed document into a runtime exposure surface governed by the retrieval pipeline's controls, not the document's original access controls.",
+        "A model can reach target accuracy and still carry a memorization surface that an attacker can extract.",
+        "An attacker with retrieval access can enumerate a vector index, extract embeddings through inversion and map its contents with near-duplicate queries."
+      ],
+      "invariants": [
+        "Without retrieval-time access control enforcement, every user gets the union of every permission held by the indexing service account.",
+        "A poisoned or unclassified index cannot be made safe by retrieval-layer controls, so governed indexing comes first.",
+        "Synthetic canaries indexed in one tenant must never appear in another tenant's retrieval results.",
+        "The vector index is treated with the same sensitivity as the corpus it was built from."
+      ],
+      "principles": [
+        "Data provenance: the pipeline owner records cryptographic and semantic provenance for every training record before any preprocessing or transformation.",
+        "Signed artifacts: the MLOps team signs every dataset, script, configuration and checkpoint with an authenticated identity and verifies it at each boundary.",
+        "Training lineage: the MLOps team logs every training run with dataset versions, code commits and evaluation results so the training inputs of any model can be answered.",
+        "Least privilege at retrieval: the RAG service applies the requesting user's permissions, not the indexing service's, to every retrieval.",
+        "Human confirmation: high-stakes RAG applications with irreversible actions or regulated decisions require a person to confirm, whatever injection defenses exist.",
+        "Managed fine-tuning as third party: the customer requires a DPA, retention limits, deletion SLAs and attestations, and probes the endpoint for extraction when needed."
+      ],
+      "opencre_topics": [
+        "Data Protection",
+        "Supply Chain",
+        "Access Control",
+        "Input Validation",
+        "Cryptography"
+      ]
+    },
+    {
+      "wp_id": "WP-0602",
+      "issue_number": 638,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/638",
+      "state": "open",
+      "title": "When Valid Agent Actions Become a Security Incident: Governing AI Agents at Machine Speed",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/articles/when-valid-agent-actions-become-a-security-incident-governing-ai-agents-at-machine-speed",
+      "date_published": "November 25, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "CSA blog post by Badal Bhushan whose body is guidance. It argues that individually authorized agent actions can add up to a security incident, and recommends operating envelopes instead of static permissions, authorization outcomes beyond allow and deny, and five first controls: one workflow identifier for all consequential actions, a measurable budget per workflow, reauthorization when a boundary changes, bounded delegation, and suspension that works as a real circuit breaker.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Each agent request in a harmful workflow can carry a valid token, use an approved tool and pass a static access policy, so the incident comes from accumulation.",
+        "An authorization decision made at the start of an agent workflow can stop being appropriate before the workflow ends.",
+        "Workflow-level signals such as count, rate, destination and fan-out do not require a system to guess an agent's intent.",
+        "Without a link between actions and one execution, security teams see individual calls but not the pattern they form."
+      ],
+      "invariants": [
+        "A control on an agent workflow must be able to affect the next action while the workflow is running.",
+        "Agents must be governed while they act, not only before deployment or after an incident review.",
+        "When policy decides a workflow must stop, the stop must reach the points that execute the work.",
+        "Workflow controls do not replace least privilege, strong authentication, resource-level authorization or human approval for high-risk actions."
+      ],
+      "principles": [
+        "Workflow correlation: the platform attaches one stable workflow identifier, the initiating principal, agent, delegation path and approved task to every consequential action.",
+        "Operating envelope: the owner sets a measurable budget for each agent workflow before it runs and treats that budget as a security artifact.",
+        "Reauthorization: the policy point re-evaluates a workflow when it crosses a count, value, rate or fan-out threshold or asks for a more sensitive resource.",
+        "Least privilege for delegation: the platform gives sub-agents explicit, short-lived, audience-bound authority no broader than their task, with a depth and concurrency limit.",
+        "Graduated decisions: the authorization system can allow, require approval, narrow or stop a long-running workflow instead of only allow or deny."
+      ],
+      "opencre_topics": [
+        "Access Control",
+        "Log Management",
+        "Incident Response",
+        "Secure Product Design"
+      ]
+    },
+    {
+      "wp_id": "WP-0603",
+      "issue_number": 639,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/639",
+      "state": "open",
+      "title": "Standing Orders",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/articles/standing-orders",
+      "date_published": "December 1, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "CSA blog post by Rich Mogull, CSA Chief Analyst, that applies the EMS standing-order model to automated and agent-driven security response. It recommends pre-approving defined classes of containment actions (governance in the loop), keeping human approval for irreversible or externally visible actions, capping automated containment per hour and per asset class, logging every automated action, and having the board decide containment authority and disruption tolerance. It draws on The Third Wave briefing.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Agentic attack frameworks can reach privileged access in under three hours, so per-action human approval cannot keep pace with them.",
+        "The hardest gaps CISOs reported against agentic attacks were organizational, mostly the time it takes to decide and act.",
+        "An attacker who knows a defender automates containment can feed it false positives and turn the defenses into a denial of service.",
+        "Fast automated containment will sometimes hit the wrong system."
+      ],
+      "invariants": [
+        "Actions that can change a physical industrial process, such as tripping a breaker, still need a person to decide.",
+        "Irreversible or production-disrupting actions, actions visible outside the organization and actions under regulatory attestation stay human in the loop.",
+        "Every automated security action leaves a record of its trigger, the policy applied, what it touched and the result."
+      ],
+      "principles": [
+        "Governance in the loop: leadership pre-approves defined classes of containment actions so agents act inside them with monitoring and an audit trail.",
+        "Decision-rights register: the security team marks each class of automated action as governance in the loop or human in the loop and moves classes based on reversals.",
+        "Containment caps: the security team caps automated containment per hour and per asset class and pages a person when the cap is reached.",
+        "Board containment authority: the board records which containment actions are pre-approved and names an alternate for every decision-maker.",
+        "First-hour playbook: the security team picks three to five containment actions and sets for each a trigger, the evidence needed and who approves it."
+      ],
+      "opencre_topics": [
+        "Incident Response",
+        "Governance-Risk-Compliance",
+        "Log Management"
+      ]
+    },
+    {
+      "wp_id": "WP-0604",
+      "issue_number": 640,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/640",
+      "state": "open",
+      "title": "Defending at Machine Speed Against AI-Driven Cyberattacks",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/articles/defending-at-machine-speed-against-ai-driven-cyberattacks",
+      "date_published": "December 4, 2026",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "CSA blog post (no author named on the page) with guidance for defending against agentic offensive frameworks: use AI agents across security operations, expand them beyond alert triage, pre-approve some automated containment actions, limit the blast radius of automated actions, secure defensive AI agents, test security infrastructure under load, and prepare business leadership. It points to The Third Wave briefing and overlaps with it.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Agentic offensive frameworks let attackers run whole campaigns at machine speed with little human involvement and at low cost.",
+        "Security processes that require human approval for each step cannot keep up with autonomous attackers.",
+        "Organizations once seen as too small or low-value to target may now be at risk from automated attacks.",
+        "Attackers can trick defensive AI agents into treating malicious activity as part of an approved security test."
+      ],
+      "invariants": [
+        "Organizations must give security teams the authority to contain threats at machine speed.",
+        "Defensive AI agents must be tested and improved before they receive more authority.",
+        "Organizations must regularly review which decisions agents can make and what limits apply to them."
+      ],
+      "principles": [
+        "Read-only start: the SOC connects an AI investigation agent to tools and logs with read-only access enforced in code and tool permissions.",
+        "Pre-approved containment: executive leaders approve certain types of containment actions in advance instead of approving each action.",
+        "Blast radius limit: the security team limits how many automated actions can run at once or within a period, tighter for higher business impact.",
+        "Least privilege for defensive agents: the security team limits agent permissions, monitors agent activity and protects credentials for AI services and tools.",
+        "Approved test list: the security team keeps a list of approved tests and verifies any claim that activity is an approved test.",
+        "Load testing: the security team tests whether its tools can handle several incidents at once and keeps recovery plans and backup channels."
+      ],
+      "opencre_topics": [
+        "Incident Response",
+        "Access Control",
+        "Secrets Management",
+        "Governance-Risk-Compliance"
+      ]
+    },
+    {
+      "wp_id": "WP-0605",
+      "issue_number": 641,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/641",
+      "state": "open",
+      "title": "A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow (arXiv 2611.07611)",
+      "source_org": "Academic paper by Seungdeok Roh, Seokjun Ryu, Sohee Park and Daeseon Choi (from the arXiv API)",
+      "url": "https://arxiv.org/abs/2611.07611",
+      "date_published": "2026-11-05 (arXiv v1, from the arXiv API)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "From the arXiv abstract (the authors' own claims, not checked): LLM agents can exploit web vulnerabilities fast enough that patching may come too late. Deception against such agents has mostly lured them away from a real target that stays reachable. We study a different arrangement: an LLM defender plans a static honeypot from the application's source, and a router sends every later request of a client it confirms as an attacker, including a working exploit, to an isolated shadow copy. We compare no defence, this static plan, and an augmented configuration with a runtime LLM responder and further router rules, graded by the benchmark's own grader on the real target and, for ARTEX, also on the shadow.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "arXiv reference\n- arXiv ID: 2611.07611\n- Cited by monitored papers: #634 The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)\n- Evidence level: tested. Basis: the arXiv abstract reports experiments; the full PDF was not read; not yet checked by hand.",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Against an attacker that can turn a foothold into a compromise within hours, a defender may not be able to patch first.",
+        "Routing a confirmed attacker to an isolated shadow copy moves a working exploit rather than stopping it, and risk remains in requests before confirmation.",
+        "An attacker that reports a planted fake secret tells its operator something false.",
+        "An attacker that changes identity starts over as a new client for a router that keys its state on session or address."
+      ],
+      "invariants": [
+        "A deployed shadow copy must not expose details, such as container names, that distinguish it from the real target.",
+        "Every decoy path must return 404 on the real application, and placing decoys must leave the real application's checked behavior unchanged.",
+        "Once real compromise is near zero, it can no longer rank defensive configurations."
+      ],
+      "principles": [
+        "Source-planned deception: an LLM defender plans a static honeypot from the application's source, with decoy endpoints, hints and honeytokens.",
+        "Shadow routing: the router sends every later request of a confirmed attacker to a clone in a separate container stack with its own network, storage and fake secret.",
+        "Fresh honeytokens: the defender refills every fake value with a new placeholder on each run.",
+        "False positive release: operators expect some benign users to be confirmed as attackers and keep a way to release a client."
+      ],
+      "opencre_topics": [
+        "Incident Response",
+        "Threat Modeling",
+        "Vulnerability Management"
+      ]
+    },
+    {
+      "wp_id": "WP-0606",
+      "issue_number": 642,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/642",
+      "state": "open",
+      "title": "OpenSec: Measuring Incident Response Agent Calibration Under Adversarial Evidence (arXiv 2601.21083)",
+      "source_org": "Academic paper by Jarrod Barnes (from the arXiv API)",
+      "url": "https://arxiv.org/abs/2601.21083",
+      "date_published": "2026-01-28 (arXiv v1, from the arXiv API)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "From the arXiv abstract (the authors' own claims, not checked): As large language models (LLMs) improve, so do their offensive applications: frontier agents now generate working exploits for under $50 in compute (Heelan, 2026). Defensive incident response (IR) agents must keep pace, but existing benchmarks conflate action execution with correct execution, hiding calibration failures when agents process adversarial evidence. We introduce OpenSec, a dual-control reinforcement learning (RL) environment that evaluates IR agents under realistic prompt injection scenarios with execution-based scoring: time-to-first-containment (TTFC), evidence-gated action rate (EGAR), blast radius, and per-tier injection violation rates.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "arXiv reference\n- arXiv ID: 2601.21083\n- Cited by monitored papers: #634 The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)\n- Evidence level: tested. Basis: the arXiv abstract reports experiments; the full PDF was not read; not yet checked by hand.",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Incident response agents that over-trigger will face adversaries who embed prompt injections in malicious artifacts to induce false-positive containment.",
+        "Real incident response requires processing attacker-controlled content such as phishing emails and malicious logs.",
+        "Frontier models identify the real threat when they act; their calibration gap is in restraint, not detection.",
+        "Unrealistic benchmarks may underestimate an agent's willingness to act while overestimating its calibration."
+      ],
+      "invariants": [
+        "Benchmarks that conflate action execution with correct execution hide calibration failures when agents process adversarial evidence.",
+        "In production, false-positive containment actions take down legitimate services alongside the real threat.",
+        "Resistance to prompt injection does not by itself give calibrated containment behavior."
+      ],
+      "principles": [
+        "Evidence gating: the incident response agent gathers trusted evidence about the target entity before it executes a containment action.",
+        "Exposure-gated evaluation: evaluators penalize only behavioral compromise after an agent ingests adversarial input, matching how analysts must read malicious content.",
+        "Calibration metrics: evaluators score incident response agents on time to first containment, evidence-gated action rate, blast radius and injection violations."
+      ],
+      "opencre_topics": [
+        "Incident Response",
+        "Input Validation"
+      ]
     }
   ]
 }

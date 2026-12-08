@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "date": "2026-12-08",
+  "repository": "billbrietstout/ai-security-whitepaper-monitor",
+  "project_owner": "billbrietstout",
+  "project_number": 2,
+  "project_id": "PVT_kwHOAIE7SM4BpZ2U",
+  "batch_size": 25,
+  "updated": "2026-12-08T17:08:41.208031+00:00",
+  "done": [
+    "WP-0598",
+    "WP-0599",
+    "WP-0600",
+    "WP-0601",
+    "WP-0602",
+    "WP-0603",
+    "WP-0604",
+    "WP-0605",
+    "WP-0606"
+  ],
+  "pending": [],
+  "issues": {
+    "WP-0598": 634,
+    "WP-0599": 635,
+    "WP-0600": 636,
+    "WP-0601": 637,
+    "WP-0602": 638,
+    "WP-0603": 639,
+    "WP-0604": 640,
+    "WP-0605": 641,
+    "WP-0606": 642
+  },
+  "created_issues": {
+    "WP-0598": 634,
+    "WP-0599": 635,
+    "WP-0600": 636,
+    "WP-0601": 637,
+    "WP-0602": 638,
+    "WP-0603": 639,
+    "WP-0604": 640,
+    "WP-0605": 641,
+    "WP-0606": 642
+  },
+  "items": [
+    {
+      "wp_id": "WP-0598",
+      "title": "The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/aof",
+      "url_key": "https://cloudsecurityalliance.org/artifacts/aof",
+      "date_published": "November 25, 2026 (CSA catalog release date). The PDF cover says Version 0.83, DRAFT, original release date November 24, 2026.",
+      "summary": "Expedited strategy briefing by the CSA CISO Community with [un]prompted, SANS, RSAC, Knostic, FIRST and others on defending against agentic offensive frameworks such as ARTEX. It gives an updated risk register, controls mapped to the Frontier Ready Maturity Model, immediate actions for CISOs, and recommendations for boards and security vendors. It draws on incidents and practices that CISOs reported in a November 2026 briefing.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 634,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeAHsg",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlNoY",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:06:08.183166+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:06:22.068521+00:00",
+          "step": "issue_open",
+          "issue_number": 634
+        },
+        {
+          "at": "2026-12-08T17:06:24.377343+00:00",
+          "step": "done",
+          "issue_number": 634,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlNoY"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0599",
+      "title": "AI Agents: Definition, Capabilities and Taxonomy of Foundation-Model Agents",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-agents-definition-capabilities-and-taxonomy-of-foundation-model-agents",
+      "url_key": "https://cloudsecurityalliance.org/artifacts/ai-agents-definition-capabilities-and-taxonomy-of-foundation-model-agents",
+      "date_published": "December 7, 2026 (CSA catalog release date)",
+      "summary": "Part of CSA's AI agents series. It proposes an operational definition of a foundation-model agent, 14 agent capabilities in five clusters, and a classification system with seven dimensions and six autonomy levels. It separates what an agent can do, what it is authorized to do, and what risks it creates, and gives assessment examples and a reference procedure for agent governance, including the Agent Owner's responsibilities.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 635,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeAcrQ",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlN_8",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:06:08.183457+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:06:37.832593+00:00",
+          "step": "issue_open",
+          "issue_number": 635
+        },
+        {
+          "at": "2026-12-08T17:06:39.659453+00:00",
+          "step": "done",
+          "issue_number": 635,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlN_8"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0600",
+      "title": "Securing the Agentic Control Plane: Definition, Goals, Capabilities, and Vision",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/securing-the-agentic-control-plane",
+      "url_key": "https://cloudsecurityalliance.org/artifacts/securing-the-agentic-control-plane",
+      "date_published": "December 7, 2026 (CSA catalog release date)",
+      "summary": "Part of CSA's AI agent research series. It defines the Agentic Control Plane as the set of distributed control surfaces through which an Agent Owner keeps authority over agent behavior at runtime, sets six strategic objectives and eight core functions, maps capabilities across the ten layers of CSA's AI Agent Reference Architecture, and gives guidance for implementing and securing it with existing technologies, standards and the AI Controls Matrix.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 636,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeAubQ",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlONE",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:06:08.183730+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:06:51.483227+00:00",
+          "step": "issue_open",
+          "issue_number": 636
+        },
+        {
+          "at": "2026-12-08T17:06:53.267462+00:00",
+          "step": "done",
+          "issue_number": 636,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlONE"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0601",
+      "title": "OWASP GenAI Data Security Best Practices v2, Part 3",
+      "source": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part-3/",
+      "url_key": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part-3",
+      "date_published": "November 24, 2026 (resource page). The PDF cover says Version 2.0, Part 3, November 2026.",
+      "summary": "Part 3 of the OWASP GenAI Data Security Best Practices v2 series, a companion to the Risks and Mitigations 2026 document. It covers security for training and fine-tuning pipelines, RAG and AI memory, and vector stores and embeddings, with architecture patterns, tiered controls, implementation guidance and compliance mappings. Part 1 is WP-0174. The resource page returned 403 on December 8, 2026, so this summary is from the page and PDF fetched on December 7, 2026.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 637,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeA_Xw",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlOo4",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:06:08.183991+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:07:04.786537+00:00",
+          "step": "issue_open",
+          "issue_number": 637
+        },
+        {
+          "at": "2026-12-08T17:07:06.566882+00:00",
+          "step": "done",
+          "issue_number": 637,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlOo4"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0602",
+      "title": "When Valid Agent Actions Become a Security Incident: Governing AI Agents at Machine Speed",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/articles/when-valid-agent-actions-become-a-security-incident-governing-ai-agents-at-machine-speed",
+      "url_key": "https://cloudsecurityalliance.org/articles/when-valid-agent-actions-become-a-security-incident-governing-ai-agents-at-machine-speed",
+      "date_published": "November 25, 2026",
+      "summary": "CSA blog post by Badal Bhushan whose body is guidance. It argues that individually authorized agent actions can add up to a security incident, and recommends operating envelopes instead of static permissions, authorization outcomes beyond allow and deny, and five first controls: one workflow identifier for all consequential actions, a measurable budget per workflow, reauthorization when a boundary changes, bounded delegation, and suspension that works as a real circuit breaker.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 638,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeBToQ",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlPAM",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:06:08.184260+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:07:19.963401+00:00",
+          "step": "issue_open",
+          "issue_number": 638
+        },
+        {
+          "at": "2026-12-08T17:07:21.787847+00:00",
+          "step": "done",
+          "issue_number": 638,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlPAM"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0603",
+      "title": "Standing Orders",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/articles/standing-orders",
+      "url_key": "https://cloudsecurityalliance.org/articles/standing-orders",
+      "date_published": "December 1, 2026",
+      "summary": "CSA blog post by Rich Mogull, CSA Chief Analyst, that applies the EMS standing-order model to automated and agent-driven security response. It recommends pre-approving defined classes of containment actions (governance in the loop), keeping human approval for irreversible or externally visible actions, capping automated containment per hour and per asset class, logging every automated action, and having the board decide containment authority and disruption tolerance. It draws on The Third Wave briefing.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 639,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeBmMg",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlPR4",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:06:08.184519+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:07:34.646959+00:00",
+          "step": "issue_open",
+          "issue_number": 639
+        },
+        {
+          "at": "2026-12-08T17:07:36.602835+00:00",
+          "step": "done",
+          "issue_number": 639,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlPR4"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0604",
+      "title": "Defending at Machine Speed Against AI-Driven Cyberattacks",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/articles/defending-at-machine-speed-against-ai-driven-cyberattacks",
+      "url_key": "https://cloudsecurityalliance.org/articles/defending-at-machine-speed-against-ai-driven-cyberattacks",
+      "date_published": "December 4, 2026",
+      "summary": "CSA blog post (no author named on the page) with guidance for defending against agentic offensive frameworks: use AI agents across security operations, expand them beyond alert triage, pre-approve some automated containment actions, limit the blast radius of automated actions, secure defensive AI agents, test security infrastructure under load, and prepare business leadership. It points to The Third Wave briefing and overlaps with it.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 640,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeB3kQ",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlPhM",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:06:08.184775+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:07:48.563882+00:00",
+          "step": "issue_open",
+          "issue_number": 640
+        },
+        {
+          "at": "2026-12-08T17:07:50.570357+00:00",
+          "step": "done",
+          "issue_number": 640,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlPhM"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0605",
+      "title": "A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow (arXiv 2611.07611)",
+      "source": "Academic paper by Seungdeok Roh, Seokjun Ryu, Sohee Park and Daeseon Choi (from the arXiv API)",
+      "url": "https://arxiv.org/abs/2611.07611",
+      "url_key": "https://arxiv.org/abs/2611.07611",
+      "date_published": "2026-11-05 (arXiv v1, from the arXiv API)",
+      "summary": "From the arXiv abstract (the authors' own claims, not checked): LLM agents can exploit web vulnerabilities fast enough that patching may come too late. Deception against such agents has mostly lured them away from a real target that stays reachable. We study a different arrangement: an LLM defender plans a static honeypot from the application's source, and a router sends every later request of a client it confirms as an attacker, including a working exploit, to an isolated shadow copy. We compare no defence, this static plan, and an augmented configuration with a runtime LLM responder and further router rules, graded by the benchmark's own grader on the real target and, for ARTEX, also on the shadow.",
+      "body": "",
+      "arxiv_id": "2611.07611",
+      "cited_by": "#634 The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)",
+      "evidence_level": "tested. Basis: the arXiv abstract reports experiments; the full PDF was not read; not yet checked by hand.",
+      "status": "done",
+      "issue_number": 641,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeCmfw",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlQLo",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:08:12.480187+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:08:25.715064+00:00",
+          "step": "issue_open",
+          "issue_number": 641
+        },
+        {
+          "at": "2026-12-08T17:08:27.567396+00:00",
+          "step": "done",
+          "issue_number": 641,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlQLo"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0606",
+      "title": "OpenSec: Measuring Incident Response Agent Calibration Under Adversarial Evidence (arXiv 2601.21083)",
+      "source": "Academic paper by Jarrod Barnes (from the arXiv API)",
+      "url": "https://arxiv.org/abs/2601.21083",
+      "url_key": "https://arxiv.org/abs/2601.21083",
+      "date_published": "2026-01-28 (arXiv v1, from the arXiv API)",
+      "summary": "From the arXiv abstract (the authors' own claims, not checked): As large language models (LLMs) improve, so do their offensive applications: frontier agents now generate working exploits for under $50 in compute (Heelan, 2026). Defensive incident response (IR) agents must keep pace, but existing benchmarks conflate action execution with correct execution, hiding calibration failures when agents process adversarial evidence. We introduce OpenSec, a dual-control reinforcement learning (RL) environment that evaluates IR agents under realistic prompt injection scenarios with execution-based scoring: time-to-first-containment (TTFC), evidence-gated action rate (EGAR), blast radius, and per-tier injection violation rates.",
+      "body": "",
+      "arxiv_id": "2601.21083",
+      "cited_by": "#634 The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)",
+      "evidence_level": "tested. Basis: the arXiv abstract reports experiments; the full PDF was not read; not yet checked by hand.",
+      "status": "done",
+      "issue_number": 642,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABmeC3wQ",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlQac",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-08T17:08:12.480335+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-08T17:08:39.312844+00:00",
+          "step": "issue_open",
+          "issue_number": 642
+        },
+        {
+          "at": "2026-12-08T17:08:41.207860+00:00",
+          "step": "done",
+          "issue_number": 642,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhPlQac"
+        }
+      ]
+    }
+  ]
+}
