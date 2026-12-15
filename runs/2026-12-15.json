@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "date": "2026-12-15",
+  "repository": "billbrietstout/ai-security-whitepaper-monitor",
+  "project_owner": "billbrietstout",
+  "project_number": 2,
+  "project_id": "PVT_kwHOAIE7SM4BpZ2U",
+  "batch_size": 25,
+  "updated": "2026-12-15T17:06:09.020745+00:00",
+  "done": [
+    "WP-0607",
+    "WP-0608",
+    "WP-0609",
+    "WP-0610",
+    "WP-0611",
+    "WP-0612",
+    "WP-0613",
+    "WP-0614",
+    "WP-0615"
+  ],
+  "pending": [],
+  "issues": {
+    "WP-0607": 644,
+    "WP-0608": 645,
+    "WP-0609": 646,
+    "WP-0610": 647,
+    "WP-0611": 648,
+    "WP-0612": 649,
+    "WP-0613": 650,
+    "WP-0614": 651,
+    "WP-0615": 652
+  },
+  "created_issues": {
+    "WP-0607": 644,
+    "WP-0608": 645,
+    "WP-0609": 646,
+    "WP-0610": 647,
+    "WP-0611": 648,
+    "WP-0612": 649,
+    "WP-0613": 650,
+    "WP-0614": 651,
+    "WP-0615": 652
+  },
+  "items": [
+    {
+      "wp_id": "WP-0607",
+      "title": "Agent Shared Security and Safety Responsibility Model (Agent 3SRM)",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/agent-shared-security-and-safety-responsibility-model-agent-3srm",
+      "url_key": "https://cloudsecurityalliance.org/artifacts/agent-shared-security-and-safety-responsibility-model-agent-3srm",
+      "date_published": "December 14, 2026 (CSA catalog release date)",
+      "summary": "Per the CSA artifact page: the publication introduces the Agent Shared Security and Safety Responsibility Model (Agent 3SRM), which extends the CSA AI Controls Matrix to AI agent security and safety. It defines responsibilities across the supply chain and maps them to CSA's ten-layer AI Agent Reference Architecture. A central principle is that the Agent Owner keeps non-delegable accountability for authorizing deployment, defining permitted use, and ensuring oversight, while each provider stays responsible for its own components.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 644,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoymJMQ",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxxkI",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.463798+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:04:18.351886+00:00",
+          "step": "issue_open",
+          "issue_number": 644
+        },
+        {
+          "at": "2026-12-15T17:04:20.124684+00:00",
+          "step": "done",
+          "issue_number": 644,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxxkI"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0608",
+      "title": "AI Agents: Architecture and Control Plane",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-agents-architecture-and-control-plane",
+      "url_key": "https://cloudsecurityalliance.org/artifacts/ai-agents-architecture-and-control-plane",
+      "date_published": "December 14, 2026 (CSA catalog release date)",
+      "summary": "Per the CSA artifact page: part of CSA's seven-part series on AI agents, this publication gives an implementation-independent reference architecture for foundation-model agent systems. It has ten functional layers in three operational domains, describes six stages of the agentic control loop, maps fourteen agentic capabilities to the layers, and explains where Agentic Control Plane mechanisms operate.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 645,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoymbDA",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxx3M",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.463946+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:04:31.216681+00:00",
+          "step": "issue_open",
+          "issue_number": 645
+        },
+        {
+          "at": "2026-12-15T17:04:33.084630+00:00",
+          "step": "done",
+          "issue_number": 645,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxx3M"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0609",
+      "title": "OWASP GenAI Data Security Best Practices v2, Part 4",
+      "source": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/",
+      "url_key": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4",
+      "date_published": "December 11, 2026 (resource page)",
+      "summary": "Per the OWASP resource page: Part 4 covers securing agentic AI systems, multi-agent architectures, tools, plugins, skills, and Model Context Protocol (MCP) integrations. It gives architectural patterns and tiered security controls for agent identity, credential management, memory isolation, delegation, tool sandboxing, human oversight, and secure data exchange, with implementation guidance, tooling references, and compliance mappings.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 646,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoymtsQ",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxyH4",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.464075+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:04:44.588599+00:00",
+          "step": "issue_open",
+          "issue_number": 646
+        },
+        {
+          "at": "2026-12-15T17:04:46.708019+00:00",
+          "step": "done",
+          "issue_number": 646,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxyH4"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0610",
+      "title": "Super Intelligence Risk Management Framework (SI RMF 2.0), Initial Public Draft (NIST SP 2400-101 ipd)",
+      "source": "National Institute of Standards and Technology (NIST)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+      "url_key": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+      "date_published": "December 9, 2026 (NIST news release)",
+      "summary": "Per the NIST news release of December 9, 2026: a draft update to the AI Risk Management Framework 1.0, renamed the Super Intelligence Risk Management Framework 2.0. It responds to the 2025 White House AI Action Plan and to feedback since 2023, aims to be easier to use without changing the overall structure, and gives voluntary guidelines for building trustworthiness into the design, development, use, and evaluation of SI systems. Public comments are due February 8, 2027. News release: https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 647,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoynBLA",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxyWA",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.464202+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:04:57.749262+00:00",
+          "step": "issue_open",
+          "issue_number": 647
+        },
+        {
+          "at": "2026-12-15T17:04:59.503384+00:00",
+          "step": "done",
+          "issue_number": 647,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxyWA"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0611",
+      "title": "OWASP GenAI Data Security Best Practices v2, Part 2",
+      "source": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part2/",
+      "url_key": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part2",
+      "date_published": "November 16, 2026 (resource page)",
+      "summary": "Per the OWASP resource page: Part 2 gives a framework for data classification, governance, and lifecycle management across generative AI pipelines. It details twelve reusable architectural patterns (governed ingress, metadata propagation, retrieval boundaries, full-chain erasure, AI-BOM lineage, and federated policy enforcement) with tiered implementation guidance, tooling, and regulatory mappings.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 648,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoynULA",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxypY",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.464332+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:05:11.035500+00:00",
+          "step": "issue_open",
+          "issue_number": 648
+        },
+        {
+          "at": "2026-12-15T17:05:13.115659+00:00",
+          "step": "done",
+          "issue_number": 648,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxypY"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0612",
+      "title": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+      "source": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/",
+      "url_key": "https://genai.owasp.org/resource/securing-agentic-applications-v2",
+      "date_published": "November 10, 2026 (resource page)",
+      "summary": "Per the OWASP resource page: guidance for designing, developing, deploying, and securing agentic AI systems. It covers secure architectures, threat mitigation, identity and access controls, runtime protection, supply chain security, and assurance testing for single-agent and multi-agent environments.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 649,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoynpAw",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxy6M",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.464460+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:05:24.843297+00:00",
+          "step": "issue_open",
+          "issue_number": 649
+        },
+        {
+          "at": "2026-12-15T17:05:26.912900+00:00",
+          "step": "done",
+          "issue_number": 649,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxy6M"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0613",
+      "title": "Autonomous Pentest Assurance Standard (APAS)",
+      "source": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/autonomous-pentest-assurance-standard-apas",
+      "url_key": "https://cloudsecurityalliance.org/artifacts/autonomous-pentest-assurance-standard-apas",
+      "date_published": "November 4, 2026 (CSA catalog release date)",
+      "summary": "Per the CSA artifact page: APAS is a framework for evaluating the quality, reliability, and usability of evidence produced by AI-powered penetration testing systems. It defines how autonomous systems declare what they tested, under what conditions, and with what evidence, includes requirements for measuring pentest quality, validating findings, documenting coverage, and supporting independent review, and separates levels of autonomy, assurance, and reliance.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "theoretical",
+      "status": "done",
+      "issue_number": 650,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoyn_Fg",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxzOo",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.464586+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:05:39.193511+00:00",
+          "step": "issue_open",
+          "issue_number": 650
+        },
+        {
+          "at": "2026-12-15T17:05:41.111544+00:00",
+          "step": "done",
+          "issue_number": 650,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxzOo"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0614",
+      "title": "Analyzing LLM-Generated Document Metadata to Identify Fraud and Phishing: Finding the Fingerprints That Generated Documents Leave Behind",
+      "source": "SANS Institute",
+      "url": "https://www.sans.org/white-papers/analyzing-llm-generated-document-metadata-to-identify-fraud-phishing-finding-fingerprints-that-generated-documents-leave-behind",
+      "url_key": "https://www.sans.org/white-papers/analyzing-llm-generated-document-metadata-to-identify-fraud-phishing-finding-fingerprints-that-generated-documents-leave-behind",
+      "date_published": "December 11, 2026 (SANS page)",
+      "summary": "Per the SANS page (author listed as Alex Achs): the study measures whether document metadata can separate machine-generated files from human-authored ones for fraud and phishing screening. It extracted metadata from 652 files. A ten-signal ruleset flagged 162 of 165 AI-generated files and none of 308 human-authored files, but also flagged all 25 human-written control files produced through the same code libraries, so the signals identify programmatic generation, not AI authorship. Removing metadata cut flagged AI files from 162 to 34.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "tested",
+      "status": "done",
+      "issue_number": 651,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoyoVyA",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxzhE",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.464712+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:05:53.172810+00:00",
+          "step": "issue_open",
+          "issue_number": 651
+        },
+        {
+          "at": "2026-12-15T17:05:55.204049+00:00",
+          "step": "done",
+          "issue_number": 651,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxzhE"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0615",
+      "title": "Persuasion Amplification in AI-Assisted Phishing: A Quantitative Analysis",
+      "source": "SANS Institute",
+      "url": "https://www.sans.org/white-papers/persuasion-amplification-ai-assisted-phishing-quantitative-analysis",
+      "url_key": "https://www.sans.org/white-papers/persuasion-amplification-ai-assisted-phishing-quantitative-analysis",
+      "date_published": "December 11, 2026 (SANS page)",
+      "summary": "Per the SANS page summary: a quantitative study finding that AI rewriting of phishing emails increases friendliness and rapport-building cues far more than urgency or authority cues, so AI-assisted phishing may not match what awareness training describes. The full paper was not read in this pass.",
+      "body": "",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "tested",
+      "status": "done",
+      "issue_number": 652,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABoyoqVw",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxzy8",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-15T17:04:05.464839+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-15T17:06:06.889595+00:00",
+          "step": "issue_open",
+          "issue_number": 652
+        },
+        {
+          "at": "2026-12-15T17:06:09.020610+00:00",
+          "step": "done",
+          "issue_number": 652,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhRxzy8"
+        }
+      ]
+    }
+  ]
+}

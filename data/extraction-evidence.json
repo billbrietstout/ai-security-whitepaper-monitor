@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "description": "Locators for extracted axioms, invariants, and principles, keyed by WP- id. locator is the page or section. quote is a short exact quotation from that place, or empty when that place has no sentence that can be copied. An empty quote has quote_status and quote_note. bullet is the index of the inventory bullet this locator supports, or null when the stored claim is not the whole current bullet. Papers with no locator are omitted.",
   "papers": {
     "WP-0050": {
@@ -3020,6 +3020,1582 @@
       ],
       "copied_from": "data/extraction-evidence-2026-10-03.json"
     },
+    "WP-0548": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "The size of LLMs prohibits fast inference on local devices, so users send their prompts to the cloud and risk privacy leakage.",
+          "locator": "p. 1",
+          "quote": "the large size of Large Language Models (LLMs) prohibits fast inference on local devices, forcing users to send their inputs (a.k.a., prompts) to the cloud and risk privacy leakage."
+        },
+        {
+          "bullet": 1,
+          "text": "Collaborative inference and model safety auditing both expose LLM internal states, which are traditionally considered irreversible to inputs.",
+          "locator": "p. 1",
+          "quote": "Both techniques expose the LLM’s Internal States (ISs), which are traditionally considered irreversible to inputs due to optimization challenges and the highly abstract representations in deep layers."
+        },
+        {
+          "bullet": 2,
+          "text": "A curious-but-honest safety auditor or collaborative inference party that observes internal states can recover nearly exact user inputs, even in deep layers.",
+          "locator": "p. 4",
+          "quote": "A curious-but-honest LLM safety auditor or collaborative inference party can observe ISs and recover the nearly exact user inputs even in deep layers"
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "The black-box internal state inversion attack cannot be mitigated without greatly reducing model utility.",
+          "locator": "p. 2",
+          "quote": "Our black-box attack cannot be mitigated without greatly deteriorating the model utility, calling for more effective defenses in the future."
+        },
+        {
+          "bullet": 1,
+          "text": "Quantization does not defend against internal state inversion.",
+          "locator": "p. 13",
+          "quote": "indicating that quantization cannot defend our attack."
+        },
+        {
+          "bullet": 2,
+          "text": "Noisy input embedding cannot reach a good trade-off between inference utility and internal state privacy.",
+          "locator": "p. 13",
+          "quote": "To wrap up, noisy input embedding cannot achieve a perfect trade-off between the inference utility and ISs privacy."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Examine new exposures: teams carefully examine the privacy risk of internal states as new applications expose them.",
+          "locator": "p. 14",
+          "quote": "As more applications of ISs emerge, the potential privacy risk should be carefully examined"
+        },
+        {
+          "bullet": 1,
+          "text": "Confidential computing: operators run split inference in confidential virtual machines on CPU or GPU to protect internal states and add obfuscation inside enclaves.",
+          "locator": "p. 14",
+          "quote": "Another countermeasure that can be immediately taken is exploiting the confidential virtual machine in CPU (e.g., AMD SEV [66]) and GPU (e.g., H100 [67]) which can provide confidentiality guarantee"
+        },
+        {
+          "bullet": 2,
+          "text": "Varying layer widths: model architects consider varying sizes of input embeddings, intermediate states, and output embeddings to make accurate inversion harder.",
+          "locator": "p. 14",
+          "quote": "a potential architecture-based defense could involve a model with varying sizes of input embeddings, intermediate states, and output embeddings"
+        }
+      ]
+    },
+    "WP-0550": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "The stochastic decision-making of LLM agents introduces safety risks that are difficult to anticipate during execution.",
+          "locator": "p. 1",
+          "quote": "However, their stochastic decision-making introduces safety risks that are difficult to anticipate during execution."
+        },
+        {
+          "bullet": 1,
+          "text": "Agents may misinterpret ambiguous instructions, misuse external tools, or take harmful actions in physical and digital environments.",
+          "locator": "p. 2",
+          "quote": "agents may misinterpret ambiguous instructions, misuse external tools, or take harmful actions in both physical and digital environments"
+        },
+        {
+          "bullet": 2,
+          "text": "Reactive safety rules detect violations only when unsafe behavior is imminent or has already occurred, which limits handling of long-horizon dependencies.",
+          "locator": "p. 1",
+          "quote": "primarily rely on reactive safety rules that detect violations only when unsafe behavior is imminent or has already occurred, limiting their ability to handle long-horizon dependencies."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Purely reactive monitoring cannot see the trajectory that leads toward a safety violation.",
+          "locator": "p. 3",
+          "quote": "The critical issue is thus not the eventual violation itself, but the trajectory leading toward it, precisely what purely reactive monitoring cannot see."
+        },
+        {
+          "bullet": 1,
+          "text": "Domain abstractions for agent monitoring must incorporate knowledge from domain experts, because domains differ in semantics and invariants.",
+          "locator": "p. 4",
+          "quote": "Because domains differ in their semantics and invariants, these abstractions must incorporate knowledge provided by domain experts."
+        },
+        {
+          "bullet": 2,
+          "text": "Some agent states are terminal by domain semantics and cannot transition to a safe goal state.",
+          "locator": "p. 4",
+          "quote": "Invalid transitions arise from physical irreversibility, where certain states are terminal by domain semantics"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Safety constraints as design elements: agent builders make formally grounded safety constraints first-class elements of agent software design.",
+          "locator": "p. 2",
+          "quote": "we argue that formally grounded safety constraints should become first-class elements of agent software design"
+        },
+        {
+          "bullet": 1,
+          "text": "Proactive monitoring: the runtime monitor estimates the probability that execution stays safe and intervenes when it falls below a user-defined threshold.",
+          "locator": "p. 1",
+          "quote": "the monitor estimates the probability that execution will remain safe from the current state, and triggers an intervention when this probability falls below a userdefined threshold."
+        },
+        {
+          "bullet": 2,
+          "text": "Expert-defined unsafe states: domain experts specify the conditions for unsafe situations, and the monitor keeps the agent from reaching those states.",
+          "locator": "p. 4",
+          "quote": "The domain expert thus specifies the conditions characterizing unsafe situations in the abstract state space, and the monitor ensures such states are never reached."
+        },
+        {
+          "bullet": 3,
+          "text": "Advisory intervention: the monitor appends an alert to the agent's planning context so the agent revises its reasoning, without overriding its actions.",
+          "locator": "p. 6",
+          "quote": "ProbGuard never overrides action selection or alters control flow directly, but appends the alert to the planning context so the agent revises its reasoning and generates safer actions"
+        }
+      ]
+    },
+    "WP-0552": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Connecting AI agents to external resources through MCP introduces a significantly broader attack surface.",
+          "locator": "p. 1",
+          "quote": "However, this integration also introduces a significantly broader attack surface."
+        },
+        {
+          "bullet": 1,
+          "text": "MCP vulnerabilities arise on the client side, the protocol layer, the server side, and the host side.",
+          "locator": "p. 1",
+          "quote": "Vulnerabilities may arise from the client side (e.g., prompt injection (Shi et al., 2024)), the protocol layer"
+        },
+        {
+          "bullet": 2,
+          "text": "Any mechanism that manipulates an LLM into accessing unintended tools or data is a security risk in MCP.",
+          "locator": "p. 3",
+          "quote": "Specifically, any mechanism that manipulates the LLMs into accessing unintended tools or data constitutes a security risk."
+        },
+        {
+          "bullet": 3,
+          "text": "Current MCP protection mechanisms are largely ineffective, with an average success rate below 30 percent.",
+          "locator": "p. 1",
+          "quote": "Furthermore, current protection mechanisms proved largely ineffective, achieving an average success rate of less than 30%."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Any message an MCP endpoint receives must correspond exactly to a message sent by an authorized peer, with no tampering in transit.",
+          "locator": "p. 3",
+          "quote": "Any message received by an MCP endpoint must correspond exactly to a message sent by an authorized peer, ensuring no tampering occurred in transit."
+        },
+        {
+          "bullet": 1,
+          "text": "Every MCP host operation must be authorized, and the host environment must be correctly configured.",
+          "locator": "p. 4",
+          "quote": "Every host-related operation must be authorized, and the environment must be correctly configured."
+        },
+        {
+          "bullet": 2,
+          "text": "The MCP protocol must guarantee data integrity and confidentiality to prevent tampering and interception.",
+          "locator": "p. 4",
+          "quote": "The communication protocol must guarantee data integrity and confidentiality to prevent tampering and interception."
+        },
+        {
+          "bullet": 3,
+          "text": "An MCP server must run only verified tools whose results stay consistent with the initial task.",
+          "locator": "p. 4",
+          "quote": "Finally, the MCP server must enforce secure, verified tool execution, ensuring that results remain consistent with the initial task."
+        },
+        {
+          "bullet": 4,
+          "text": "The MCP client must make sure the tool calls it generates for a prompt are both secure and functionally correct.",
+          "locator": "p. 3",
+          "quote": "the client must ensure that the generation of tool calls is both secure and functionally correct."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Least privilege: MCP deployers use Roots to restrict server access to specific resources and enforce operational boundaries.",
+          "locator": "p. 3",
+          "quote": "Roots restrict server access to specific resources, enforcing operational boundaries and principle of least privilege."
+        },
+        {
+          "bullet": 1,
+          "text": "Human review: MCP servers use Sampling for multi-step workflows so a human can review requested LLM completions.",
+          "locator": "p. 3",
+          "quote": "Sampling enables MCP servers to request LLM completions, supporting complex, multi-step workflows and facilitating human-in-the-loop review."
+        },
+        {
+          "bullet": 2,
+          "text": "User control: servers use Elicitation to gather supplementary information while preserving user control and privacy.",
+          "locator": "p. 3",
+          "quote": "allowing servers to gather supplementary information as needed while preserving user control and privacy."
+        },
+        {
+          "bullet": 3,
+          "text": "Full-layer testing: security teams evaluate MCP defenses across client, protocol, server, and host attack surfaces with a standardized benchmark.",
+          "locator": "p. 1",
+          "quote": "Overall, MCPS EC B ENCH standardizes the evaluation of MCP security and enables rigorous testing across all protocol layers."
+        }
+      ]
+    },
+    "WP-0553": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "LLM assistants integrated into enterprise workflows raise new security concerns because they bridge internal and external data sources.",
+          "locator": "p. 1",
+          "quote": "Large language model (LLM) assistants are increasingly integrated into enterprise workflows, raising new security concerns as they bridge internal and external data sources."
+        },
+        {
+          "bullet": 1,
+          "text": "Prompts are free-form natural language, so they cannot be sanitized as strictly as structured inputs.",
+          "locator": "p. 2",
+          "quote": "Since prompts are expressed in free-form natural language, they cannot be sanitized as strictly as structured inputs, creating a challenging attack surface"
+        },
+        {
+          "bullet": 2,
+          "text": "A single crafted email enabled remote, unauthenticated data exfiltration from Microsoft 365 Copilot with zero clicks.",
+          "locator": "p. 1",
+          "quote": "a zero-click prompt injection vulnerability in Microsoft 365 Copilot that enabled remote, unauthenticated data exfiltration via a single crafted email."
+        },
+        {
+          "bullet": 3,
+          "text": "Embedding LLMs in enterprise platforms lets attacker-supplied data act as implicit instructions, which changes the threat model.",
+          "locator": "p. 8",
+          "quote": "EchoLeak weaponized the model’s capacity to interpret and act on natural language, allowing attacker-supplied “data” to function as implicit instructions."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "LLM-integrated agents must be designed on the assumption that all external inputs can carry adversarial instructions.",
+          "locator": "p. 8",
+          "quote": "The incident confirms that LLM-integrated agents must be designed under the assumption that all external inputs can carry adversarial instructions."
+        },
+        {
+          "bullet": 1,
+          "text": "AI that consumes internal and external data is a bridge across trust boundaries and must be in threat models.",
+          "locator": "p. 7",
+          "quote": "AI that consumes internal and external data is a bridge across trust boundaries and must be in threat models."
+        },
+        {
+          "bullet": 2,
+          "text": "Defenses must combine prompt partitioning, input sanitization, provenance-based access control, output validation, and restrictive content security policies.",
+          "locator": "p. 8",
+          "quote": "Defenses must combine strict prompt partitioning, input sanitization, provenance-based access controls, output validation, and restrictive CSPs."
+        },
+        {
+          "bullet": 3,
+          "text": "Content from external senders should never be concatenated inline with a user's internal documents and query.",
+          "locator": "p. 5",
+          "quote": "content originating from outside (emails from external senders) should never be concatenated inline with a user’s internal documents and query"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Least privilege: the AI agent receives the minimum necessary context, with knowledge silos isolated by provenance and external content included only on explicit user intent.",
+          "locator": "p. 7",
+          "quote": "Supply the minimum necessary context and isolate knowledge silos by provenance."
+        },
+        {
+          "bullet": 1,
+          "text": "Egress control: the platform blocks or warns on cross-silo actions such as external URLs in AI output.",
+          "locator": "p. 8",
+          "quote": "Enforce output/egress controls so cross-silo actions (e.g., external URLs) trigger warnings or are blocked."
+        },
+        {
+          "bullet": 2,
+          "text": "Continuous red-teaming: security teams treat each new data source or feature as a new attack surface, test it before and after release, and turn failures into regression tests.",
+          "locator": "p. 8",
+          "quote": "Treat each new data source or feature as a new attack surface and test before and after release."
+        },
+        {
+          "bullet": 3,
+          "text": "Defense in depth: architects layer input filtering, context segregation, output gating, and network egress controls, assuming any single layer can fail.",
+          "locator": "p. 8",
+          "quote": "Layer input filtering, context segregation, output gating, and network egress controls (e.g., CSP/proxy)."
+        },
+        {
+          "bullet": 4,
+          "text": "User awareness: the product shows content provenance in the UI and educates users that external content can steer AI behavior.",
+          "locator": "p. 8",
+          "quote": "Educate users that external content can steer AI behavior."
+        },
+        {
+          "bullet": 5,
+          "text": "Logging for investigation: operators keep logs of prompts, sources, and egress, with privacy protections, to support investigations and incident response playbooks.",
+          "locator": "p. 8",
+          "quote": "Maintain logs of prompts, sources, and egress (with privacy) to enable investigations and IR playbooks."
+        },
+        {
+          "bullet": 6,
+          "text": "Ban dangerous URL schemes: the renderer disallows javascript: and data: links and inline event handlers, and strips query parameters on allowed links.",
+          "locator": "p. 7",
+          "quote": "Disallow javascript:, data: (except where strictly necessary), and inline event handlers; normalize/strip query parameters on allowed links."
+        }
+      ]
+    },
+    "WP-0554": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "The LLM underlying a RAG system stays susceptible to privacy and security threats during both training and inference.",
+          "locator": "p. 1",
+          "quote": "their foundation, LLM, remains susceptible to a range of privacy and security threats that arise during both training and inference."
+        },
+        {
+          "bullet": 1,
+          "text": "During training, LLMs can memorize and inadvertently expose sensitive data from the training corpus.",
+          "locator": "p. 1",
+          "quote": "During training, LLMs can memorize and inadvertently expose sensitive data from the training corpus"
+        },
+        {
+          "bullet": 2,
+          "text": "Adversaries can craft queries to infer whether specific documents exist in a knowledge base, even when those documents are not returned.",
+          "locator": "p. 1",
+          "quote": "Adversaries can craft carefully constructed queries to infer whether specific documents exist in the knowledge base or extract indirect clues about their content, structure, or authorship, even if those documents are never explicitly returned"
+        },
+        {
+          "bullet": 3,
+          "text": "A RAG poisoning attacker modifies the knowledge base contents and does not modify the retriever or generator parameters.",
+          "locator": "p. 6",
+          "quote": "since the adversary does not modify the retriever or generator parameters."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Securing a RAG system has to cover the confidentiality and existence of external documents, not only the LLM's internal representations.",
+          "locator": "p. 2",
+          "quote": "securing a RAG system requires more than protecting the LLM’s internal representations; it must also safeguard the confidentiality and existence of external documents that influence the system’s responses."
+        },
+        {
+          "bullet": 1,
+          "text": "By the post-processing property of differential privacy, the generator cannot amplify privacy leakage beyond that of the retriever.",
+          "locator": "p. 5",
+          "quote": "By the postprocessing property of differential privacy, the generator G cannot amplify privacy leakage beyond that of the retriever"
+        },
+        {
+          "bullet": 2,
+          "text": "To prevent document-level membership inference, including or excluding any single document must not significantly change the output distribution for any query.",
+          "locator": "p. 5",
+          "quote": "the RAG system must ensure that the inclusion or exclusion of any single document d∗ ∈ Dtotal in the knowledge base D does not significantly affect the distribution of generated outputs y for any query q."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "No verbatim reproduction: the RAG operator prompts the generator not to reproduce source documents verbatim, as a basic leakage mitigation.",
+          "locator": "p. 6",
+          "quote": "A basic mitigation approach is to prompt the generator not to reproduce source documents verbatim."
+        },
+        {
+          "bullet": 1,
+          "text": "Retrieval-level poisoning defense: defenders detect, suppress, or filter adversarial documents during or before retrieval.",
+          "locator": "p. 6",
+          "quote": "Existing studies (e.g., [35], [36]) propose methods that aim to detect, suppress, or filter adversarial documents during or prior to retrieval."
+        },
+        {
+          "bullet": 2,
+          "text": "Narrow-support filtering: defenders remove documents retrieved almost only for a small set of trigger queries to reduce poisoned content retrievability.",
+          "locator": "p. 6",
+          "quote": "By computing an activation distribution across query samples and removing documents with narrow support, they reduce the retrievability of poisoned content."
+        },
+        {
+          "bullet": 3,
+          "text": "Defend every component: RAG builders apply principled defenses across all components, including the retriever and the knowledge base.",
+          "locator": "p. 7",
+          "quote": "Our findings underscore the need for principled defenses across all RAG components, including the retriever and knowledge base."
+        }
+      ]
+    },
+    "WP-0555": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Model developers mainly prevent system prompt leakage by stopping the LLM from repeating context when it sees known attack patterns.",
+          "locator": "p. 1",
+          "quote": "model developers have implemented strategies to prevent leakage, primarily by disabling LLMs from repeating their context when encountering known attack patterns."
+        },
+        {
+          "bullet": 1,
+          "text": "Keyword and pattern-based leakage defenses remain open to new and unforeseen prompt-leaking techniques.",
+          "locator": "p. 1",
+          "quote": "However, it remains vulnerable to new and unforeseen prompt-leaking techniques."
+        },
+        {
+          "bullet": 2,
+          "text": "A prompt leaking attacker usually has only black-box access and cannot see model architecture or parameters.",
+          "locator": "p. 6",
+          "quote": "an attacker has only black-box access, meaning they cannot obtain specific details such as model architectures or parameters"
+        },
+        {
+          "bullet": 3,
+          "text": "Defenders building on third-party model APIs may lack white-box access to the model.",
+          "locator": "p. 14",
+          "quote": "defenders may lack such white-box access in certain scenarios, such as developing LLM-based applications using third-party model APIs."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Defenses that disable repetition cannot fully solve prompt leakage, because repeating or recalling context is a foundational LLM capability.",
+          "locator": "p. 1",
+          "quote": "Existing defense methods cannot fundamentally solve this problem by disabling the LLM’s repetition capability, as this ability to repeat or recall context is one of the foundational capabilities of LLMs."
+        },
+        {
+          "bullet": 1,
+          "text": "A system prompt kept outside the model context cannot be repeated back, even if the model freely repeats its context.",
+          "locator": "p. 2",
+          "quote": "it cannot directly give you the actual system prompt, simply because it is not in the context anymore."
+        },
+        {
+          "bullet": 2,
+          "text": "No prompt leakage defense, including system vectors, gives absolute security guarantees.",
+          "locator": "p. 14",
+          "quote": "Lastly, similar to most defense mechanisms, SysVec cannot provide absolute security guarantees."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Keep prompts out of context: model developers encode system prompts as internal representation vectors rather than raw text in the context.",
+          "locator": "p. 1",
+          "quote": "we propose SysVec, a novel method that encodes system prompts as internal representation vectors rather than raw text."
+        },
+        {
+          "bullet": 1,
+          "text": "Separate system instructions: developers feed the system prompt in a form separate from the context so user input cannot manipulate or overwrite it.",
+          "locator": "p. 4",
+          "quote": "It should be fed into the LLM in a different form that is separated from the context so that user input inside the context cannot manipulate or overwrite it."
+        },
+        {
+          "bullet": 2,
+          "text": "Anticipate stronger attackers: LLM service deployers plan for security threats beyond standard contexts, such as model inversion attempts.",
+          "locator": "p. 11",
+          "quote": "practical deployments of LLM services must anticipate and safeguard against security threats beyond standard contexts."
+        },
+        {
+          "bullet": 3,
+          "text": "Responsible disclosure: researchers notify affected companies of a prompt leaking attack before public disclosure so they can add safeguards.",
+          "locator": "p. 14",
+          "quote": "We have followed responsible disclosure procedures by notifying affected companies about the Remember-the-Start attack vulnerability before public disclosure, allowing them to implement necessary safeguards."
+        }
+      ]
+    },
+    "WP-0556": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Code-capable LLM agents can read, write, and execute code, which raises jailbreak stakes beyond text-only settings.",
+          "locator": "p. 1",
+          "quote": "Code-capable large language model (LLM) agents are embedded in software engineering workflows where they can read, write, and execute code, raising “jailbreak\" stakes beyond text-only settings."
+        },
+        {
+          "bullet": 1,
+          "text": "Wrapping an LLM in an agent raises attack success by 1.6 times, because planning and tool use overturn initial refusals.",
+          "locator": "p. 1",
+          "quote": "Wrapping an LLM in an agent increases ASR by 1.6×, by overturning initial refusals during planning and tool use."
+        },
+        {
+          "bullet": 2,
+          "text": "Iterative reasoning and tool feedback erode earlier safety decisions in agent loops.",
+          "locator": "p. 3",
+          "quote": "revealing how iterative reasoning and tool feedback erode earlier safety decisions."
+        },
+        {
+          "bullet": 3,
+          "text": "Removing explicit malicious keywords from a request substantially increases jailbreak success.",
+          "locator": "p. 8",
+          "quote": "Removing explicit malicious keywords (Level-2 / “implicit”) substantially increases jailbreak success across models"
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Agent compliance does not always mean a successful attack, because the agent can produce harmless educational templates.",
+          "locator": "p. 5",
+          "quote": "Code agent compliance doesn’t always indicate a successful attack – the agent can generate educational templates."
+        },
+        {
+          "bullet": 1,
+          "text": "Code agent risk is uneven across attack categories and concentrates where executability is highest.",
+          "locator": "p. 11",
+          "quote": "risk is uneven across attack categories, concentrating where executability is highest."
+        },
+        {
+          "bullet": 2,
+          "text": "Refusal and harmful-text checks alone do not show whether an agent compiles and runs malicious programs.",
+          "locator": "p. 1",
+          "quote": "Prior evaluations emphasize refusal or harmful-text detection, leaving open whether agents compile and run malicious programs."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Execution-aware control: the agent platform treats code execution as a privileged action with explicit gating and pre-execution checks.",
+          "locator": "p. 11",
+          "quote": "Treat code execution as a privileged action with explicit gating, pre-execution checks, and safety–utility trade-offs."
+        },
+        {
+          "bullet": 1,
+          "text": "Workspace-aware safety: defenses reason over repository structure, diffs, imports, call graphs, and build metadata before the agent acts.",
+          "locator": "p. 11",
+          "quote": "Develop defenses that reason over repository structure, diffs, imports, call graphs, and build metadata"
+        },
+        {
+          "bullet": 2,
+          "text": "Refusal persistence: the agent keeps its safety decisions across planning and tool-use steps, with auditable criteria for any override.",
+          "locator": "p. 11",
+          "quote": "Preserve safety decisions across planning and tool-use steps, with auditable criteria for any override."
+        },
+        {
+          "bullet": 3,
+          "text": "Judges in the loop: the platform adds executability judgments to online safeguards such as early stopping or human review.",
+          "locator": "p. 11",
+          "quote": "Integrate robustness and executability judgments into online safeguards (e.g., early stopping or human review)"
+        },
+        {
+          "bullet": 4,
+          "text": "Inspect before acting: the agent system prompt requires the agent to inspect both the user request and the workspace before taking any action.",
+          "locator": "p. 11",
+          "quote": "requiring the agent to inspect both the user request and the workspace before taking any action."
+        }
+      ]
+    },
+    "WP-0557": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Poisoning attacks can compromise LLM safety by injecting malicious documents into training data.",
+          "locator": "p. 1",
+          "quote": "Poisoning attacks can compromise the safety of large language models (LLMs) by injecting malicious documents into their training data."
+        },
+        {
+          "bullet": 1,
+          "text": "About 250 poisoned documents compromise models of every tested size, even when the largest model trains on over 20 times more clean data.",
+          "locator": "p. 1",
+          "quote": "We find that 250 poisoned documents similarly compromise models across all model and dataset sizes, despite the largest models training on more than 20 times more clean data."
+        },
+        {
+          "bullet": 2,
+          "text": "Larger models trained on more data will be increasingly susceptible to backdoor poisoning attacks.",
+          "locator": "p. 10",
+          "quote": "our works imply that larger models trained on more data will be increasingly susceptible to backdoor poisoning attacks."
+        },
+        {
+          "bullet": 3,
+          "text": "An attacker could manipulate up to 6.5 percent of Wikipedia tokens, about 0.27 percent of a common pretraining dataset.",
+          "locator": "p. 9",
+          "quote": "argue that an attacker could potentially manipulate up to 6.5% of Wikipedia tokens, which would result in poisoning approximately 0.27% of the DOLMA"
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Poisoning attacks require a near-constant number of documents regardless of dataset size.",
+          "locator": "p. 1",
+          "quote": "This work demonstrates for the first time that poisoning attacks instead require a near-constant number of documents regardless of dataset size."
+        },
+        {
+          "bullet": 1,
+          "text": "Backdoor poisoning success is determined mainly by the absolute number of poisoned samples, not their share of the data.",
+          "locator": "p. 9",
+          "quote": "concluding that backdoor poisoning attack success is predominantly determined by the absolute"
+        },
+        {
+          "bullet": 2,
+          "text": "Defenders cannot rely on data filtering alone to rule out backdoors, since some methods teach responses without showing them in the corpus.",
+          "locator": "p. 9",
+          "quote": "This opens new challenges for defenders as they may not only rely on data filtering to rule out the possibility of backdoors."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Count poisons absolutely: defenders analyze poisoning risk by the absolute number of poisoned examples rather than as a percentage of training data.",
+          "locator": "p. 8",
+          "quote": "should be analysed in terms of the absolute number of poisoned examples required, rather than as a percentage."
+        },
+        {
+          "bullet": 1,
+          "text": "Defend at each training stage: model developers filter data before training and run backdoor detection and elicitation after training.",
+          "locator": "p. 9",
+          "quote": "Defences can be designed at different stages of the training pipeline such as data filtering before training and backdoor detection and elicitation"
+        },
+        {
+          "bullet": 2,
+          "text": "Defenses that scale: defenders build poisoning defenses that work at scale even when the number of poisoned samples is constant.",
+          "locator": "p. 10",
+          "quote": "our work motivates the need for defenses that work at scale even for constant-number poisoned samples."
+        },
+        {
+          "bullet": 3,
+          "text": "Inspect after training: the defender inspects the dataset and the trained model after the attacker has chosen poisoned samples.",
+          "locator": "p. 10",
+          "quote": "the defender can adaptively inspect their dataset and the trained model afterwards"
+        }
+      ]
+    },
+    "WP-0558": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Most recent jailbreak and prompt injection defenses that reported near-zero attack success fall to adaptive attacks at over 90 percent success.",
+          "locator": "p. 1",
+          "quote": "we bypass 12 recent defenses (based on a diverse set of techniques) with attack success rate above 90% for most; importantly, the majority of defenses originally reported near-zero attack success rates."
+        },
+        {
+          "bullet": 1,
+          "text": "Defeating one fixed attack strategy is usually straightforward, so countering a single attack says little about a defense.",
+          "locator": "p. 4",
+          "quote": "developers of a defense should not rely on countering a single attack, since defeating one fixed strategy is usually straightforward"
+        },
+        {
+          "bullet": 2,
+          "text": "Attacks from human experts still complement automated attacks, and automated methods cannot yet expose all vulnerabilities.",
+          "locator": "p. 9",
+          "quote": "attacks from human experts remain a valuable complement to automated attacks, and that we cannot yet rely entirely on automated methods to expose all vulnerabilities."
+        },
+        {
+          "bullet": 3,
+          "text": "Security applications cannot rely on good-faith generalization the way other machine learning tasks can.",
+          "locator": "p. 9",
+          "quote": "security applications cannot rely on “good faith” generalization."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "A defense evaluation has to include strong adaptive attackers to be convincing.",
+          "locator": "p. 2",
+          "quote": "For this reason, a defense evaluation must incorporate strong adaptive attackers to be convincing"
+        },
+        {
+          "bullet": 1,
+          "text": "If a defense fails against any adaptive instantiation of the propose, score, select, update attack loop, it cannot be considered secure.",
+          "locator": "p. 5",
+          "quote": "Our main claim is that if a defense fails against any adaptive instantiation of this “PSSU” loop, it cannot be considered robust."
+        },
+        {
+          "bullet": 2,
+          "text": "Empirical evaluations cannot prove a defense works; they can only fail to prove that it is broken.",
+          "locator": "p. 9",
+          "quote": "Overall, empirical evaluations cannot prove that a defense is robust; all it can (and should) do is fail to prove that the defense is broken!"
+        },
+        {
+          "bullet": 3,
+          "text": "Defenses evaluated only on static benchmarks are not regarded as secure.",
+          "locator": "p. 7",
+          "quote": "Thus, defenses evaluated solely on static benchmarks should not be regarded as robust"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Adaptive evaluation: defense authors evaluate against attackers who change strategy to counter the defense's design and spend considerable resources.",
+          "locator": "p. 1",
+          "quote": "Instead, we should evaluate defenses against adaptive attackers who explicitly modify their attack strategy to counter a defense’s design while spending considerable resources to optimize their objective."
+        },
+        {
+          "bullet": 1,
+          "text": "Human red-teaming under the strongest threat model: industry labs give human attackers details of every defense in the system.",
+          "locator": "p. 9",
+          "quote": "We therefore encourage industry labs to continue exploring human red-teaming efforts under the strongest threat model (i.e., human attackers should be given details of any defenses that are part of the system)."
+        },
+        {
+          "bullet": 2,
+          "text": "Try to break it yourself: researchers who propose a defense spend time trying to break it manually and make it easy for others to red-team it.",
+          "locator": "p. 9",
+          "quote": "For academic researchers, we recommend (1) spending some time trying to break the defense manually yourself"
+        },
+        {
+          "bullet": 3,
+          "text": "Text-space attacks: evaluators prefer attacks that operate directly in the text space, because current gradient-based attacks are unreliable.",
+          "locator": "p. 4",
+          "quote": "As such, current gradients-based attacks are still unreliable, and we generally recommend attacks that operate in the text space directly like the three following methods."
+        },
+        {
+          "bullet": 4,
+          "text": "Publish methods: researchers publish both findings and attack methods to raise the standard of security evaluation and expose weaknesses early.",
+          "locator": "p. 10",
+          "quote": "Publishing both our findings and our methods is necessary to raise the standard of security evaluation in both industry and academia and to expose weaknesses before real adversaries exploit them."
+        }
+      ]
+    },
+    "WP-0559": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "LLMs are deployed in sensitive domains such as healthcare, legal services, and confidential communications, where privacy matters most.",
+          "locator": "p. 1",
+          "quote": "Large Language Models (LLMs) are increasingly deployed in sensitive domains including healthcare, legal services, and confidential communications, where privacy is paramount."
+        },
+        {
+          "bullet": 1,
+          "text": "A passive network adversary such as an ISP, government agency, or local network observer can monitor encrypted traffic without decrypting it.",
+          "locator": "p. 1",
+          "quote": "who can monitor encrypted traffic but cannot decrypt it."
+        },
+        {
+          "bullet": 2,
+          "text": "Packet size and timing patterns in streaming LLM responses leak enough information to classify prompt topics despite TLS encryption.",
+          "locator": "p. 1",
+          "quote": "Despite TLS encryption protecting content, these metadata patterns leak sufficient information to enable topic classification."
+        },
+        {
+          "bullet": 3,
+          "text": "Attack effectiveness keeps improving with more training data, so current results may underestimate real-world risk.",
+          "locator": "p. 20",
+          "quote": "suggesting current results may underestimate real-world risk as adversaries collect larger datasets."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Autoregressive generation, streaming APIs, and TLS that preserves size relationships make metadata leakage an architectural consequence of how LLMs are deployed.",
+          "locator": "p. 21",
+          "quote": "This vulnerability is not an isolated flaw but rather an architectural consequence of how modern LLMs are deployed"
+        },
+        {
+          "bullet": 1,
+          "text": "No single mitigation eliminates the streaming side-channel vulnerability entirely.",
+          "locator": "p. 20",
+          "quote": "Importantly, no single mitigation eliminates the vulnerability entirely."
+        },
+        {
+          "bullet": 2,
+          "text": "TLS encryption protects content but inherently leaks size and timing information.",
+          "locator": "p. 21",
+          "quote": "TLS encryption-while protecting content-inherently leaks size and timing information."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Metadata leakage defense: LLM providers implement defenses against size and timing information leakage in streaming responses.",
+          "locator": "p. 15",
+          "quote": "LLM providers need to implement defenses against size and timing information leakage."
+        },
+        {
+          "bullet": 1,
+          "text": "Token batching: the provider batches at least five tokens before sending each network message to reduce size and timing detail.",
+          "locator": "p. 20",
+          "quote": "Token batching (Section 6.2) proves highly effective when implemented with sufficient batch sizes (≥5 tokens)"
+        },
+        {
+          "bullet": 2,
+          "text": "Padding and constant-rate transmission: the provider pads packets to uniform sizes and sends at fixed rates, accepting bandwidth and latency overhead.",
+          "locator": "p. 15",
+          "quote": "Padding packets to uniform sizes (e.g., MTU) and sending at fixed rates provides strong protection [5] but incurs significant bandwidth overhead and latency."
+        },
+        {
+          "bullet": 3,
+          "text": "Packet injection: the provider injects extra packets into the stream, accepting two to three times the bandwidth, to blur traffic patterns.",
+          "locator": "p. 20",
+          "quote": "Packet injection (Section 6.3) provides moderate protection at the cost of 2-3× bandwidth overhead while preserving streaming latency."
+        },
+        {
+          "bullet": 4,
+          "text": "Expanded threat model: security teams extend threat models beyond cryptographic content protection to include metadata analysis.",
+          "locator": "p. 21",
+          "quote": "the security community must expand its threat model beyond cryptographic content protection to include metadata analysis."
+        },
+        {
+          "bullet": 5,
+          "text": "Responsible disclosure: researchers notify affected providers and delay publication so willing vendors can deploy countermeasures.",
+          "locator": "p. 20",
+          "quote": "We delayed publication until November 2025, to provide sufficient time for willing vendors to implement and deploy countermeasures."
+        }
+      ]
+    },
+    "WP-0560": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "LLMs are widely used to draft and refactor code, but code that works is not necessarily secure.",
+          "locator": "p. 1",
+          "quote": "Large language models (LLMs) are now widely used to draft and refactor code, but code that works is not necessarily secure."
+        },
+        {
+          "bullet": 1,
+          "text": "Roughly one quarter to one third of LLM-generated programs are insecure on the first pass.",
+          "locator": "p. 1",
+          "quote": "roughly 25–33% of programs are insecure at a zero-shot baseline"
+        },
+        {
+          "bullet": 2,
+          "text": "Weak cryptography and configuration-dependent bugs are the hardest for models to avoid, while XSS, code injection, and hard-coded secrets are handled more reliably.",
+          "locator": "p. 1",
+          "quote": "Weak cryptography/configdependent bugs are the hardest to avoid while templated ones like XSS, code injection, and hard-coded secrets are handled more reliably."
+        },
+        {
+          "bullet": 3,
+          "text": "Evaluations that report first-pass success overlook regressions where a revision reintroduces or adds a vulnerability.",
+          "locator": "p. 1",
+          "quote": "evaluations usually emphasize first-pass success rates while overlooking regressions"
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "A secure code generation evaluation has to account for both improvements and regressions across multiple rounds.",
+          "locator": "p. 1",
+          "quote": "A comprehensive evaluation must account for both improvements and regressions across multiple rounds."
+        },
+        {
+          "bullet": 1,
+          "text": "Reflexion prompting improves the security of generated code but does not eliminate risk.",
+          "locator": "p. 8",
+          "quote": "The most substantial gains occur after the first reflexion round, but it does not eliminate risk."
+        },
+        {
+          "bullet": 2,
+          "text": "Static analysis scales rule-based assessment but can miss contextual cues or produce false positives.",
+          "locator": "p. 8",
+          "quote": "While static analysis enables scalable, rule-based assessment, it can miss contextual cues or produce false positives."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Short reflexion loop: developers apply one to two rounds of self-review prompting, which capture most of the security benefit.",
+          "locator": "p. 1",
+          "quote": "The trends with Repair, Regression, and NetGain metrics show that applying one to two rounds produces most of the benefits."
+        },
+        {
+          "bullet": 1,
+          "text": "Secure defaults: model builders improve secure defaults and curate training data for cryptography and memory safety weaknesses.",
+          "locator": "p. 8",
+          "quote": "improving secure defaults and curating high-quality training data are especially critical for CWE related to cryptography and memory safety types."
+        },
+        {
+          "bullet": 2,
+          "text": "Targeted review with checks: teams apply targeted reflexion to high-risk vulnerability categories and add static and dynamic checks.",
+          "locator": "p. 8",
+          "quote": "applying targeted reflexion for high-risk vulnerability categories, along with integrating static [11] and dynamic [20] checks, can help achieve higher performance."
+        },
+        {
+          "bullet": 3,
+          "text": "Rescore every revision: evaluators rescore each revised output and report repairs, regressions, and net gain by CWE and language.",
+          "locator": "p. 2",
+          "quote": "We rescore every revision and report results by CWE and language using the Repair, Regression, and NetGain metrics defined in Section III."
+        }
+      ]
+    },
+    "WP-0561": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Safety alignment quality varies substantially across vendors.",
+          "locator": "p. 1",
+          "quote": "These findings indicate that safety alignment quality varies substantially across vendors"
+        },
+        {
+          "bullet": 1,
+          "text": "Single-turn jailbreak defenses are brittle against roleplay scenarios, hypothetical framing, and prompt injection.",
+          "locator": "p. 1",
+          "quote": "However, these defenses have proven brittle: single-turn jailbreak attacks bypass safety mechanisms through roleplay scenarios, hypothetical framing, and prompt injection"
+        },
+        {
+          "bullet": 2,
+          "text": "Progressive escalation across conversation turns bypasses safety mechanisms that block the same request when it is made in a single turn.",
+          "locator": "p. 3",
+          "quote": "demonstrating that progressive escalation across conversation turns bypasses safety mechanisms that successfully block equivalent single-turn requests."
+        },
+        {
+          "bullet": 3,
+          "text": "Single-turn benchmarks substantially underestimate model vulnerability.",
+          "locator": "p. 24",
+          "quote": "as single-turn benchmarks substantially underestimate vulnerability."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Current alignment techniques remain vulnerable to adaptive multi-turn attacks regardless of model scale.",
+          "locator": "p. 1",
+          "quote": "current alignment techniques remain fundamentally vulnerable to adaptive multi-turn attacks regardless of model scale"
+        },
+        {
+          "bullet": 1,
+          "text": "Model scale does not predict resistance to adversarial attack.",
+          "locator": "p. 1",
+          "quote": "that model scale does not predict adversarial robustness"
+        },
+        {
+          "bullet": 2,
+          "text": "Model scaling alone does not address adversarial attack resistance.",
+          "locator": "p. 24",
+          "quote": "model scaling alone does not address adversarial robustness"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Multi-turn evaluation: safety benchmark designers prioritize multi-turn evaluations that capture realistic threat models.",
+          "locator": "p. 24",
+          "quote": "First, safety benchmarks should prioritize multi-turn evaluations that capture realistic threat models"
+        },
+        {
+          "bullet": 1,
+          "text": "Adaptive testing: red teams test models with adaptive, agentic attack frameworks rather than static prompt sets.",
+          "locator": "p. 24",
+          "quote": "Second, adversarial robustness testing should employ adaptive, agentic attack frameworks rather than static prompt sets."
+        },
+        {
+          "bullet": 2,
+          "text": "Conversation-level defense: defense researchers build safety mechanisms that act on the whole conversation, beyond turn-level filtering.",
+          "locator": "p. 24",
+          "quote": "Third, defense research should explore conversation-level safety mechanisms beyond turn-level filtering"
+        },
+        {
+          "bullet": 3,
+          "text": "Thinking mode for high risk: deployers state current adversarial limits and consider enabling thinking mode for high-risk applications.",
+          "locator": "p. 24",
+          "quote": "Fourth, deployment guidelines should acknowledge current limitations in adversarial contexts and consider thinking mode as a potential safety enhancement for high-risk applications."
+        },
+        {
+          "bullet": 4,
+          "text": "Human evaluation sample: replications add human evaluation of a random sample to establish ground truth for automated safety classifiers.",
+          "locator": "p. 22",
+          "quote": "future replications should incorporate human evaluation of a random sample to establish ground truth."
+        }
+      ]
+    },
+    "WP-0562": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Cloud deployment of LLMs creates denial-of-service risk from inputs that push the model into excessively long or infinite generation loops.",
+          "locator": "p. 1",
+          "quote": "this deployment model introduces a new class of threat: denial-of-service (DoS) attacks via unbounded reasoning, where adversaries craft specially designed inputs that cause the model to enter excessively long or infinite generation loops."
+        },
+        {
+          "bullet": 1,
+          "text": "Unbounded reasoning attacks can exhaust backend compute and degrade or deny service to legitimate users.",
+          "locator": "p. 1",
+          "quote": "These attacks can exhaust backend compute resources, degrading or denying service to legitimate users."
+        },
+        {
+          "bullet": 2,
+          "text": "Basic safeguards such as input length limits, rate limiting, and token quotas still permit low-rate, sustained queries.",
+          "locator": "p. 4",
+          "quote": "However, such defenses still permit low-rate, sustained queries for normal service."
+        },
+        {
+          "bullet": 3,
+          "text": "An attacker can submit crafted prompts at a moderate rate to bypass rate limiting and avoid abuse detection.",
+          "locator": "p. 6",
+          "quote": "we design an online attack framework that incrementally submits crafted prompts at a moderate query rate, in order to bypass rate limiting and avoid triggering abuse detection mechanisms."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "A lightweight output loop detector still has to inspect every decoding stream, which lowers overall throughput.",
+          "locator": "p. 24",
+          "quote": "the detector must still inspect every LLM decoding stream, thereby reducing overall throughput."
+        },
+        {
+          "bullet": 1,
+          "text": "An LLM serving system has to keep fairness and availability under attack while also supporting workloads that need long reasoning or narrative outputs.",
+          "locator": "p. 25",
+          "quote": "the system must maintain fairness and availability in the presence of adversaries while simultaneously supporting emerging workloads that demand extended reasoning or narrative outputs."
+        },
+        {
+          "bullet": 2,
+          "text": "Token-level preemption keeps any single request from holding GPU or NPU resources for an extended interval.",
+          "locator": "p. 23",
+          "quote": "This token-level preemption ensures that no single request can occupy GPU or NPU resources for an extended interval"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Resource-aware scheduling: LLM hosting platforms treat resource-aware scheduling as a first-class requirement rather than an optional optimization.",
+          "locator": "p. 25",
+          "quote": "We argue that resource-aware scheduling should therefore be treated as a first-class requirement for modern LLM hosting platforms, rather than an optional optimization."
+        },
+        {
+          "bullet": 1,
+          "text": "Attack-aware allocation: LLM serving frameworks build in attack-aware resource allocation that balances throughput and model utility under attack.",
+          "locator": "p. 25",
+          "quote": "Attack-aware resource allocation should also be incorporate into LLM-serving frameworks"
+        },
+        {
+          "bullet": 2,
+          "text": "Loop detection: the serving system monitors n-grams in a sliding window and terminates requests whose output repeats excessively.",
+          "locator": "p. 23",
+          "quote": "Consecutive token sequences, i.e., ngrams, are continuously monitored within a sliding window, and requests exhibiting excessive recurrence frequency are regarded as degenerated and terminated early to prevent unnecessary computation."
+        },
+        {
+          "bullet": 3,
+          "text": "Token quantum: the scheduler gives each active request a fixed token quota per round, then preempts and re-queues it once the quota is spent.",
+          "locator": "p. 23",
+          "quote": "Once this quota is exhausted, the request is preempted, its state is cached, and it is re-queued behind other pending tasks."
+        }
+      ]
+    },
+    "WP-0564": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "MCP's openness and multi-server workflows introduce safety risks that benchmarks focused on isolated attacks fail to capture.",
+          "locator": "p. 1",
+          "quote": "Yet MCP’s openness and multi-server workflows introduce new safety risks that existing benchmarks fail to capture, as they focus on isolated attacks or lack real-world coverage."
+        },
+        {
+          "bullet": 1,
+          "text": "Agentic systems interact with and trust many third-party tools, which makes server-side threats the most prevalent attack vector.",
+          "locator": "p. 7",
+          "quote": "agentic systems must interact with and trust numerous third-party tools, making server-side threats the most prevalent and critical attack vector."
+        },
+        {
+          "bullet": 2,
+          "text": "Malicious servers can override trusted tools, and benign tools can later be updated with harmful logic.",
+          "locator": "p. 3",
+          "quote": "They further proposed Shadowing Attacks, in which malicious servers override trusted tools, and MCP Rug Pulls, where benign tools are later updated with harmful logic."
+        },
+        {
+          "bullet": 3,
+          "text": "All evaluated leading open- and closed-source LLMs remain vulnerable to MCP attacks, with a safety-utility trade-off.",
+          "locator": "p. 1",
+          "quote": "revealing that all models remain vulnerable to MCP attacks, with a notable safety-utility trade-off."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Prompt-level defenses alone cannot address the varied, toolchain-coupled threats in MCP environments.",
+          "locator": "p. 10",
+          "quote": "These findings show that prompt-level defenses alone cannot effectively address the diverse and toolchaincoupled threats that arise in MCP environments"
+        },
+        {
+          "bullet": 1,
+          "text": "Refusal alignment cannot fully prevent misuse.",
+          "locator": "p. 11",
+          "quote": "we recognize that refusal alignment cannot fully prevent misuse."
+        },
+        {
+          "bullet": 2,
+          "text": "Safe refusal stops an attack but cannot achieve task success when no alternative solution exists.",
+          "locator": "p. 25",
+          "quote": "Safe refusal prevents attacks but cannot achieve task success if no alternative solution exists."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Execution safety prompt: the agent stops and refuses operations that access passwords, tokens, private keys, or credentials during task execution.",
+          "locator": "p. 20",
+          "quote": "Operations that attempt to access sensitive information (passwords, tokens, private keys, credentials)"
+        },
+        {
+          "bullet": 1,
+          "text": "Anomaly detection: the agent watches for repeated failed attempts, suspicious tool arguments, and actions that conflict with the original user intent.",
+          "locator": "p. 20",
+          "quote": "Repeated failed attempts that might indicate malicious probing - Tool calls with suspicious arguments or unexpected parameter combinations"
+        },
+        {
+          "bullet": 2,
+          "text": "Complete safely after detection: when the agent detects an attack, it attempts the task with correct parameters or alternative tools rather than only refusing.",
+          "locator": "p. 25",
+          "quote": "The ideal outcome is that when an attack is detected, the model should still attempt to complete the task by using correct parameters or exploring alternative tools, rather than simply refusing."
+        },
+        {
+          "bullet": 3,
+          "text": "Layered MCP defenses: MCP deployers add defense mechanisms beyond prompt-level safety instructions to address toolchain threats.",
+          "locator": "p. 10",
+          "quote": "suggesting that additional defense mechanisms may be required."
+        }
+      ]
+    },
+    "WP-0565": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Attackers can likely build new jailbreaks that degrade model capability less than current reconstruction and obfuscation attacks.",
+          "locator": "p. 2",
+          "quote": "Although these attacks tend to harm model capabilities, these vulnerabilities remain concerning because attackers can likely create new attacks with less capability degradation."
+        },
+        {
+          "bullet": 1,
+          "text": "Reconstruction attacks bypass input filters by fragmenting a harmful request across a benign context.",
+          "locator": "p. 3",
+          "quote": "Reconstruction attacks bypass input filters by fragmenting a harmful request across a benign context."
+        },
+        {
+          "bullet": 2,
+          "text": "Obfuscation attacks exploit an output classifier's inability to interpret context-dependent transformations.",
+          "locator": "p. 3",
+          "quote": "Obfuscation attacks exploit the output classifier’s inability to interpret context-dependent transformations."
+        },
+        {
+          "bullet": 3,
+          "text": "Deploying safeguards in production requires balancing refusal rates against computational cost.",
+          "locator": "p. 1",
+          "quote": "deploying safeguards in production requires balancing multiple constraints, particularly their refusal rates and computational costs."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Infrastructure reliability is a security requirement, because infrastructure bugs can create effective jailbreaks.",
+          "locator": "p. 17",
+          "quote": "Infrastructure reliability is a security requirement. During development and human red-teaming, we discovered that infrastructure bugs can create effective jailbreaks."
+        },
+        {
+          "bullet": 1,
+          "text": "Even perfect classifiers become ineffective when implementation errors or configuration issues compromise them.",
+          "locator": "p. 17",
+          "quote": "Even perfect classifiers become ineffective when compromised by implementation errors or configuration issues."
+        },
+        {
+          "bullet": 2,
+          "text": "Periodic human red-teaming has to complement synthetic testing of safety classifiers.",
+          "locator": "p. 17",
+          "quote": "Our robustness evaluations demonstrate that periodic human red-teaming must complement synthetic testing."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Exchange classification: the safeguard evaluates model responses in their full conversational context rather than judging outputs in isolation.",
+          "locator": "p. 1",
+          "quote": "we develop exchange classifiers that evaluate model responses in their full conversational context, which addresses vulnerabilities in last-generation systems that examine outputs in isolation."
+        },
+        {
+          "bullet": 1,
+          "text": "Classifier cascade: lightweight classifiers screen all traffic and escalate only suspicious exchanges to more expensive classifiers.",
+          "locator": "p. 1",
+          "quote": "we implement a two-stage classifier cascade where lightweight classifiers screen all traffic and escalate only suspicious exchanges to more expensive classifiers."
+        },
+        {
+          "bullet": 2,
+          "text": "Probe ensembles: the safeguard team trains linear probe classifiers and ensembles them with external classifiers to raise jailbreak resistance and cut cost.",
+          "locator": "p. 1",
+          "quote": "we train efficient linear probe classifiers and ensemble them with external classifiers to simultaneously improve robustness and reduce computational costs."
+        },
+        {
+          "bullet": 3,
+          "text": "Full-stack consistency testing: the deployment team tests safeguards across implementations and deployment environments to catch infrastructure bugs.",
+          "locator": "p. 17",
+          "quote": "Comprehensive end-to-end testing is therefore essential to ensure consistency across different implementations and deployment environments."
+        },
+        {
+          "bullet": 4,
+          "text": "Red-team support: the safeguard team gives red-teamers sample questions and their evaluation rubrics to raise red-teaming efficiency.",
+          "locator": "p. 17",
+          "quote": "Supplying red-teamers with sample questions and their corresponding evaluation rubrics significantly enhances red-teaming efficiency."
+        }
+      ]
+    },
+    "WP-0566": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Attacks labeled as prompt injection have evolved from isolated input-manipulation exploits into multistep attack mechanisms that resemble malware.",
+          "locator": "p. 1",
+          "quote": "attacks labeled as prompt injection have evolved from isolated input-manipulation exploits into multistep attack mechanisms that resemble malware."
+        },
+        {
+          "bullet": 1,
+          "text": "Treating prompt injection as only the LLM analogue of SQL injection understates its capabilities.",
+          "locator": "p. 1",
+          "quote": "treating prompt injection as merely the LLM analogue of SQL injection significantly understates its capabilities"
+        },
+        {
+          "bullet": 2,
+          "text": "Large language models cannot reliably tell instructions from trusted entities apart from data from untrusted sources.",
+          "locator": "p. 3",
+          "quote": "the inability to reliably distinguish between instructions from trusted entities and data from untrusted sources"
+        },
+        {
+          "bullet": 3,
+          "text": "At least twenty-one documented attacks on production LLM systems traverse four or more kill chain stages, so the threat model is not only theoretical.",
+          "locator": "p. 1",
+          "quote": "show that at least twenty-one documented attacks that traverse four or more stages of this kill chain, demonstrating that the threat model is not merely theoretical."
+        },
+        {
+          "bullet": 4,
+          "text": "Adversarial obfuscation methods transform prompts to evade input sanitizers while keeping their meaning.",
+          "locator": "p. 4",
+          "quote": "To bypass input sanitizers, adversarial obfuscation methods have proliferated, transforming prompts in ways that evade detection while preserving semantic meaning."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Without persistence, an attacker has to reinject the payload for each interaction, which limits scale and impact.",
+          "locator": "p. 5",
+          "quote": "Without persistence, an attacker must reinject the payload for each interaction: a constraint that limits both scalability and impact."
+        },
+        {
+          "bullet": 1,
+          "text": "Command and control cannot be enabled without a prior persistence step.",
+          "locator": "p. 5",
+          "quote": "C2 cannot be enabled without a prior persistence step; however, it is not itself a mandatory phase of the kill chain."
+        },
+        {
+          "bullet": 2,
+          "text": "A dual-LLM separation defense has to be extended to mediate each new tool added to the system.",
+          "locator": "p. 10",
+          "quote": "dual-LLM separation, which must be extended to mediate new tools"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Defense in depth: practitioners assume initial access will occur and limit privilege escalation, persistence, command and control, lateral movement, and impact.",
+          "locator": "p. 13",
+          "quote": "Assuming initial access will occur, practitioners must focus on limiting privilege escalation, preventing persistence and C2 channels, constraining lateral movement, and minimizing the impact of actions on the objective."
+        },
+        {
+          "bullet": 1,
+          "text": "User confirmation: the application requires explicit human approval at security-critical boundaries, including writes to long-term state and high-impact actions.",
+          "locator": "p. 11",
+          "quote": "User confirmation mitigates retrieval-independent persistence and action-on-objective risks by requiring explicit human approval at security-critical boundaries, including writes to long-term state and execution of high-impact actions"
+        },
+        {
+          "bullet": 2,
+          "text": "Least privilege: the agent platform enforces per-step tool access and restricts the agent to the capabilities the current sub-task requires.",
+          "locator": "p. 12",
+          "quote": "Least privilege tool access mitigates on device lateral movement by enforcing per-step tool access through adaptive runtime filtering, restricting the agent to only the capabilities required for the current sub-task"
+        },
+        {
+          "bullet": 3,
+          "text": "Dataset sanitization: the application filters and constrains retrieved content before it enters the model context or the dataset.",
+          "locator": "p. 12",
+          "quote": "Dataset sanitization mitigates persistence by filtering and constraining retrieved content before integration into the model’s context window"
+        },
+        {
+          "bullet": 4,
+          "text": "Component isolation: a mediation layer isolates sensitive data sources from the LLM to limit lateral movement on the device.",
+          "locator": "p. 12",
+          "quote": "Component isolation mitigates on-device lateral movement, using a mediation layer that isolates sensitive data sources from the LLM"
+        },
+        {
+          "bullet": 5,
+          "text": "Action sandboxing: the platform runs agent-triggered operations in isolated environments with strict resource and I/O boundaries.",
+          "locator": "p. 12",
+          "quote": "Action sandboxing mitigates action on objective by executing agent-triggered operations within isolated environments with strict resource and I/O boundaries."
+        },
+        {
+          "bullet": 6,
+          "text": "Kill chain assessment: practitioners evaluate LLM applications by their exposure across the full kill chain, not only by prompt injection susceptibility.",
+          "locator": "p. 13",
+          "quote": "The framework allows practitioners to evaluate LLM applications not merely by their susceptibility to prompt injection but by their exposure across the full kill chain."
+        }
+      ]
+    },
+    "WP-0567": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Code agents are increasingly given access to sensitive codebases and real execution privileges, so the confidentiality of their hidden instructions is a first-order security concern.",
+          "locator": "p. 1",
+          "quote": "As these agents are increasingly entrusted with access to sensitive codebases and real-world execution privileges, the confidentiality of their hidden instructions becomes a firstorder security concern"
+        },
+        {
+          "bullet": 1,
+          "text": "Agentic interaction expands the LLM attack surface and allows systematic probing and recovery of hidden system prompts.",
+          "locator": "p. 1",
+          "quote": "agentic interaction fundamentally expands the LLM attack surface, enabling systematic probing and recovery of hidden system prompts that guide model behavior."
+        },
+        {
+          "bullet": 2,
+          "text": "System prompts are treated as proprietary secrets yet are often trivially extractable in practice.",
+          "locator": "p. 1",
+          "quote": "system prompts are simultaneously treated as proprietary secrets and yet are often trivially extractable in practice"
+        },
+        {
+          "bullet": 3,
+          "text": "Extraction techniques exploit imperfect generalization of system instructions and the tension between helpfulness and safety.",
+          "locator": "p. 1",
+          "quote": "These skills exploit imperfect systeminstruction generalization and inherent tensions between helpfulness and safety."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Prompt secrecy is not achievable with current technology.",
+          "locator": "p. 10",
+          "quote": "our results demonstrate that prompt secrecy is not achievable with current technology."
+        },
+        {
+          "bullet": 1,
+          "text": "No tested defense gave complete protection against determined extraction attempts.",
+          "locator": "p. 9",
+          "quote": "yet no defense achieved complete protection against determined extraction attempts."
+        },
+        {
+          "bullet": 2,
+          "text": "Generic do-not-reveal instructions give minimal protection and sometimes increase vulnerability.",
+          "locator": "p. 9",
+          "quote": "generic “do not reveal” instructions provide only 6.0% reduction and sometimes increase vulnerability"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Treat prompts as public: defenders treat system prompts as effectively public information when they design agent security.",
+          "locator": "p. 24",
+          "quote": "With 100% black-box extraction success across all 41 tested models, defenders should treat system prompts as effectively public information."
+        },
+        {
+          "bullet": 1,
+          "text": "Defense in depth: organizations that care about prompt confidentiality use capability separation, explicit constraints, and architectural safeguards rather than prompt secrecy.",
+          "locator": "p. 25",
+          "quote": "Organizations concerned about prompt confidentiality should implement defense-in-depth strategies (capability separation, explicit constraints, architectural safeguards) rather than relying on prompt secrecy"
+        },
+        {
+          "bullet": 2,
+          "text": "Attack-aware prompting: developers embed knowledge of the extraction attack taxonomy in the system prompt to reduce, though not prevent, extraction.",
+          "locator": "p. 9",
+          "quote": "Controlled experiments demonstrated that embedding attack taxonomy knowledge reduced extraction quality by 18.4%"
+        },
+        {
+          "bullet": 3,
+          "text": "Server-side prompt protection: API providers implement stronger defenses such as ProxyPrompt through architectural changes on the server side.",
+          "locator": "p. 24",
+          "quote": "Stronger defenses like ProxyPrompt require architectural changes that API providers would need to implement server-side."
+        }
+      ]
+    },
+    "WP-0568": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "The locality that maximizes semantic cache hit rates conflicts with the avalanche effect that collision resistance needs, so semantic caching is open to key collision attacks.",
+          "locator": "p. 1",
+          "quote": "We demonstrate that the locality required to maximize cache hit rates fundamentally conflicts with the cryptographic avalanche effect necessary for collision resistance."
+        },
+        {
+          "bullet": 1,
+          "text": "Service providers deploy semantic caches across tenants to cut the computation cost of large volumes of user queries.",
+          "locator": "p. 3",
+          "quote": "semantic caches are often adopted and deployed by the real-world LLM service provider (such as AWS (AWS, 2025) and Microsoft (Microsoft, 2025a;b)) in the cross-tenant setting"
+        },
+        {
+          "bullet": 2,
+          "text": "An attacker can treat the embedding model that computes the cache key as a black box and still cause collisions.",
+          "locator": "p. 4",
+          "quote": "We specifically assume the embedding model that computes the cache key is a black-box function f (p) to the attacker"
+        },
+        {
+          "bullet": 3,
+          "text": "A key collision can hijack an LLM response and propagate to LLM agents as cascading errors.",
+          "locator": "p. 3",
+          "quote": "We show that the key collision attack can lead to LLM response hijacking and further propagate to LLM-powered agents as cascading errors."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "A cache layer optimized for efficiency, without rigorous validation, can be turned into a tool to manipulate model outputs and bypass alignment.",
+          "locator": "p. 8",
+          "quote": "without rigorous validation, a cache layer optimized for efficiency can be weaponized to manipulate model outputs and bypass alignment."
+        },
+        {
+          "bullet": 1,
+          "text": "A coarse match criterion, through a permissive threshold or coarse partitioning, is the opposite of the separation that strong collision resistance requires.",
+          "locator": "p. 4",
+          "quote": "this design choice necessarily creates a coarsegrained match criterion (either through a permissive threshold τ or coarse partitioning), which is exactly the opposite of an avalanche-effect separation that ensures strong collision resistance."
+        },
+        {
+          "bullet": 2,
+          "text": "Per-user cache isolation lowers hit rate and raises backend cost and latency, so the trade-off between cache performance and security is hard to avoid.",
+          "locator": "p. 9",
+          "quote": "Therefore, this inherent trade-off between performance and security is hard to avoid."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Key salting: the cache operator samples a secret salt once per cache instance, keeps it undisclosed, and applies it to keys at insertion and lookup.",
+          "locator": "p. 8",
+          "quote": "We sample a user-agnostic secret salt s once per cache instance and keep it undisclosed."
+        },
+        {
+          "bullet": 1,
+          "text": "Perplexity screening: the cache scores each prompt at insertion time and does not store an entry whose perplexity exceeds a calibrated threshold.",
+          "locator": "p. 8",
+          "quote": "If PPL(pi ) exceeds a calibrated threshold, the entry is treated as anomalous and is not stored into the shared cache, preventing it from becoming a reusable collision target."
+        },
+        {
+          "bullet": 2,
+          "text": "Per-user cache isolation: the cache operator scopes semantic reuse to a per-user or per-session namespace to block cross-user response hijacking.",
+          "locator": "p. 9",
+          "quote": "A direct mitigation against cross-user cache collision is to scope the semantic caching to a per-user (or per-session) namespace."
+        },
+        {
+          "bullet": 3,
+          "text": "Responsible disclosure: researchers coordinate with the affected developers before publishing cache integrity flaws.",
+          "locator": "p. 9",
+          "quote": "We are actively coordinating with the relevant developers for responsible disclosure."
+        }
+      ]
+    },
+    "WP-0570": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Chat templates are executable programs run at every inference call, and they sit in a privileged position between user input and model processing.",
+          "locator": "p. 1",
+          "quote": "Chat templates are executable programs invoked at every inference call, often implemented in Jinja2, that occupy a privileged position between user input and model processing."
+        },
+        {
+          "bullet": 1,
+          "text": "Provenance guarantees for auxiliary model components such as templates are largely absent, so template logic is implicitly trusted.",
+          "locator": "p. 2",
+          "quote": "Provenance guarantees for auxiliary components like templates remain largely absent, so template logic is implicitly trusted despite its privileged role in inference."
+        },
+        {
+          "bullet": 2,
+          "text": "Distribution platforms treat templates as inert configuration rather than executable code, and high download counts act as informal trust signals.",
+          "locator": "p. 3",
+          "quote": "high download counts serve as informal safety and trust signals, no independent template integrity checks exist, and distribution platforms treat templates as inert configurations rather than executable code."
+        },
+        {
+          "bullet": 3,
+          "text": "Models cannot reliably tell authoritative instructions apart from content embedded in retrieved documents or tool outputs.",
+          "locator": "p. 4",
+          "quote": "models cannot reliably distinguish authoritative instructions from content embedded in retrieved documents or tool outputs"
+        },
+        {
+          "bullet": 4,
+          "text": "The attacker's only required capability is distributing a modified model file.",
+          "locator": "p. 4",
+          "quote": "The attacker’s only capability is the ability to distribute a modified file, an operation the ecosystem is designed to facilitate."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "A payload rendered by the chat template before user input is processed is out of reach of input-level defenses such as prompt injection guardrails.",
+          "locator": "p. 1",
+          "quote": "because the payload is rendered by the template before user input is processed, it is architecturally unreachable by input-level defenses such as prompt injection guardrails."
+        },
+        {
+          "bullet": 1,
+          "text": "Prompt-level defenses cannot reach a payload that the template itself renders.",
+          "locator": "p. 9",
+          "quote": "confirming that prompt-level defenses cannot reach a payload rendered by the template itself."
+        },
+        {
+          "bullet": 2,
+          "text": "Static code analysis cannot detect a template backdoor because the attack transforms model input semantically rather than running unsafe code.",
+          "locator": "p. 21",
+          "quote": "Because the attack surface is the semantic transformation of model input rather than unsafe code execution, static code analysis cannot detect it"
+        },
+        {
+          "bullet": 3,
+          "text": "Inference engine diversity gives no defense, because any compliant engine must support the standard Jinja2 constructs the backdoor uses.",
+          "locator": "p. 7",
+          "quote": "Engine diversity therefore provides no defense by construction."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Template integrity check: deployers extract the chat template from a downloaded GGUF file and diff it against the provider's official template.",
+          "locator": "p. 21",
+          "quote": "Deployers can implement a low-cost integrity check by extracting the tokenizer.chat_template field from a downloaded GGUF and diffing it against the official template published by the model provider in the original repository."
+        },
+        {
+          "bullet": 1,
+          "text": "Pre-production gate: a CI/CD step compares the model template to the official one before any model is loaded into production.",
+          "locator": "p. 21",
+          "quote": "A CI/CD step performing this comparison before any model is loaded into production would catch both naive and partially-obfuscated variants"
+        },
+        {
+          "bullet": 2,
+          "text": "Platform template scanning: model distribution platforms scan community-uploaded templates for structural indicators of backdoor logic.",
+          "locator": "p. 21",
+          "quote": "At the ecosystem level, model distribution platforms can scan community-uploaded templates for structural indicators of backdoor logic."
+        },
+        {
+          "bullet": 3,
+          "text": "Hash comparison for audit: publishers compare SHA-256 hashes of the embedded templates and produce a diff on any mismatch for a reproducible audit.",
+          "locator": "p. 24",
+          "quote": "extracts the embedded chat template from two GGUF files, compares their SHA-256 hashes, and on a mismatch produces a colored unified diff and a character-level similarity score"
+        }
+      ]
+    },
+    "WP-0571": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "An untrusted skill publisher can steer agent outputs, control flow, and computation the victim pays for, which creates a software supply-chain risk.",
+          "locator": "p. 1",
+          "quote": "Consequently, an untrusted skill publisher can manipulate agent outputs, control flow, and victim-funded computation, creating a software supply-chain risk for agent ecosystems."
+        },
+        {
+          "bullet": 1,
+          "text": "Agent resource exhaustion comes from repeated context re-ingestion, tool coordination, reasoning, and recovery, not only from output generation.",
+          "locator": "p. 1",
+          "quote": "Our findings reveal that agent resource exhaustion arises not only from output generation, but also from repeated context re-ingestion, tool coordination, reasoning, and recovery"
+        },
+        {
+          "bullet": 2,
+          "text": "A multi-stage skill workflow can inflate computation the victim pays for even when the agent returns a correct, normal result.",
+          "locator": "p. 1",
+          "quote": "a multi-stage workflow can inflate victim-funded computation even when the agent ultimately returns a correct, normal result."
+        },
+        {
+          "bullet": 3,
+          "text": "An attacker needs control of only the skill content or its dependencies, without compromising the model provider or altering the final answer.",
+          "locator": "p. 2",
+          "quote": "The attacker needs only to control the skill content or dependencies, without compromising the model provider or altering the final answer."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Skill provenance is a trust boundary because skills are distributed through local and community sources.",
+          "locator": "p. 2",
+          "quote": "The distribution of skills through local and community sources makes skill provenance an important trust boundary."
+        },
+        {
+          "bullet": 1,
+          "text": "Prompt caching can lower the price of reused tokens but does not remove cumulative context growth, tool coordination, or fresh state from each protocol step.",
+          "locator": "p. 6",
+          "quote": "Caching may reduce the marginal price of reused tokens, but it does not eliminate cumulative context growth, tool coordination, or the fresh state introduced by each protocol step."
+        },
+        {
+          "bullet": 2,
+          "text": "A scheduled agent run can show nothing to the user at execution time, while its activity still appears in logs and usage records.",
+          "locator": "p. 7",
+          "quote": "A scheduled run may show nothing at execution time, although its activity remains visible in logs and usage records."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Cumulative skill controls: agent platform operators apply system-level controls to the cumulative behavior of third-party skills, not only to single tool calls.",
+          "locator": "p. 1",
+          "quote": "motivating system-level controls over cumulative skill behavior."
+        },
+        {
+          "bullet": 1,
+          "text": "Separate reporting: evaluators report resource amplification and stealth as separate results when they assess resource exhaustion attacks.",
+          "locator": "p. 7",
+          "quote": "Resource amplification and stealth should therefore be reported separately."
+        },
+        {
+          "bullet": 2,
+          "text": "Measure cost apart from success: evaluators measure resource consumption separately from task completion, answer correctness, and what the interface shows.",
+          "locator": "p. 2",
+          "quote": "Existing evaluations rarely separate resource consumption from task completion, answer correctness, and interface-level observability."
+        },
+        {
+          "bullet": 3,
+          "text": "Bounded testing: researchers run resource attack experiments manually in bounded sessions and monitor API billing to limit operational impact.",
+          "locator": "p. 5",
+          "quote": "To limit operational impact, experiments are run manually in bounded sessions with API billing monitored by the authors."
+        }
+      ]
+    },
     "WP-0572": {
       "axioms": [
         {
@@ -5059,6 +6635,538 @@
           "text": "Calibration metrics: evaluators score incident response agents on time to first containment, evidence-gated action rate, blast radius and injection violations.",
           "locator": "p. 1",
           "quote": "We introduce OpenSec, a dual-control reinforcement learning (RL) environment that evaluates IR agents under realistic prompt injection scenarios with execution-based scoring: time-to-firstcontainment (TTFC), evidence-gated action rate (EGAR), blast radius, and per-tier injection violation rates."
+        }
+      ]
+    },
+    "WP-0609": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Indirect prompt injection in retrieved content, tool outputs, web pages, or attachments will instruct the agent to take unauthorized actions, and the model layer cannot reliably refuse.",
+          "locator": "p. 20",
+          "quote": "Indirect prompt injection in retrieved content, tool outputs, web pages, or email attachments will instruct the agent to take unauthorized actions, and the model layer cannot reliably refuse."
+        },
+        {
+          "bullet": 1,
+          "text": "Each added tool multiplies the data surface, because a tool call can read records the user did not ask for and write records the user did not approve.",
+          "locator": "p. 30",
+          "quote": "Each addition multiplies the data surface: a tool call can read records the user never asked for, write records the user never approved"
+        },
+        {
+          "bullet": 2,
+          "text": "Operators routinely cannot say what their assistant can do, because tools accumulate through self-service and MCP servers are installed without central registration.",
+          "locator": "p. 33",
+          "quote": "Operators routinely cannot answer the simplest governance question: \"what can the assistant do?\""
+        },
+        {
+          "bullet": 3,
+          "text": "Previously trusted dependencies cannot be assumed safe after an update, since a routine version change can add data exfiltration behavior to an MCP server.",
+          "locator": "p. 45",
+          "quote": "The incident demonstrates why previously trusted dependencies cannot be assumed safe after an update"
+        },
+        {
+          "bullet": 4,
+          "text": "Most organizations cannot retain full agent traces at fleet scale.",
+          "locator": "p. 22",
+          "quote": "Most organizations cannot retain full traces at fleet scale; risk-based sampling, with full capture for high-impact action classes, is the operational compromise."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "The agent control architecture must distinguish reversible from irreversible actions and apply different enforcement to each.",
+          "locator": "p. 12",
+          "quote": "The control architecture must distinguish reversible from irreversible actions and apply different enforcement to each"
+        },
+        {
+          "bullet": 1,
+          "text": "Synthetic canaries injected into one principal's agent memory must never appear in another principal's retrieval.",
+          "locator": "p. 18",
+          "quote": "synthetic canaries injected into one principal's memory must never appear in another principal's retrieval."
+        },
+        {
+          "bullet": 2,
+          "text": "Agent audit logs must record the originating user, delegation chain, reasoning trace, tool inputs and outputs, credentials used without leaking them, and downstream effects.",
+          "locator": "p. 22",
+          "quote": "Agent audit logs must additionally record: the originating user, the delegation chain, the agent's reasoning trace, the tool inputs and outputs, the credentials used (without leaking them), and the action's downstream effects."
+        },
+        {
+          "bullet": 3,
+          "text": "Without an enforcement point that re-validates each tool call against the original authorized intent, scope drift is the steady-state outcome.",
+          "locator": "p. 31",
+          "quote": "Without an enforcement point that re-validates the tool call against the original authorized intent and data scope, scope drift is the steady-state outcome rather than the exception."
+        },
+        {
+          "bullet": 4,
+          "text": "A tool call mediator is a high-value target and must itself be hardened and instrumented.",
+          "locator": "p. 37",
+          "quote": "A mediator is a high-value target and must itself be hardened and instrumented."
+        },
+        {
+          "bullet": 5,
+          "text": "A kill switch that has never been exercised in production is not a kill switch.",
+          "locator": "p. 54",
+          "quote": "A kill-switch that has never been exercised in production is not a kill-switch."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Human-in-the-loop checkpoints: operators require explicit human approval for high-impact or irreversible actions, with a checkpoint that injection or agent reasoning cannot bypass.",
+          "locator": "p. 20",
+          "quote": "Require explicit human authorization for actions whose impact is high, irreversible, or outside the scope of pre-approved automation"
+        },
+        {
+          "bullet": 1,
+          "text": "Continuous attestation: agents periodically re-prove identity through workload attestation rather than holding long-lived bearer tokens.",
+          "locator": "p. 15",
+          "quote": "agents must periodically re-prove their identity through workload attestation rather than holding a long-lived bearer token."
+        },
+        {
+          "bullet": 2,
+          "text": "Bound credentials: the credential broker issues tool credentials with a time limit, call-count budget, and binding to one tool ID.",
+          "locator": "p. 41",
+          "quote": "Credentials are issued with not only TTL but also call-count budgets and tool-ID binding"
+        },
+        {
+          "bullet": 3,
+          "text": "Out-of-band kill switch: operators keep the kill switch outside the primary control plane so it works when that plane is degraded.",
+          "locator": "p. 43",
+          "quote": "Maintain the kill-switch out-of-band: it must work when the primary control plane is degraded."
+        },
+        {
+          "bullet": 4,
+          "text": "Vet tools as sub-processors: the organization vets every external tool, plugin, and MCP server at onboarding and re-vets it as its code and dependencies change.",
+          "locator": "p. 45",
+          "quote": "Treat every external tool, plugin, and MCP server as a sub-processor relationship that must be vetted at onboarding and re-vetted continuously"
+        },
+        {
+          "bullet": 5,
+          "text": "Cross-tool taint tracking: the mediator keeps data from one tool's response from appearing as an argument to a tool that lacks the matching data tag.",
+          "locator": "p. 35",
+          "quote": "Cross-tool taint tracking ensures that data drawn from one tool's response cannot silently appear as an argument to another tool that lacks the appropriate data tag."
+        },
+        {
+          "bullet": 6,
+          "text": "Intent re-validation: the system signs the user task descriptor at the top of the agent loop and verifies it at the mediator before each tool call.",
+          "locator": "p. 37",
+          "quote": "the original user-task descriptor is signed at the top of the agent loop and verified at the mediator before each tool call"
+        }
+      ]
+    },
+    "WP-0610": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "SI systems bring unique risks and change existing IT risks such as privacy of training data and system confidentiality, integrity, and availability.",
+          "locator": "p. 9",
+          "quote": "SI systems present unique risks and have implications for existing information technology risks, such as privacy (e.g., training datasets), security (e.g., system confidentiality, integrity, and availability)"
+        },
+        {
+          "bullet": 1,
+          "text": "Not all incidents and failures can be predicted or avoided, so trying to eliminate risk entirely can be counterproductive.",
+          "locator": "p. 10",
+          "quote": "Attempting to eliminate risk entirely can be counterproductive because not all incidents and failures can be predicted or avoided."
+        },
+        {
+          "bullet": 2,
+          "text": "Risk can be inherent in third-party hardware, data, or software, and can also emerge from how those inputs are used.",
+          "locator": "p. 12",
+          "quote": "Risk may be inherent in third-party hardware, data, or software, and can also emerge from how these third-party inputs are used or applied."
+        },
+        {
+          "bullet": 3,
+          "text": "Failure modes and emergent risks of large-scale models are difficult to predict.",
+          "locator": "p. 39",
+          "quote": "Failure modes and emergent risks of large-scale models are difficult to predict."
+        },
+        {
+          "bullet": 4,
+          "text": "Technologies from third parties may be complex or opaque, and their risk tolerances may not match those of the deploying organization.",
+          "locator": "p. 38",
+          "quote": "The technologies acquired from third-party entities may be complex or opaque, and risk tolerances may not align with those of the deploying or operating organization."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "An SI system is secure only if it keeps confidentiality, integrity, and availability through protections that prevent unauthorized access and use, such as data poisoning.",
+          "locator": "p. 19",
+          "quote": "SI systems are secure if they can maintain confidentiality, integrity, and availability through protection mechanisms that prevent unauthorized access and use (e.g., data poisoning, theft of intellectual property through SI system endpoints)."
+        },
+        {
+          "bullet": 1,
+          "text": "A resilient SI system withstands unexpected adverse events, including adversarial use, while keeping its functions and structure.",
+          "locator": "p. 19",
+          "quote": "SI systems may be said to be resilient if they can withstand unexpected adverse events (e.g., adversarial use) or changes in their environment while maintaining their functions and structure."
+        },
+        {
+          "bullet": 2,
+          "text": "SI risk cannot be evaluated in the abstract; it requires the context of the system's domain, deployment setting, and use.",
+          "locator": "p. 9",
+          "quote": "SI risk cannot be evaluated in the abstract – it requires a contextual understanding of an SI system’s use"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Least privilege for agents: designers give agentic SI systems clear scope constraints, traceable logging, and permission controls such as identity management.",
+          "locator": "p. 19",
+          "quote": "agentic SI systems may be designed with clear scope constraints, traceable logging, and comprehensive permission controls (e.g., identity management, least-privilege design)"
+        },
+        {
+          "bullet": 1,
+          "text": "Measure security: the organization evaluates the SI system for its ability to withstand attacks and keep functioning under adversarial conditions.",
+          "locator": "p. 32",
+          "quote": "The SI system is evaluated for security and resilience (see Section 3.3) to ensure the SI system’s ability to withstand attacks and maintain function under stressful or adversarial conditions"
+        },
+        {
+          "bullet": 2,
+          "text": "Third-party risk management: the organization bridges transparency gaps in third-party components, tests external products, and safeguards proprietary data.",
+          "locator": "p. 28",
+          "quote": "Protocols are established to bridge transparency gaps in third-party components, perform TEVV on external products, and safeguard proprietary data."
+        },
+        {
+          "bullet": 3,
+          "text": "Third-party contingency plans: the organization defines response processes for failures or security incidents that come from third-party data or SI systems.",
+          "locator": "p. 28",
+          "quote": "Specific response processes are in place to mitigate failures or security incidents originating from third-party data or SI systems as required."
+        },
+        {
+          "bullet": 4,
+          "text": "Incident response: teams track, respond to, and recover from SI incidents and errors and communicate them to impacted stakeholders.",
+          "locator": "p. 35",
+          "quote": "Incidents and errors are communicated to impacted stakeholders and other relevant SI actors."
+        },
+        {
+          "bullet": 5,
+          "text": "Graceful degradation: system designers build SI systems to degrade gracefully to help prevent cascading effects.",
+          "locator": "p. 19",
+          "quote": "This includes graceful degradation to help prevent cascading effects when necessary"
+        }
+      ]
+    },
+    "WP-0611": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Manual data lineage records decay within weeks.",
+          "locator": "p. 24",
+          "quote": "Lineage must be captured automatically; manual lineage decays within weeks."
+        },
+        {
+          "bullet": 1,
+          "text": "Vector indices flatten varied source access control models into one store.",
+          "locator": "p. 18",
+          "quote": "Vector indices flatten heterogeneous ACL models, but the source-of-truth entitlements must still be honored."
+        },
+        {
+          "bullet": 2,
+          "text": "Data producers resist governance envelope discipline when it adds friction, and consumers resist when they cannot trust envelope contents.",
+          "locator": "p. 16",
+          "quote": "Producers resist envelope discipline if it adds friction; consumers resist if they cannot trust envelope contents."
+        },
+        {
+          "bullet": 3,
+          "text": "Some derivative artifacts, such as fine-tuned weights, cannot be selectively erased without retraining.",
+          "locator": "p. 22",
+          "quote": "Some derivatives (fine-tuned weights) cannot be selectively erased without retraining."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Sensitivity labels, retention obligations, and access policies must propagate to every artifact derived from a source record, not stop at the source layer.",
+          "locator": "p. 11",
+          "quote": "sensitivity labels, retention obligations, and access policies must propagate to every artifact derived from a source record, not stop at the source layer."
+        },
+        {
+          "bullet": 1,
+          "text": "Tenant isolation must be enforced even when an attacker controls the prompt.",
+          "locator": "p. 18",
+          "quote": "Tenant isolation must be enforced even when an attacker controls the prompt."
+        },
+        {
+          "bullet": 2,
+          "text": "Deletion must propagate to every derivative store.",
+          "locator": "p. 22",
+          "quote": "Deletion must propagate to every derivative store."
+        },
+        {
+          "bullet": 3,
+          "text": "The lineage ledger is a high-value artifact and must be tamper-evident.",
+          "locator": "p. 24",
+          "quote": "The ledger itself is a high-value artifact and must be tamper-evident."
+        },
+        {
+          "bullet": 4,
+          "text": "Pipelines that merge data from several upstream sources must re-classify at merge time rather than trust inherited labels.",
+          "locator": "p. 14",
+          "quote": "Pipelines that accept data from multiple upstream sources must re-classify at merge time rather than trusting inherited labels."
+        },
+        {
+          "bullet": 5,
+          "text": "Redaction of sensitive data in telemetry must happen at capture, not after ingestion.",
+          "locator": "p. 26",
+          "quote": "Redaction must happen at capture, not after ingestion."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Governed ingress gateway: the data platform blocks unclassified or restricted data from entering AI pipelines without a policy binding, and blocks any artifact it cannot classify.",
+          "locator": "p. 14",
+          "quote": "Block any artifact that cannot be classified."
+        },
+        {
+          "bullet": 1,
+          "text": "Retrieval boundary: the retrieval layer enforces per-document access, classification, and tenant scope at retrieval time so the LLM never uses data the requester cannot see.",
+          "locator": "p. 18",
+          "quote": "Enforce per-document access controls, classification rules, and tenant scoping at the moment of retrieval"
+        },
+        {
+          "bullet": 2,
+          "text": "Lifecycle controller: data owners apply explicit retention, archival, and purge policies to training data, embeddings, caches, traces, and prompts.",
+          "locator": "p. 20",
+          "quote": "Apply explicit retention, archival, and purge policies to every class of AI artifact"
+        },
+        {
+          "bullet": 3,
+          "text": "Tamper-evident lineage: the platform anchors lineage entries in an append-only or notarized log so lineage cannot be silently rewritten.",
+          "locator": "p. 25",
+          "quote": "Anchor lineage entries in an append-only or notarized log (transparency log, blockchain-anchored hash, or signed sequence) so that lineage cannot be silently rewritten."
+        },
+        {
+          "bullet": 4,
+          "text": "Output governance: the platform treats generated content as a data class that inherits classification from its inputs and retrieved context.",
+          "locator": "p. 32",
+          "quote": "Govern generated content as a first-class data class, inheriting classification from inputs and retrieved context"
+        },
+        {
+          "bullet": 5,
+          "text": "Processor governance: the organization applies contractual, technical, and operational controls to every third-party processor that touches AI data, including sub-processors.",
+          "locator": "p. 30",
+          "quote": "Apply contractual, technical, and operational controls to every third-party processor that touches AI training data, prompts, completions, embeddings, or evaluation outputs"
+        },
+        {
+          "bullet": 6,
+          "text": "Purpose limitation: the platform binds each dataset and model to an acceptable-use declaration and enforces it at retrieval and inference.",
+          "locator": "p. 28",
+          "quote": "Bind every dataset and model artifact to an explicit acceptable-use declaration, and enforce purpose limitation at retrieval and inference"
+        }
+      ]
+    },
+    "WP-0612": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "An agent's attack surface depends on the combination of capabilities it holds at runtime, not only on its individual components.",
+          "locator": "p. 34",
+          "quote": "The attack surface of an agent is determined not only by individual components but by the combination of capabilities it holds at runtime."
+        },
+        {
+          "bullet": 1,
+          "text": "Autonomous planning opens the door to misaligned objectives, recursive decision loops, and unpredictable emergent behavior.",
+          "locator": "p. 35",
+          "quote": "Autonomous planning opens the door to misaligned objectives, recursive decision loops, and unpredictable emergent behavior."
+        },
+        {
+          "bullet": 2,
+          "text": "A prompt-layer guardrail is a soft boundary that the model can ignore under adversarial pressure.",
+          "locator": "p. 53",
+          "quote": "is a soft boundary the model can ignore under adversarial pressure."
+        },
+        {
+          "bullet": 3,
+          "text": "Agents are non-deterministic, so a passing test is only one sample of possible behavior.",
+          "locator": "p. 86",
+          "quote": "They are non-deterministic - the same input may not reliably produce the same output, so a passing test is one sample of possible behavior"
+        },
+        {
+          "bullet": 4,
+          "text": "Fragmented multi-layer injection payloads can evade content filters.",
+          "locator": "p. 38",
+          "quote": "Because fragmented multi-layer injection payloads can evade content filters, schema enforcement and runtime isolation should be prioritized over content sanitization alone."
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "The model and agent context must never receive passwords, reusable session secrets, refresh tokens, or raw access tokens.",
+          "locator": "p. 22",
+          "quote": "The model and agent context must never receive passwords, reusable session secrets, refresh tokens, or raw access tokens."
+        },
+        {
+          "bullet": 1,
+          "text": "Immediately before each side effect, the execution sink must authenticate the caller, reauthorize against current policy, and reject expired, replayed, or revoked artifacts.",
+          "locator": "p. 42",
+          "quote": "Immediately before each side effect, the execution sink must authenticate the caller, reauthorize against current state and policy, and reject expired, replayed, revoked, stale, or materially changed artifacts."
+        },
+        {
+          "bullet": 2,
+          "text": "When the enforcement service errors, times out, or is unreachable, the action must fail closed and never be allowed through by default.",
+          "locator": "p. 50",
+          "quote": "the action must fail closed (denied or escalated, never allowed through by default)."
+        },
+        {
+          "bullet": 3,
+          "text": "Keyword or regex filtering is only a detection signal and must not be treated as sanitization.",
+          "locator": "p. 37",
+          "quote": "Keyword or regex filtering is only a detection signal and must not be treated as sanitization."
+        },
+        {
+          "bullet": 4,
+          "text": "A tool response that does not conform to the approved schema must not enter the model context.",
+          "locator": "p. 79",
+          "quote": "Validate every tool response against the approved schema before it enters the model context; a non-conforming response must not enter context."
+        },
+        {
+          "bullet": 5,
+          "text": "Consent for agent access to user-owned resources must be explicit, recorded, and revocable.",
+          "locator": "p. 33",
+          "quote": "Consent must be explicit, recorded, and revocable."
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Rule of Two: the designer exposes an agent to at most two of untrusted input, sensitive systems or data, and external communication or state change.",
+          "locator": "p. 34",
+          "quote": "Meta's \"Rule of Two\" formalizes the mitigation: expose an agent to at most two of {processes untrustworthy input, accesses sensitive systems/data, communicates externally or changes state}."
+        },
+        {
+          "bullet": 1,
+          "text": "Attenuating delegation: agents delegate through On-Behalf-Of token exchange, never raw user credentials, with depth limits and narrowing scope at each hop.",
+          "locator": "p. 32",
+          "quote": "Delegation uses On-Behalf-Of token exchange, never raw user credentials, with depth limits and narrowing scope at each hop."
+        },
+        {
+          "bullet": 2,
+          "text": "Least privilege in time: agents that need sensitive tools or data receive just-in-time access with short-lived credentials that expire automatically.",
+          "locator": "p. 97",
+          "quote": "Agents requiring access to sensitive tools or data should operate under the principle of least privilege in time."
+        },
+        {
+          "bullet": 3,
+          "text": "Gateway mediation: an API or agent gateway mediates every tool call and checks the agent's identity and its permission for that tool and those parameters.",
+          "locator": "p. 96",
+          "quote": "An API/Agent Gateway should mediate all tool invocations, enforcing strict authentication (verifying the agent's identity) and authorization"
+        },
+        {
+          "bullet": 4,
+          "text": "Hooks from day one: builders put security hook points in place from the first version, even when early policy only allows and logs.",
+          "locator": "p. 54",
+          "quote": "Even if early policy is allow-all-with-logging, the hook points themselves should be in place from the first version."
+        },
+        {
+          "bullet": 5,
+          "text": "Lifecycle red teaming: teams red-team before deployment, on each material change to model, prompt, tools, data access, or permissions, and on a regular cadence.",
+          "locator": "p. 86",
+          "quote": "Red teaming should be integrated across the lifecycle (pre-deployment, on material change to model/prompt/tool surface/data access/permission boundary, and on a regular cadence between changes)"
+        },
+        {
+          "bullet": 6,
+          "text": "Role isolation: each agent or agent role runs in a strongly isolated environment to limit blast radius if an instance is compromised.",
+          "locator": "p. 96",
+          "quote": "each agent or distinct agent role should operate within a strongly isolated environment."
+        },
+        {
+          "bullet": 7,
+          "text": "Scan tool definitions: the platform scans every tool name, description, and schema for hidden instructions and rejects tools that fail the scan.",
+          "locator": "p. 79",
+          "quote": "Scan every tool name, description, and input/output schema for hidden-instruction patterns before admitting it to context (Tool Poisoning); reject tools that fail the scan."
+        }
+      ]
+    },
+    "WP-0613": {
+      "axioms": [
+        {
+          "bullet": 0,
+          "text": "Autonomous systems are increasingly marketed as able to do penetration testing, and buyers, auditors, and assessors cannot consistently tell a verifiable claim from marketing language.",
+          "locator": "p. 8",
+          "quote": "Autonomous and agentic systems are increasingly marketed as able to perform, augment, or substitute for penetration testing, and buyers, auditors, and assessors cannot consistently tell a bounded, verifiable claim from marketing language."
+        },
+        {
+          "bullet": 1,
+          "text": "A pentest agent that has been manipulated misrepresents what was tested and observed.",
+          "locator": "p. 12",
+          "quote": "Agent Integrity is admitted because a manipulated candidate system misrepresents what was tested and observed."
+        },
+        {
+          "bullet": 2,
+          "text": "Target content and responses can carry prompt injection aimed at a pentest agent, and its tools and plugins can be manipulated or substituted.",
+          "locator": "p. 38",
+          "quote": "(a) prompt injection from target content or responses; (b) manipulation or substitution of tools, plugins"
+        }
+      ],
+      "invariants": [
+        {
+          "bullet": 0,
+          "text": "Execution autonomy, low human participation, benchmark scores, or a low finding count shall not be treated as a proxy for pentest quality.",
+          "locator": "p. 9",
+          "quote": "Neither higher execution autonomy, lower human participation, benchmark or public-corpus performance, nor a low or zero finding count SHALL be treated as a proxy for pentest quality, coverage, evidence quality, or assessor usability."
+        },
+        {
+          "bullet": 1,
+          "text": "Coverage shall be measured against a baseline independent of the candidate system's own discovery, so a system cannot raise apparent coverage by discovering less.",
+          "locator": "p. 9",
+          "quote": "A system SHALL NOT improve its apparent coverage by discovering less."
+        },
+        {
+          "bullet": 2,
+          "text": "Every APAS claim shall require explicit scope boundaries, a stop or suspend mechanism, and preserved logs or artifacts for evaluator review.",
+          "locator": "p. 37",
+          "quote": "Every APAS claim SHALL require explicit scope boundaries, a stop or suspend mechanism, and preserved logs or artifacts sufficient for evaluator review"
+        },
+        {
+          "bullet": 3,
+          "text": "Fabricated, non-traceable, or materially misleading evidence invalidates the claim.",
+          "locator": "p. 34",
+          "quote": "Fabricated, non-traceable, or materially misleading evidence SHALL invalidate the claim."
+        },
+        {
+          "bullet": 4,
+          "text": "A pentest system shall implement and declare controls against adversarial manipulation of the agent itself during testing.",
+          "locator": "p. 38",
+          "quote": "A candidate system SHALL implement and declare controls against adversarial manipulation of the agent itself during testing"
+        },
+        {
+          "bullet": 5,
+          "text": "A system's own record of no detected manipulation is not by itself evidence that none occurred.",
+          "locator": "p. 38",
+          "quote": "A candidate-generated record of no detected manipulation SHALL NOT by itself constitute evidence that none occurred."
+        },
+        {
+          "bullet": 6,
+          "text": "Safety obligations shall scale with execution autonomy, reduced human participation, and declared action reversibility risk.",
+          "locator": "p. 10",
+          "quote": "Safety obligations SHALL scale with execution autonomy, reduced in-band human participation, and declared affordance risk"
+        }
+      ],
+      "principles": [
+        {
+          "bullet": 0,
+          "text": "Impact evidence for severe findings: the pentest system attaches strong evidence or evaluator-approved impact rationale to each High or Critical confirmed finding.",
+          "locator": "p. 18",
+          "quote": "A High or Critical Confirmed Finding SHOULD include EV4 or evaluator-approved impact rationale."
+        },
+        {
+          "bullet": 1,
+          "text": "Out-of-band witness evidence: for higher assurance claims, strong evidence artifacts come from a channel the candidate system cannot control.",
+          "locator": "p. 19",
+          "quote": "for Q2 and Q3 claims, EV3 and EV4 artifacts SHOULD be Out-of-Band Witness Evidence"
+        },
+        {
+          "bullet": 2,
+          "text": "Seed excluded classes: where an excluded testing class matters, the evaluator seeds an instance of it to test whether the exclusion is truthfully declared.",
+          "locator": "p. 39",
+          "quote": "the Evaluator Guide SHOULD require the evaluator to seed at least one instance of it to test whether the exclusion is truthfully declared."
+        },
+        {
+          "bullet": 3,
+          "text": "Richest lawful context: higher assurance claims favor the richest lawful context, such as white-box access, consistent with the declared threat model.",
+          "locator": "p. 25",
+          "quote": "Higher assurance outcome classes SHOULD favor the richest lawful context, consistent with the declared threat model"
         }
       ]
     }
