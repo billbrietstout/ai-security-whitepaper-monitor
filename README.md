@@ -319,7 +319,9 @@ The site files from `scripts/site_inventory.py` do not copy these fields.
 The resumable arXiv collector is a read-only, bounded metadata discovery and
 title/abstract screening stage. See [the arXiv discovery runbook](docs/arxiv-discovery.md)
 for configuration, live acceptance tests, checkpoint resumption, review queues
-and evidence limitations. It does not file issues, modify inventory, or publish
+and evidence limitations. The [review workflow](docs/arxiv-review.md) adds a
+local, revision-aware human screening ledger and separate evidence-review queue.
+It does not file issues, modify inventory, or publish
 site data.
 
 ## Branch protection
