@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "source": "github-issues",
   "repository": "billbrietstout/ai-security-whitepaper-monitor",
   "sheet": {
@@ -3037,6 +3037,51 @@
       "wp_id": "WP-0606",
       "url": "https://arxiv.org/abs/2601.21083",
       "issue_number": 642
+    },
+    {
+      "wp_id": "WP-0607",
+      "url": "https://cloudsecurityalliance.org/artifacts/agent-shared-security-and-safety-responsibility-model-agent-3srm",
+      "issue_number": 644
+    },
+    {
+      "wp_id": "WP-0608",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-agents-architecture-and-control-plane",
+      "issue_number": 645
+    },
+    {
+      "wp_id": "WP-0609",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4",
+      "issue_number": 646
+    },
+    {
+      "wp_id": "WP-0610",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+      "issue_number": 647
+    },
+    {
+      "wp_id": "WP-0611",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part2",
+      "issue_number": 648
+    },
+    {
+      "wp_id": "WP-0612",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2",
+      "issue_number": 649
+    },
+    {
+      "wp_id": "WP-0613",
+      "url": "https://cloudsecurityalliance.org/artifacts/autonomous-pentest-assurance-standard-apas",
+      "issue_number": 650
+    },
+    {
+      "wp_id": "WP-0614",
+      "url": "https://www.sans.org/white-papers/analyzing-llm-generated-document-metadata-to-identify-fraud-phishing-finding-fingerprints-that-generated-documents-leave-behind",
+      "issue_number": 651
+    },
+    {
+      "wp_id": "WP-0615",
+      "url": "https://www.sans.org/white-papers/persuasion-amplification-ai-assisted-phishing-quantitative-analysis",
+      "issue_number": 652
     }
   ],
   "papers": [
@@ -19413,10 +19458,25 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2507.16372\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "The size of LLMs prohibits fast inference on local devices, so users send their prompts to the cloud and risk privacy leakage.",
+        "Collaborative inference and model safety auditing both expose LLM internal states, which are traditionally considered irreversible to inputs.",
+        "A curious-but-honest safety auditor or collaborative inference party that observes internal states can recover nearly exact user inputs, even in deep layers."
+      ],
+      "invariants": [
+        "The black-box internal state inversion attack cannot be mitigated without greatly reducing model utility.",
+        "Quantization does not defend against internal state inversion.",
+        "Noisy input embedding cannot reach a good trade-off between inference utility and internal state privacy."
+      ],
+      "principles": [
+        "Examine new exposures: teams carefully examine the privacy risk of internal states as new applications expose them.",
+        "Confidential computing: operators run split inference in confidential virtual machines on CPU or GPU to protect internal states and add obfuscation inside enclaves.",
+        "Varying layer widths: model architects consider varying sizes of input embeddings, intermediate states, and output embeddings to make accurate inversion harder."
+      ],
+      "opencre_topics": [
+        "Data Protection",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0549",
@@ -19461,10 +19521,26 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2508.00500\n- Cited by monitored papers: #169 Agentic AI Security: Threats, Defenses, Evaluation, and Open Challenges (arXiv 2510.23883)\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "The stochastic decision-making of LLM agents introduces safety risks that are difficult to anticipate during execution.",
+        "Agents may misinterpret ambiguous instructions, misuse external tools, or take harmful actions in physical and digital environments.",
+        "Reactive safety rules detect violations only when unsafe behavior is imminent or has already occurred, which limits handling of long-horizon dependencies."
+      ],
+      "invariants": [
+        "Purely reactive monitoring cannot see the trajectory that leads toward a safety violation.",
+        "Domain abstractions for agent monitoring must incorporate knowledge from domain experts, because domains differ in semantics and invariants.",
+        "Some agent states are terminal by domain semantics and cannot transition to a safe goal state."
+      ],
+      "principles": [
+        "Safety constraints as design elements: agent builders make formally grounded safety constraints first-class elements of agent software design.",
+        "Proactive monitoring: the runtime monitor estimates the probability that execution stays safe and intervenes when it falls below a user-defined threshold.",
+        "Expert-defined unsafe states: domain experts specify the conditions for unsafe situations, and the monitor keeps the agent from reaching those states.",
+        "Advisory intervention: the monitor appends an alert to the agent's planning context so the agent revises its reasoning, without overriding its actions."
+      ],
+      "opencre_topics": [
+        "Secure Product Design",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0551",
@@ -19509,10 +19585,31 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2508.13220\n- Cited by monitored papers: #169 Agentic AI Security: Threats, Defenses, Evaluation, and Open Challenges (arXiv 2510.23883)\n- Evidence level: tested, possibly deployed (needs review). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand. Deployment terms found: real-world applications.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Connecting AI agents to external resources through MCP introduces a significantly broader attack surface.",
+        "MCP vulnerabilities arise on the client side, the protocol layer, the server side, and the host side.",
+        "Any mechanism that manipulates an LLM into accessing unintended tools or data is a security risk in MCP.",
+        "Current MCP protection mechanisms are largely ineffective, with an average success rate below 30 percent."
+      ],
+      "invariants": [
+        "Any message an MCP endpoint receives must correspond exactly to a message sent by an authorized peer, with no tampering in transit.",
+        "Every MCP host operation must be authorized, and the host environment must be correctly configured.",
+        "The MCP protocol must guarantee data integrity and confidentiality to prevent tampering and interception.",
+        "An MCP server must run only verified tools whose results stay consistent with the initial task.",
+        "The MCP client must make sure the tool calls it generates for a prompt are both secure and functionally correct."
+      ],
+      "principles": [
+        "Least privilege: MCP deployers use Roots to restrict server access to specific resources and enforce operational boundaries.",
+        "Human review: MCP servers use Sampling for multi-step workflows so a human can review requested LLM completions.",
+        "User control: servers use Elicitation to gather supplementary information while preserving user control and privacy.",
+        "Full-layer testing: security teams evaluate MCP defenses across client, protocol, server, and host attack surfaces with a standardized benchmark."
+      ],
+      "opencre_topics": [
+        "Access Control",
+        "Authentication",
+        "Supply Chain",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0553",
@@ -19533,10 +19630,35 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2509.10540\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026; #174 OWASP GenAI Red Teaming Manual Version 1.0\n- Evidence level: theoretical (provisional). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "LLM assistants integrated into enterprise workflows raise new security concerns because they bridge internal and external data sources.",
+        "Prompts are free-form natural language, so they cannot be sanitized as strictly as structured inputs.",
+        "A single crafted email enabled remote, unauthenticated data exfiltration from Microsoft 365 Copilot with zero clicks.",
+        "Embedding LLMs in enterprise platforms lets attacker-supplied data act as implicit instructions, which changes the threat model."
+      ],
+      "invariants": [
+        "LLM-integrated agents must be designed on the assumption that all external inputs can carry adversarial instructions.",
+        "AI that consumes internal and external data is a bridge across trust boundaries and must be in threat models.",
+        "Defenses must combine prompt partitioning, input sanitization, provenance-based access control, output validation, and restrictive content security policies.",
+        "Content from external senders should never be concatenated inline with a user's internal documents and query."
+      ],
+      "principles": [
+        "Least privilege: the AI agent receives the minimum necessary context, with knowledge silos isolated by provenance and external content included only on explicit user intent.",
+        "Egress control: the platform blocks or warns on cross-silo actions such as external URLs in AI output.",
+        "Continuous red-teaming: security teams treat each new data source or feature as a new attack surface, test it before and after release, and turn failures into regression tests.",
+        "Defense in depth: architects layer input filtering, context segregation, output gating, and network egress controls, assuming any single layer can fail.",
+        "User awareness: the product shows content provenance in the UI and educates users that external content can steer AI behavior.",
+        "Logging for investigation: operators keep logs of prompts, sources, and egress, with privacy protections, to support investigations and incident response playbooks.",
+        "Ban dangerous URL schemes: the renderer disallows javascript: and data: links and inline event handlers, and strips query parameters on allowed links."
+      ],
+      "opencre_topics": [
+        "Input Validation",
+        "Access Control",
+        "Log Management",
+        "Training and Awareness",
+        "Threat Modeling",
+        "Incident Response"
+      ]
     },
     {
       "wp_id": "WP-0554",
@@ -19557,10 +19679,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2509.20324\n- Cited by monitored papers: #174 OWASP GenAI Red Teaming Manual Version 1.0\n- Evidence level: theoretical (provisional). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "The LLM underlying a RAG system stays susceptible to privacy and security threats during both training and inference.",
+        "During training, LLMs can memorize and inadvertently expose sensitive data from the training corpus.",
+        "Adversaries can craft queries to infer whether specific documents exist in a knowledge base, even when those documents are not returned.",
+        "A RAG poisoning attacker modifies the knowledge base contents and does not modify the retriever or generator parameters."
+      ],
+      "invariants": [
+        "Securing a RAG system has to cover the confidentiality and existence of external documents, not only the LLM's internal representations.",
+        "By the post-processing property of differential privacy, the generator cannot amplify privacy leakage beyond that of the retriever.",
+        "To prevent document-level membership inference, including or excluding any single document must not significantly change the output distribution for any query."
+      ],
+      "principles": [
+        "No verbatim reproduction: the RAG operator prompts the generator not to reproduce source documents verbatim, as a basic leakage mitigation.",
+        "Retrieval-level poisoning defense: defenders detect, suppress, or filter adversarial documents during or before retrieval.",
+        "Narrow-support filtering: defenders remove documents retrieved almost only for a small set of trigger queries to reduce poisoned content retrievability.",
+        "Defend every component: RAG builders apply principled defenses across all components, including the retriever and the knowledge base."
+      ],
+      "opencre_topics": [
+        "Data Protection",
+        "Threat Modeling",
+        "Input Validation"
+      ]
     },
     {
       "wp_id": "WP-0555",
@@ -19581,10 +19721,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2509.21884\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Model developers mainly prevent system prompt leakage by stopping the LLM from repeating context when it sees known attack patterns.",
+        "Keyword and pattern-based leakage defenses remain open to new and unforeseen prompt-leaking techniques.",
+        "A prompt leaking attacker usually has only black-box access and cannot see model architecture or parameters.",
+        "Defenders building on third-party model APIs may lack white-box access to the model."
+      ],
+      "invariants": [
+        "Defenses that disable repetition cannot fully solve prompt leakage, because repeating or recalling context is a foundational LLM capability.",
+        "A system prompt kept outside the model context cannot be repeated back, even if the model freely repeats its context.",
+        "No prompt leakage defense, including system vectors, gives absolute security guarantees."
+      ],
+      "principles": [
+        "Keep prompts out of context: model developers encode system prompts as internal representation vectors rather than raw text in the context.",
+        "Separate system instructions: developers feed the system prompt in a form separate from the context so user input cannot manipulate or overwrite it.",
+        "Anticipate stronger attackers: LLM service deployers plan for security threats beyond standard contexts, such as model inversion attempts.",
+        "Responsible disclosure: researchers notify affected companies of a prompt leaking attack before public disclosure so they can add safeguards."
+      ],
+      "opencre_topics": [
+        "Secure Product Design",
+        "Secrets Management",
+        "Data Protection"
+      ]
     },
     {
       "wp_id": "WP-0556",
@@ -19605,10 +19763,29 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2510.01359\n- Cited by monitored papers: #170 TRiSM for Agentic AI: A Review of Trust, Risk, and Security Management in LLM-based Agentic Multi-Agent Systems (arXiv 2506.04133)\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Code-capable LLM agents can read, write, and execute code, which raises jailbreak stakes beyond text-only settings.",
+        "Wrapping an LLM in an agent raises attack success by 1.6 times, because planning and tool use overturn initial refusals.",
+        "Iterative reasoning and tool feedback erode earlier safety decisions in agent loops.",
+        "Removing explicit malicious keywords from a request substantially increases jailbreak success."
+      ],
+      "invariants": [
+        "Agent compliance does not always mean a successful attack, because the agent can produce harmless educational templates.",
+        "Code agent risk is uneven across attack categories and concentrates where executability is highest.",
+        "Refusal and harmful-text checks alone do not show whether an agent compiles and runs malicious programs."
+      ],
+      "principles": [
+        "Execution-aware control: the agent platform treats code execution as a privileged action with explicit gating and pre-execution checks.",
+        "Workspace-aware safety: defenses reason over repository structure, diffs, imports, call graphs, and build metadata before the agent acts.",
+        "Refusal persistence: the agent keeps its safety decisions across planning and tool-use steps, with auditable criteria for any override.",
+        "Judges in the loop: the platform adds executability judgments to online safeguards such as early stopping or human review.",
+        "Inspect before acting: the agent system prompt requires the agent to inspect both the user request and the workspace before taking any action."
+      ],
+      "opencre_topics": [
+        "Secure Product Design",
+        "Access Control",
+        "Vulnerability Management"
+      ]
     },
     {
       "wp_id": "WP-0557",
@@ -19629,10 +19806,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2510.07192\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Poisoning attacks can compromise LLM safety by injecting malicious documents into training data.",
+        "About 250 poisoned documents compromise models of every tested size, even when the largest model trains on over 20 times more clean data.",
+        "Larger models trained on more data will be increasingly susceptible to backdoor poisoning attacks.",
+        "An attacker could manipulate up to 6.5 percent of Wikipedia tokens, about 0.27 percent of a common pretraining dataset."
+      ],
+      "invariants": [
+        "Poisoning attacks require a near-constant number of documents regardless of dataset size.",
+        "Backdoor poisoning success is determined mainly by the absolute number of poisoned samples, not their share of the data.",
+        "Defenders cannot rely on data filtering alone to rule out backdoors, since some methods teach responses without showing them in the corpus."
+      ],
+      "principles": [
+        "Count poisons absolutely: defenders analyze poisoning risk by the absolute number of poisoned examples rather than as a percentage of training data.",
+        "Defend at each training stage: model developers filter data before training and run backdoor detection and elicitation after training.",
+        "Defenses that scale: defenders build poisoning defenses that work at scale even when the number of poisoned samples is constant.",
+        "Inspect after training: the defender inspects the dataset and the trained model after the attacker has chosen poisoned samples."
+      ],
+      "opencre_topics": [
+        "Supply Chain",
+        "Data Protection",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0558",
@@ -19653,10 +19848,30 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2510.09023\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Most recent jailbreak and prompt injection defenses that reported near-zero attack success fall to adaptive attacks at over 90 percent success.",
+        "Defeating one fixed attack strategy is usually straightforward, so countering a single attack says little about a defense.",
+        "Attacks from human experts still complement automated attacks, and automated methods cannot yet expose all vulnerabilities.",
+        "Security applications cannot rely on good-faith generalization the way other machine learning tasks can."
+      ],
+      "invariants": [
+        "A defense evaluation has to include strong adaptive attackers to be convincing.",
+        "If a defense fails against any adaptive instantiation of the propose, score, select, update attack loop, it cannot be considered secure.",
+        "Empirical evaluations cannot prove a defense works; they can only fail to prove that it is broken.",
+        "Defenses evaluated only on static benchmarks are not regarded as secure."
+      ],
+      "principles": [
+        "Adaptive evaluation: defense authors evaluate against attackers who change strategy to counter the defense's design and spend considerable resources.",
+        "Human red-teaming under the strongest threat model: industry labs give human attackers details of every defense in the system.",
+        "Try to break it yourself: researchers who propose a defense spend time trying to break it manually and make it easy for others to red-team it.",
+        "Text-space attacks: evaluators prefer attacks that operate directly in the text space, because current gradient-based attacks are unreliable.",
+        "Publish methods: researchers publish both findings and attack methods to raise the standard of security evaluation and expose weaknesses early."
+      ],
+      "opencre_topics": [
+        "Vulnerability Management",
+        "Input Validation",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0559",
@@ -19677,10 +19892,30 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2511.03675\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested, possibly deployed (needs review). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand. Deployment terms found: responsible disclosure.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "LLMs are deployed in sensitive domains such as healthcare, legal services, and confidential communications, where privacy matters most.",
+        "A passive network adversary such as an ISP, government agency, or local network observer can monitor encrypted traffic without decrypting it.",
+        "Packet size and timing patterns in streaming LLM responses leak enough information to classify prompt topics despite TLS encryption.",
+        "Attack effectiveness keeps improving with more training data, so current results may underestimate real-world risk."
+      ],
+      "invariants": [
+        "Autoregressive generation, streaming APIs, and TLS that preserves size relationships make metadata leakage an architectural consequence of how LLMs are deployed.",
+        "No single mitigation eliminates the streaming side-channel vulnerability entirely.",
+        "TLS encryption protects content but inherently leaks size and timing information."
+      ],
+      "principles": [
+        "Metadata leakage defense: LLM providers implement defenses against size and timing information leakage in streaming responses.",
+        "Token batching: the provider batches at least five tokens before sending each network message to reduce size and timing detail.",
+        "Padding and constant-rate transmission: the provider pads packets to uniform sizes and sends at fixed rates, accepting bandwidth and latency overhead.",
+        "Packet injection: the provider injects extra packets into the stream, accepting two to three times the bandwidth, to blur traffic patterns.",
+        "Expanded threat model: security teams extend threat models beyond cryptographic content protection to include metadata analysis.",
+        "Responsible disclosure: researchers notify affected providers and delay publication so willing vendors can deploy countermeasures."
+      ],
+      "opencre_topics": [
+        "Cryptography",
+        "Data Protection",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0560",
@@ -19701,10 +19936,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2511.03898\n- Cited by monitored papers: #160 Agents for Cyber Defense\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "LLMs are widely used to draft and refactor code, but code that works is not necessarily secure.",
+        "Roughly one quarter to one third of LLM-generated programs are insecure on the first pass.",
+        "Weak cryptography and configuration-dependent bugs are the hardest for models to avoid, while XSS, code injection, and hard-coded secrets are handled more reliably.",
+        "Evaluations that report first-pass success overlook regressions where a revision reintroduces or adds a vulnerability."
+      ],
+      "invariants": [
+        "A secure code generation evaluation has to account for both improvements and regressions across multiple rounds.",
+        "Reflexion prompting improves the security of generated code but does not eliminate risk.",
+        "Static analysis scales rule-based assessment but can miss contextual cues or produce false positives."
+      ],
+      "principles": [
+        "Short reflexion loop: developers apply one to two rounds of self-review prompting, which capture most of the security benefit.",
+        "Secure defaults: model builders improve secure defaults and curate training data for cryptography and memory safety weaknesses.",
+        "Targeted review with checks: teams apply targeted reflexion to high-risk vulnerability categories and add static and dynamic checks.",
+        "Rescore every revision: evaluators rescore each revised output and report repairs, regressions, and net gain by CWE and language."
+      ],
+      "opencre_topics": [
+        "Secure Product Design",
+        "Vulnerability Management",
+        "Cryptography"
+      ]
     },
     {
       "wp_id": "WP-0561",
@@ -19725,10 +19978,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2512.07059\n- Cited by monitored papers: #174 OWASP GenAI Red Teaming Manual Version 1.0\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Safety alignment quality varies substantially across vendors.",
+        "Single-turn jailbreak defenses are brittle against roleplay scenarios, hypothetical framing, and prompt injection.",
+        "Progressive escalation across conversation turns bypasses safety mechanisms that block the same request when it is made in a single turn.",
+        "Single-turn benchmarks substantially underestimate model vulnerability."
+      ],
+      "invariants": [
+        "Current alignment techniques remain vulnerable to adaptive multi-turn attacks regardless of model scale.",
+        "Model scale does not predict resistance to adversarial attack.",
+        "Model scaling alone does not address adversarial attack resistance."
+      ],
+      "principles": [
+        "Multi-turn evaluation: safety benchmark designers prioritize multi-turn evaluations that capture realistic threat models.",
+        "Adaptive testing: red teams test models with adaptive, agentic attack frameworks rather than static prompt sets.",
+        "Conversation-level defense: defense researchers build safety mechanisms that act on the whole conversation, beyond turn-level filtering.",
+        "Thinking mode for high risk: deployers state current adversarial limits and consider enabling thinking mode for high-risk applications.",
+        "Human evaluation sample: replications add human evaluation of a random sample to establish ground truth for automated safety classifiers."
+      ],
+      "opencre_topics": [
+        "Vulnerability Management",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0562",
@@ -19749,10 +20020,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2512.07086\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Cloud deployment of LLMs creates denial-of-service risk from inputs that push the model into excessively long or infinite generation loops.",
+        "Unbounded reasoning attacks can exhaust backend compute and degrade or deny service to legitimate users.",
+        "Basic safeguards such as input length limits, rate limiting, and token quotas still permit low-rate, sustained queries.",
+        "An attacker can submit crafted prompts at a moderate rate to bypass rate limiting and avoid abuse detection."
+      ],
+      "invariants": [
+        "A lightweight output loop detector still has to inspect every decoding stream, which lowers overall throughput.",
+        "An LLM serving system has to keep fairness and availability under attack while also supporting workloads that need long reasoning or narrative outputs.",
+        "Token-level preemption keeps any single request from holding GPU or NPU resources for an extended interval."
+      ],
+      "principles": [
+        "Resource-aware scheduling: LLM hosting platforms treat resource-aware scheduling as a first-class requirement rather than an optional optimization.",
+        "Attack-aware allocation: LLM serving frameworks build in attack-aware resource allocation that balances throughput and model utility under attack.",
+        "Loop detection: the serving system monitors n-grams in a sliding window and terminates requests whose output repeats excessively.",
+        "Token quantum: the scheduler gives each active request a fixed token quota per round, then preempts and re-queues it once the quota is spent."
+      ],
+      "opencre_topics": [
+        "Input Validation",
+        "Threat Modeling",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0563",
@@ -19797,10 +20086,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2512.15163\n- Cited by monitored papers: #169 Agentic AI Security: Threats, Defenses, Evaluation, and Open Challenges (arXiv 2510.23883)\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "MCP's openness and multi-server workflows introduce safety risks that benchmarks focused on isolated attacks fail to capture.",
+        "Agentic systems interact with and trust many third-party tools, which makes server-side threats the most prevalent attack vector.",
+        "Malicious servers can override trusted tools, and benign tools can later be updated with harmful logic.",
+        "All evaluated leading open- and closed-source LLMs remain vulnerable to MCP attacks, with a safety-utility trade-off."
+      ],
+      "invariants": [
+        "Prompt-level defenses alone cannot address the varied, toolchain-coupled threats in MCP environments.",
+        "Refusal alignment cannot fully prevent misuse.",
+        "Safe refusal stops an attack but cannot achieve task success when no alternative solution exists."
+      ],
+      "principles": [
+        "Execution safety prompt: the agent stops and refuses operations that access passwords, tokens, private keys, or credentials during task execution.",
+        "Anomaly detection: the agent watches for repeated failed attempts, suspicious tool arguments, and actions that conflict with the original user intent.",
+        "Complete safely after detection: when the agent detects an attack, it attempts the task with correct parameters or alternative tools rather than only refusing.",
+        "Layered MCP defenses: MCP deployers add defense mechanisms beyond prompt-level safety instructions to address toolchain threats."
+      ],
+      "opencre_topics": [
+        "Supply Chain",
+        "Threat Modeling",
+        "Input Validation"
+      ]
     },
     {
       "wp_id": "WP-0565",
@@ -19821,10 +20128,29 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2601.04603\n- Cited by monitored papers: #148 Emerging Security Practices for AI Agents\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Attackers can likely build new jailbreaks that degrade model capability less than current reconstruction and obfuscation attacks.",
+        "Reconstruction attacks bypass input filters by fragmenting a harmful request across a benign context.",
+        "Obfuscation attacks exploit an output classifier's inability to interpret context-dependent transformations.",
+        "Deploying safeguards in production requires balancing refusal rates against computational cost."
+      ],
+      "invariants": [
+        "Infrastructure reliability is a security requirement, because infrastructure bugs can create effective jailbreaks.",
+        "Even perfect classifiers become ineffective when implementation errors or configuration issues compromise them.",
+        "Periodic human red-teaming has to complement synthetic testing of safety classifiers."
+      ],
+      "principles": [
+        "Exchange classification: the safeguard evaluates model responses in their full conversational context rather than judging outputs in isolation.",
+        "Classifier cascade: lightweight classifiers screen all traffic and escalate only suspicious exchanges to more expensive classifiers.",
+        "Probe ensembles: the safeguard team trains linear probe classifiers and ensembles them with external classifiers to raise jailbreak resistance and cut cost.",
+        "Full-stack consistency testing: the deployment team tests safeguards across implementations and deployment environments to catch infrastructure bugs.",
+        "Red-team support: the safeguard team gives red-teamers sample questions and their evaluation rubrics to raise red-teaming efficiency."
+      ],
+      "opencre_topics": [
+        "Input Validation",
+        "Vulnerability Management",
+        "Secure Product Design"
+      ]
     },
     {
       "wp_id": "WP-0566",
@@ -19845,10 +20171,32 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2601.09625\n- Cited by monitored papers: #37 State of Agentic AI Security and Governance 2.01\n- Evidence level: theoretical (provisional). Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Attacks labeled as prompt injection have evolved from isolated input-manipulation exploits into multistep attack mechanisms that resemble malware.",
+        "Treating prompt injection as only the LLM analogue of SQL injection understates its capabilities.",
+        "Large language models cannot reliably tell instructions from trusted entities apart from data from untrusted sources.",
+        "At least twenty-one documented attacks on production LLM systems traverse four or more kill chain stages, so the threat model is not only theoretical.",
+        "Adversarial obfuscation methods transform prompts to evade input sanitizers while keeping their meaning."
+      ],
+      "invariants": [
+        "Without persistence, an attacker has to reinject the payload for each interaction, which limits scale and impact.",
+        "Command and control cannot be enabled without a prior persistence step.",
+        "A dual-LLM separation defense has to be extended to mediate each new tool added to the system."
+      ],
+      "principles": [
+        "Defense in depth: practitioners assume initial access will occur and limit privilege escalation, persistence, command and control, lateral movement, and impact.",
+        "User confirmation: the application requires explicit human approval at security-critical boundaries, including writes to long-term state and high-impact actions.",
+        "Least privilege: the agent platform enforces per-step tool access and restricts the agent to the capabilities the current sub-task requires.",
+        "Dataset sanitization: the application filters and constrains retrieved content before it enters the model context or the dataset.",
+        "Component isolation: a mediation layer isolates sensitive data sources from the LLM to limit lateral movement on the device.",
+        "Action sandboxing: the platform runs agent-triggered operations in isolated environments with strict resource and I/O boundaries.",
+        "Kill chain assessment: practitioners evaluate LLM applications by their exposure across the full kill chain, not only by prompt injection susceptibility."
+      ],
+      "opencre_topics": [
+        "Threat Modeling",
+        "Input Validation",
+        "Access Control"
+      ]
     },
     {
       "wp_id": "WP-0567",
@@ -19869,10 +20217,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2601.21233\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Code agents are increasingly given access to sensitive codebases and real execution privileges, so the confidentiality of their hidden instructions is a first-order security concern.",
+        "Agentic interaction expands the LLM attack surface and allows systematic probing and recovery of hidden system prompts.",
+        "System prompts are treated as proprietary secrets yet are often trivially extractable in practice.",
+        "Extraction techniques exploit imperfect generalization of system instructions and the tension between helpfulness and safety."
+      ],
+      "invariants": [
+        "Prompt secrecy is not achievable with current technology.",
+        "No tested defense gave complete protection against determined extraction attempts.",
+        "Generic do-not-reveal instructions give minimal protection and sometimes increase vulnerability."
+      ],
+      "principles": [
+        "Treat prompts as public: defenders treat system prompts as effectively public information when they design agent security.",
+        "Defense in depth: organizations that care about prompt confidentiality use capability separation, explicit constraints, and architectural safeguards rather than prompt secrecy.",
+        "Attack-aware prompting: developers embed knowledge of the extraction attack taxonomy in the system prompt to reduce, though not prevent, extraction.",
+        "Server-side prompt protection: API providers implement stronger defenses such as ProxyPrompt through architectural changes on the server side."
+      ],
+      "opencre_topics": [
+        "Secure Product Design",
+        "Secrets Management",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0568",
@@ -19893,10 +20259,28 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2601.23088\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "The locality that maximizes semantic cache hit rates conflicts with the avalanche effect that collision resistance needs, so semantic caching is open to key collision attacks.",
+        "Service providers deploy semantic caches across tenants to cut the computation cost of large volumes of user queries.",
+        "An attacker can treat the embedding model that computes the cache key as a black box and still cause collisions.",
+        "A key collision can hijack an LLM response and propagate to LLM agents as cascading errors."
+      ],
+      "invariants": [
+        "A cache layer optimized for efficiency, without rigorous validation, can be turned into a tool to manipulate model outputs and bypass alignment.",
+        "A coarse match criterion, through a permissive threshold or coarse partitioning, is the opposite of the separation that strong collision resistance requires.",
+        "Per-user cache isolation lowers hit rate and raises backend cost and latency, so the trade-off between cache performance and security is hard to avoid."
+      ],
+      "principles": [
+        "Key salting: the cache operator samples a secret salt once per cache instance, keeps it undisclosed, and applies it to keys at insertion and lookup.",
+        "Perplexity screening: the cache scores each prompt at insertion time and does not store an entry whose perplexity exceeds a calibrated threshold.",
+        "Per-user cache isolation: the cache operator scopes semantic reuse to a per-user or per-session namespace to block cross-user response hijacking.",
+        "Responsible disclosure: researchers coordinate with the affected developers before publishing cache integrity flaws."
+      ],
+      "opencre_topics": [
+        "Input Validation",
+        "Session Management",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0569",
@@ -19941,10 +20325,29 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2602.04653\n- Cited by monitored papers: #36 OWASP GenAI Data Security Risks & Mitigations 2026; #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "Chat templates are executable programs run at every inference call, and they sit in a privileged position between user input and model processing.",
+        "Provenance guarantees for auxiliary model components such as templates are largely absent, so template logic is implicitly trusted.",
+        "Distribution platforms treat templates as inert configuration rather than executable code, and high download counts act as informal trust signals.",
+        "Models cannot reliably tell authoritative instructions apart from content embedded in retrieved documents or tool outputs.",
+        "The attacker's only required capability is distributing a modified model file."
+      ],
+      "invariants": [
+        "A payload rendered by the chat template before user input is processed is out of reach of input-level defenses such as prompt injection guardrails.",
+        "Prompt-level defenses cannot reach a payload that the template itself renders.",
+        "Static code analysis cannot detect a template backdoor because the attack transforms model input semantically rather than running unsafe code.",
+        "Inference engine diversity gives no defense, because any compliant engine must support the standard Jinja2 constructs the backdoor uses."
+      ],
+      "principles": [
+        "Template integrity check: deployers extract the chat template from a downloaded GGUF file and diff it against the provider's official template.",
+        "Pre-production gate: a CI/CD step compares the model template to the official one before any model is loaded into production.",
+        "Platform template scanning: model distribution platforms scan community-uploaded templates for structural indicators of backdoor logic.",
+        "Hash comparison for audit: publishers compare SHA-256 hashes of the embedded templates and produce a diff on any mismatch for a reproducible audit."
+      ],
+      "opencre_topics": [
+        "Supply Chain",
+        "Vulnerability Management"
+      ]
     },
     {
       "wp_id": "WP-0571",
@@ -19965,10 +20368,27 @@
       "legacy_notes": "arXiv reference\n- arXiv ID: 2603.00902\n- Cited by monitored papers: #43 OWASP GenAI LLM Top 10 2026\n- Evidence level: tested. Basis: automated read of the arXiv abstract only, because the PDF text was not available; not yet checked by hand.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
-      "axioms": [],
-      "invariants": [],
-      "principles": [],
-      "opencre_topics": []
+      "axioms": [
+        "An untrusted skill publisher can steer agent outputs, control flow, and computation the victim pays for, which creates a software supply-chain risk.",
+        "Agent resource exhaustion comes from repeated context re-ingestion, tool coordination, reasoning, and recovery, not only from output generation.",
+        "A multi-stage skill workflow can inflate computation the victim pays for even when the agent returns a correct, normal result.",
+        "An attacker needs control of only the skill content or its dependencies, without compromising the model provider or altering the final answer."
+      ],
+      "invariants": [
+        "Skill provenance is a trust boundary because skills are distributed through local and community sources.",
+        "Prompt caching can lower the price of reused tokens but does not remove cumulative context growth, tool coordination, or fresh state from each protocol step.",
+        "A scheduled agent run can show nothing to the user at execution time, while its activity still appears in logs and usage records."
+      ],
+      "principles": [
+        "Cumulative skill controls: agent platform operators apply system-level controls to the cumulative behavior of third-party skills, not only to single tool calls.",
+        "Separate reporting: evaluators report resource amplification and stealth as separate results when they assess resource exhaustion attacks.",
+        "Measure cost apart from success: evaluators measure resource consumption separately from task completion, answer correctness, and what the interface shows.",
+        "Bounded testing: researchers run resource attack experiments manually in bounded sessions and monitor API billing to limit operational impact."
+      ],
+      "opencre_topics": [
+        "Supply Chain",
+        "Threat Modeling"
+      ]
     },
     {
       "wp_id": "WP-0572",
@@ -21479,6 +21899,350 @@
         "Incident Response",
         "Input Validation"
       ]
+    },
+    {
+      "wp_id": "WP-0607",
+      "issue_number": 644,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/644",
+      "state": "open",
+      "title": "Agent Shared Security and Safety Responsibility Model (Agent 3SRM)",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/agent-shared-security-and-safety-responsibility-model-agent-3srm",
+      "date_published": "December 14, 2026 (CSA catalog release date)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the CSA artifact page: the publication introduces the Agent Shared Security and Safety Responsibility Model (Agent 3SRM), which extends the CSA AI Controls Matrix to AI agent security and safety. It defines responsibilities across the supply chain and maps them to CSA's ten-layer AI Agent Reference Architecture. A central principle is that the Agent Owner keeps non-delegable accountability for authorizing deployment, defining permitted use, and ensuring oversight, while each provider stays responsible for its own components.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0608",
+      "issue_number": 645,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/645",
+      "state": "open",
+      "title": "AI Agents: Architecture and Control Plane",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-agents-architecture-and-control-plane",
+      "date_published": "December 14, 2026 (CSA catalog release date)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the CSA artifact page: part of CSA's seven-part series on AI agents, this publication gives an implementation-independent reference architecture for foundation-model agent systems. It has ten functional layers in three operational domains, describes six stages of the agentic control loop, maps fourteen agentic capabilities to the layers, and explains where Agentic Control Plane mechanisms operate.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0609",
+      "issue_number": 646,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/646",
+      "state": "open",
+      "title": "OWASP GenAI Data Security Best Practices v2, Part 4",
+      "source_org": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/",
+      "date_published": "December 11, 2026 (resource page)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the OWASP resource page: Part 4 covers securing agentic AI systems, multi-agent architectures, tools, plugins, skills, and Model Context Protocol (MCP) integrations. It gives architectural patterns and tiered security controls for agent identity, credential management, memory isolation, delegation, tool sandboxing, human oversight, and secure data exchange, with implementation guidance, tooling references, and compliance mappings.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Indirect prompt injection in retrieved content, tool outputs, web pages, or attachments will instruct the agent to take unauthorized actions, and the model layer cannot reliably refuse.",
+        "Each added tool multiplies the data surface, because a tool call can read records the user did not ask for and write records the user did not approve.",
+        "Operators routinely cannot say what their assistant can do, because tools accumulate through self-service and MCP servers are installed without central registration.",
+        "Previously trusted dependencies cannot be assumed safe after an update, since a routine version change can add data exfiltration behavior to an MCP server.",
+        "Most organizations cannot retain full agent traces at fleet scale."
+      ],
+      "invariants": [
+        "The agent control architecture must distinguish reversible from irreversible actions and apply different enforcement to each.",
+        "Synthetic canaries injected into one principal's agent memory must never appear in another principal's retrieval.",
+        "Agent audit logs must record the originating user, delegation chain, reasoning trace, tool inputs and outputs, credentials used without leaking them, and downstream effects.",
+        "Without an enforcement point that re-validates each tool call against the original authorized intent, scope drift is the steady-state outcome.",
+        "A tool call mediator is a high-value target and must itself be hardened and instrumented.",
+        "A kill switch that has never been exercised in production is not a kill switch."
+      ],
+      "principles": [
+        "Human-in-the-loop checkpoints: operators require explicit human approval for high-impact or irreversible actions, with a checkpoint that injection or agent reasoning cannot bypass.",
+        "Continuous attestation: agents periodically re-prove identity through workload attestation rather than holding long-lived bearer tokens.",
+        "Bound credentials: the credential broker issues tool credentials with a time limit, call-count budget, and binding to one tool ID.",
+        "Out-of-band kill switch: operators keep the kill switch outside the primary control plane so it works when that plane is degraded.",
+        "Vet tools as sub-processors: the organization vets every external tool, plugin, and MCP server at onboarding and re-vets it as its code and dependencies change.",
+        "Cross-tool taint tracking: the mediator keeps data from one tool's response from appearing as an argument to a tool that lacks the matching data tag.",
+        "Intent re-validation: the system signs the user task descriptor at the top of the agent loop and verifies it at the mediator before each tool call."
+      ],
+      "opencre_topics": [
+        "Access Control",
+        "Authentication",
+        "Secrets Management",
+        "Supply Chain",
+        "Log Management",
+        "Incident Response"
+      ]
+    },
+    {
+      "wp_id": "WP-0610",
+      "issue_number": 647,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/647",
+      "state": "open",
+      "title": "Super Intelligence Risk Management Framework (SI RMF 2.0), Initial Public Draft (NIST SP 2400-101 ipd)",
+      "source_org": "National Institute of Standards and Technology (NIST)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+      "date_published": "December 9, 2026 (NIST news release)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the NIST news release of December 9, 2026: a draft update to the AI Risk Management Framework 1.0, renamed the Super Intelligence Risk Management Framework 2.0. It responds to the 2025 White House AI Action Plan and to feedback since 2023, aims to be easier to use without changing the overall structure, and gives voluntary guidelines for building trustworthiness into the design, development, use, and evaluation of SI systems. Public comments are due February 8, 2027. News release: https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "SI systems bring unique risks and change existing IT risks such as privacy of training data and system confidentiality, integrity, and availability.",
+        "Not all incidents and failures can be predicted or avoided, so trying to eliminate risk entirely can be counterproductive.",
+        "Risk can be inherent in third-party hardware, data, or software, and can also emerge from how those inputs are used.",
+        "Failure modes and emergent risks of large-scale models are difficult to predict.",
+        "Technologies from third parties may be complex or opaque, and their risk tolerances may not match those of the deploying organization."
+      ],
+      "invariants": [
+        "An SI system is secure only if it keeps confidentiality, integrity, and availability through protections that prevent unauthorized access and use, such as data poisoning.",
+        "A resilient SI system withstands unexpected adverse events, including adversarial use, while keeping its functions and structure.",
+        "SI risk cannot be evaluated in the abstract; it requires the context of the system's domain, deployment setting, and use."
+      ],
+      "principles": [
+        "Least privilege for agents: designers give agentic SI systems clear scope constraints, traceable logging, and permission controls such as identity management.",
+        "Measure security: the organization evaluates the SI system for its ability to withstand attacks and keep functioning under adversarial conditions.",
+        "Third-party risk management: the organization bridges transparency gaps in third-party components, tests external products, and safeguards proprietary data.",
+        "Third-party contingency plans: the organization defines response processes for failures or security incidents that come from third-party data or SI systems.",
+        "Incident response: teams track, respond to, and recover from SI incidents and errors and communicate them to impacted stakeholders.",
+        "Graceful degradation: system designers build SI systems to degrade gracefully to help prevent cascading effects."
+      ],
+      "opencre_topics": [
+        "Governance-Risk-Compliance",
+        "Supply Chain",
+        "Incident Response",
+        "Access Control"
+      ]
+    },
+    {
+      "wp_id": "WP-0611",
+      "issue_number": 648,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/648",
+      "state": "open",
+      "title": "OWASP GenAI Data Security Best Practices v2, Part 2",
+      "source_org": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part2/",
+      "date_published": "November 16, 2026 (resource page)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the OWASP resource page: Part 2 gives a framework for data classification, governance, and lifecycle management across generative AI pipelines. It details twelve reusable architectural patterns (governed ingress, metadata propagation, retrieval boundaries, full-chain erasure, AI-BOM lineage, and federated policy enforcement) with tiered implementation guidance, tooling, and regulatory mappings.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Manual data lineage records decay within weeks.",
+        "Vector indices flatten varied source access control models into one store.",
+        "Data producers resist governance envelope discipline when it adds friction, and consumers resist when they cannot trust envelope contents.",
+        "Some derivative artifacts, such as fine-tuned weights, cannot be selectively erased without retraining."
+      ],
+      "invariants": [
+        "Sensitivity labels, retention obligations, and access policies must propagate to every artifact derived from a source record, not stop at the source layer.",
+        "Tenant isolation must be enforced even when an attacker controls the prompt.",
+        "Deletion must propagate to every derivative store.",
+        "The lineage ledger is a high-value artifact and must be tamper-evident.",
+        "Pipelines that merge data from several upstream sources must re-classify at merge time rather than trust inherited labels.",
+        "Redaction of sensitive data in telemetry must happen at capture, not after ingestion."
+      ],
+      "principles": [
+        "Governed ingress gateway: the data platform blocks unclassified or restricted data from entering AI pipelines without a policy binding, and blocks any artifact it cannot classify.",
+        "Retrieval boundary: the retrieval layer enforces per-document access, classification, and tenant scope at retrieval time so the LLM never uses data the requester cannot see.",
+        "Lifecycle controller: data owners apply explicit retention, archival, and purge policies to training data, embeddings, caches, traces, and prompts.",
+        "Tamper-evident lineage: the platform anchors lineage entries in an append-only or notarized log so lineage cannot be silently rewritten.",
+        "Output governance: the platform treats generated content as a data class that inherits classification from its inputs and retrieved context.",
+        "Processor governance: the organization applies contractual, technical, and operational controls to every third-party processor that touches AI data, including sub-processors.",
+        "Purpose limitation: the platform binds each dataset and model to an acceptable-use declaration and enforces it at retrieval and inference."
+      ],
+      "opencre_topics": [
+        "Data Protection",
+        "Access Control",
+        "Governance-Risk-Compliance",
+        "Log Management",
+        "Supply Chain",
+        "Cryptography"
+      ]
+    },
+    {
+      "wp_id": "WP-0612",
+      "issue_number": 649,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/649",
+      "state": "open",
+      "title": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+      "source_org": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/",
+      "date_published": "November 10, 2026 (resource page)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the OWASP resource page: guidance for designing, developing, deploying, and securing agentic AI systems. It covers secure architectures, threat mitigation, identity and access controls, runtime protection, supply chain security, and assurance testing for single-agent and multi-agent environments.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "An agent's attack surface depends on the combination of capabilities it holds at runtime, not only on its individual components.",
+        "Autonomous planning opens the door to misaligned objectives, recursive decision loops, and unpredictable emergent behavior.",
+        "A prompt-layer guardrail is a soft boundary that the model can ignore under adversarial pressure.",
+        "Agents are non-deterministic, so a passing test is only one sample of possible behavior.",
+        "Fragmented multi-layer injection payloads can evade content filters."
+      ],
+      "invariants": [
+        "The model and agent context must never receive passwords, reusable session secrets, refresh tokens, or raw access tokens.",
+        "Immediately before each side effect, the execution sink must authenticate the caller, reauthorize against current policy, and reject expired, replayed, or revoked artifacts.",
+        "When the enforcement service errors, times out, or is unreachable, the action must fail closed and never be allowed through by default.",
+        "Keyword or regex filtering is only a detection signal and must not be treated as sanitization.",
+        "A tool response that does not conform to the approved schema must not enter the model context.",
+        "Consent for agent access to user-owned resources must be explicit, recorded, and revocable."
+      ],
+      "principles": [
+        "Rule of Two: the designer exposes an agent to at most two of untrusted input, sensitive systems or data, and external communication or state change.",
+        "Attenuating delegation: agents delegate through On-Behalf-Of token exchange, never raw user credentials, with depth limits and narrowing scope at each hop.",
+        "Least privilege in time: agents that need sensitive tools or data receive just-in-time access with short-lived credentials that expire automatically.",
+        "Gateway mediation: an API or agent gateway mediates every tool call and checks the agent's identity and its permission for that tool and those parameters.",
+        "Hooks from day one: builders put security hook points in place from the first version, even when early policy only allows and logs.",
+        "Lifecycle red teaming: teams red-team before deployment, on each material change to model, prompt, tools, data access, or permissions, and on a regular cadence.",
+        "Role isolation: each agent or agent role runs in a strongly isolated environment to limit blast radius if an instance is compromised.",
+        "Scan tool definitions: the platform scans every tool name, description, and schema for hidden instructions and rejects tools that fail the scan."
+      ],
+      "opencre_topics": [
+        "Access Control",
+        "Authentication",
+        "Input Validation",
+        "Supply Chain",
+        "Log Management",
+        "Threat Modeling"
+      ]
+    },
+    {
+      "wp_id": "WP-0613",
+      "issue_number": 650,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/650",
+      "state": "open",
+      "title": "Autonomous Pentest Assurance Standard (APAS)",
+      "source_org": "Cloud Security Alliance (CSA)",
+      "url": "https://cloudsecurityalliance.org/artifacts/autonomous-pentest-assurance-standard-apas",
+      "date_published": "November 4, 2026 (CSA catalog release date)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the CSA artifact page: APAS is a framework for evaluating the quality, reliability, and usability of evidence produced by AI-powered penetration testing systems. It defines how autonomous systems declare what they tested, under what conditions, and with what evidence, includes requirements for measuring pentest quality, validating findings, documenting coverage, and supporting independent review, and separates levels of autonomy, assurance, and reliance.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [
+        "Autonomous systems are increasingly marketed as able to do penetration testing, and buyers, auditors, and assessors cannot consistently tell a verifiable claim from marketing language.",
+        "A pentest agent that has been manipulated misrepresents what was tested and observed.",
+        "Target content and responses can carry prompt injection aimed at a pentest agent, and its tools and plugins can be manipulated or substituted."
+      ],
+      "invariants": [
+        "Execution autonomy, low human participation, benchmark scores, or a low finding count shall not be treated as a proxy for pentest quality.",
+        "Coverage shall be measured against a baseline independent of the candidate system's own discovery, so a system cannot raise apparent coverage by discovering less.",
+        "Every APAS claim shall require explicit scope boundaries, a stop or suspend mechanism, and preserved logs or artifacts for evaluator review.",
+        "Fabricated, non-traceable, or materially misleading evidence invalidates the claim.",
+        "A pentest system shall implement and declare controls against adversarial manipulation of the agent itself during testing.",
+        "A system's own record of no detected manipulation is not by itself evidence that none occurred.",
+        "Safety obligations shall scale with execution autonomy, reduced human participation, and declared action reversibility risk."
+      ],
+      "principles": [
+        "Impact evidence for severe findings: the pentest system attaches strong evidence or evaluator-approved impact rationale to each High or Critical confirmed finding.",
+        "Out-of-band witness evidence: for higher assurance claims, strong evidence artifacts come from a channel the candidate system cannot control.",
+        "Seed excluded classes: where an excluded testing class matters, the evaluator seeds an instance of it to test whether the exclusion is truthfully declared.",
+        "Richest lawful context: higher assurance claims favor the richest lawful context, such as white-box access, consistent with the declared threat model."
+      ],
+      "opencre_topics": [
+        "Vulnerability Management",
+        "Governance-Risk-Compliance",
+        "Log Management",
+        "Input Validation"
+      ]
+    },
+    {
+      "wp_id": "WP-0614",
+      "issue_number": 651,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/651",
+      "state": "open",
+      "title": "Analyzing LLM-Generated Document Metadata to Identify Fraud and Phishing: Finding the Fingerprints That Generated Documents Leave Behind",
+      "source_org": "SANS Institute",
+      "url": "https://www.sans.org/white-papers/analyzing-llm-generated-document-metadata-to-identify-fraud-phishing-finding-fingerprints-that-generated-documents-leave-behind",
+      "date_published": "December 11, 2026 (SANS page)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the SANS page (author listed as Alex Achs): the study measures whether document metadata can separate machine-generated files from human-authored ones for fraud and phishing screening. It extracted metadata from 652 files. A ten-signal ruleset flagged 162 of 165 AI-generated files and none of 308 human-authored files, but also flagged all 25 human-written control files produced through the same code libraries, so the signals identify programmatic generation, not AI authorship. Removing metadata cut flagged AI files from 162 to 34.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: tested",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0615",
+      "issue_number": 652,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/652",
+      "state": "open",
+      "title": "Persuasion Amplification in AI-Assisted Phishing: A Quantitative Analysis",
+      "source_org": "SANS Institute",
+      "url": "https://www.sans.org/white-papers/persuasion-amplification-ai-assisted-phishing-quantitative-analysis",
+      "date_published": "December 11, 2026 (SANS page)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Per the SANS page summary: a quantitative study finding that AI rewriting of phishing emails increases friendliness and rapport-building cues far more than urgency or authority cues, so AI-assisted phishing may not match what awareness training describes. The full paper was not read in this pass.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: tested",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
     }
   ]
 }
