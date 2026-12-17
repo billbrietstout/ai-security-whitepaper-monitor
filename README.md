@@ -314,6 +314,14 @@ The site files from `scripts/site_inventory.py` do not copy these fields.
 - `data/` also holds paste files, watch lists, change logs and extraction notes from before October 31, 2026. Those files record the old sheet work. The live inventory is the issues and `data/whitepapers.json`.
 - `scripts/sheet_sync.py` and `scripts/extraction.py` stop immediately. They used to read and write the sheet.
 
+## Native arXiv discovery
+
+The resumable arXiv collector is a read-only, bounded metadata discovery and
+title/abstract screening stage. See [the arXiv discovery runbook](docs/arxiv-discovery.md)
+for configuration, live acceptance tests, checkpoint resumption, review queues
+and evidence limitations. It does not file issues, modify inventory, or publish
+site data.
+
 ## Branch protection
 
 The default branch in this repo is `master`. The weekly pass opens a pull request. It does not push to `master`. Protect `master` so a direct push cannot skip the check. A commit cannot turn that setting on. Set it in GitHub. If you later rename the default branch to `main`, use the same rules on `main`.
