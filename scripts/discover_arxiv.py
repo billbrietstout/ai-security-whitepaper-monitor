@@ -24,6 +24,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 
 from source_monitor_pilot import indexes, normalized_title, url_key
+import arxiv_review as review
 
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://export.arxiv.org/api/query"
@@ -35,17 +36,6 @@ MAX_BYTES = 2_000_000
 MAX_ABSTRACT_CHARS = 20_000
 ID_RE = re.compile(r"(\d{4}\.\d{4,5}|[a-z][a-z.\-]+/\d{7})v([1-9]\d*)", re.I)
 CONTACT_RE = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
-
-# Screening is prioritization, not a decision to include/exclude.
-RULES = {
-    "agent_security": r"prompt injection|agent security|agent authorization|agent guardrail|agentic security|agent hijack|agent red.team|intent drift|corrupted experience",
-    "identity_and_delegation": r"delegation|authorization|workload identity|credential|access control|user intent",
-    "security_validation": r"security (?:evaluation|review|test|fix|benchmark|warning)|vulnerabilit|red.team|guardrail evaluation",
-    "model_data_integrity": r"model poisoning|data poisoning|backdoor|model provenance|watermark|supply.chain|adversarial",
-}
-ADJACENT = r"risk governance|legal conformity|compliance|accountability|oversight|robust.*learning"
-STRONG = r"prompt injection|agent security|agentic security|agent authorization|agent guardrail|security (?:evaluation|review|fix|benchmark)|model poisoning|data poisoning|backdoor|model provenance|corrupted experience|vulnerabilit"
-
 
 class DiscoveryError(Exception):
     pass
@@ -382,19 +372,11 @@ class Runner:
         return "complete"
 
 
-def screen(row):
-    text = (row["title"] + " " + row["abstract"]).lower()
-    tags = [tag for tag, pattern in RULES.items() if re.search(pattern, text, re.I)]
-    if re.search(STRONG, text, re.I):
-        priority, reason = "priority_security_review", "explicit security-related terms in title or abstract"
-    elif tags or re.search(ADJACENT, text, re.I):
-        priority, reason = "adjacent_review", "broader security or governance signals"
-    else:
-        priority, reason = "manual_review", "query match alone; relevance not established"
-    return {"priority": priority, "topic_hints": tags, "reason": reason}
+screen = review.screen
 
 
-def make_report(state, inventory):
+def make_report(state, inventory, ledger=None):
+    ledger = review.empty_ledger() if ledger is None else ledger
     by_url, by_title = indexes(inventory)
     # Index DOI links or explicit DOI fields where present; do not infer DOI from a title.
     doi_index = {}
@@ -417,6 +399,7 @@ def make_report(state, inventory):
         records.append({**row, **screen(row), "disposition": disposition,
                         "matching_wp_ids": sorted(matches or title_matches)})
     records.sort(key=lambda r: (r["published"], r["arxiv_id"]), reverse=True)
+    review.annotate(records, ledger)
     candidates = [r for r in records if r["disposition"] == "paper_review_candidate"]
     current = state["active"] or state["last_completed"]
     counts = dict(Counter(r["disposition"] for r in records))
@@ -427,23 +410,13 @@ def make_report(state, inventory):
             "inventory_updated": inventory.get("updated"), "inventory_records": len(inventory["papers"]),
             "dispositions": counts, "candidate_priorities": dict(Counter(r["priority"] for r in candidates)),
             "candidate_metadata_characters": len(json.dumps(candidates, ensure_ascii=False, separators=(",", ":"))),
+            "review_metrics": review.metrics(records, ledger),
             "actual_model_tokens": None, "completed_windows": state.get("history", []), "records": records,
             "qualification": "Keyword prioritization is provisional; no automated filing, evidence validation, or claim of exhaustive arXiv recall."}
 
 
 def review_queue(report, limit, offset):
-    order = {"priority_security_review": 0, "adjacent_review": 1, "manual_review": 2}
-    candidates = [r for r in report["records"] if r["disposition"] == "paper_review_candidate"]
-    candidates.sort(key=lambda r: order[r["priority"]])  # stable within newest-first order
-    batch = candidates[offset:offset + limit]
-    characters = len(json.dumps(batch, ensure_ascii=False, separators=(",", ":")))
-    return {"version": 1, "source_id": report["source_id"],
-            "checkpoint_through_utc": report["checkpoint_through_utc"],
-            "candidate_count": len(candidates), "offset": offset, "limit": limit,
-            "next_offset": offset + len(batch) if offset + len(batch) < len(candidates) else None,
-            "batch_characters": characters, "approx_batch_tokens_chars_div_4": (characters + 3) // 4,
-            "actual_model_tokens": None, "full_text_reviews": 0, "records": batch,
-            "qualification": "Provisional title/abstract screening only; evidence is unreviewed."}
+    return review.make_queue(report, limit, offset, "screen")
 
 
 def main():
@@ -461,12 +434,20 @@ def main():
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--review-limit", type=int, default=25)
     parser.add_argument("--review-offset", type=int, default=0)
+    parser.add_argument("--evidence-limit", type=int, default=10)
+    parser.add_argument("--evidence-offset", type=int, default=0)
+    parser.add_argument("--apply-review", type=Path, help="apply a human review batch; requires --status")
     parser.add_argument("--status", action="store_true", help="refresh report from existing state; no network")
     args = parser.parse_args()
     if not (1 <= args.page_size <= 100 and 1 <= args.max_requests <= 100 and
             1 <= args.max_records <= 5000 and 1 <= args.timeout <= 120 and 0 <= args.retries <= 4 and
-            1 <= args.review_limit <= 100 and args.review_offset >= 0):
+            1 <= args.review_limit <= 100 and args.review_offset >= 0 and
+            1 <= args.evidence_limit <= 100 and args.evidence_offset >= 0):
         parser.error("limits outside permitted ranges")
+    if args.apply_review and not args.status:
+        parser.error("--apply-review requires --status (no network)")
+    if args.status and (args.start or args.through):
+        parser.error("--status does not accept --start or --through")
     if not args.status and not CONTACT_RE.fullmatch(args.contact_email):
         parser.error("provide --contact-email or ARXIV_CONTACT_EMAIL")
     try:
@@ -476,8 +457,12 @@ def main():
         # Prevent accidental state writes under raw, tracked data, or other repo directories.
         if directory.is_relative_to(ROOT) and not directory.is_relative_to(ROOT / "work"):
             raise DiscoveryError("state directory inside repository must be under work/")
-        if any((directory / name).resolve() in {args.config.resolve(), args.inventory.resolve()}
-               for name in ("state.json", "report.json", "review-queue.json", "collector.lock")):
+        inputs = {args.config.resolve(), args.inventory.resolve()}
+        if args.apply_review:
+            inputs.add(args.apply_review.resolve())
+        if any((directory / name).resolve() in inputs
+               for name in ("state.json", "report.json", "review-queue.json", "evidence-queue.json",
+                            "review-ledger.json", "collector.lock")):
             raise DiscoveryError("state/report path overlaps an input")
         with locked(directory):
             path = directory / "state.json"
@@ -485,6 +470,10 @@ def main():
                 raise DiscoveryError("no discovery state; run collector first")
             state = read_json(path) if path.exists() else new_state(config)
             check_state(state, config)
+            ledger_path = directory / "review-ledger.json"
+            ledger = read_json(ledger_path) if ledger_path.exists() else review.empty_ledger()
+            review.latest(ledger)  # fail closed on corrupt review history before discovery
+            added = 0
             save = lambda: atomic_json(path, state)
             if args.status:
                 result = "status"
@@ -494,13 +483,22 @@ def main():
                 result = Runner(state, save, config, args.contact_email,
                     page_size=args.page_size, max_requests=args.max_requests,
                     max_records=args.max_records, timeout=args.timeout, retries=args.retries).run()
-            report = make_report(state, inventory)
+            if args.apply_review:
+                report = make_report(state, inventory, ledger)
+                ledger, added = review.apply_batch(ledger, read_json(args.apply_review), report["records"])
+                if added:
+                    atomic_json(ledger_path, ledger)
+            report = make_report(state, inventory, ledger)
             atomic_json(directory / "report.json", report)
             queue = review_queue(report, args.review_limit, args.review_offset)
             atomic_json(directory / "review-queue.json", queue)
+            evidence = review.make_queue(report, args.evidence_limit, args.evidence_offset, "evidence")
+            atomic_json(directory / "evidence-queue.json", evidence)
             print(json.dumps({"result": result, "checkpoint": state["checkpoint"],
                               "dispositions": report["dispositions"], "report": str(directory / "report.json"),
                               "review_queue": str(directory / "review-queue.json"),
+                              "evidence_queue": str(directory / "evidence-queue.json"),
+                              "review_events_added": added,
                               "last_error": (state["active"] or {}).get("last_error")}, indent=2))
             return 2 if result == "partial" else 1 if result == "error" else 0
     except (DiscoveryError, OSError, ValueError, KeyError) as exc:
