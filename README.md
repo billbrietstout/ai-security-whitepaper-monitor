@@ -106,6 +106,10 @@ python3 scripts/validate_whitepapers.py --schema-only
 
 The full check needs the token the same way the export does. `--schema-only` checks the schema and the WP- id rules and does not call GitHub. Set `VALIDATION_BASE_REF` when the last accepted export is on a branch other than `master`.
 
+## Proposed source registry
+
+Review [data/sources.json](data/sources.json) and the [monitoring specification](docs/source-monitoring-spec.md) for the planned source expansion. The registry preserves the historical watch list and separates existing scope from proposed discovery endpoints. The existing weekly pass and inclusion rules below remain unchanged until the owner approves a pilot and follow-up implementation. Run `python3 -m unittest discover -s tests -p 'test_sources.py' -v` to validate the registry locally.
+
 ## Weekly pass
 
 Grok Bot runs a weekly pass. Screen papers first, then file one batch at a time. The filing command writes `runs/<date>.json` after every issue and every project add. Run it again to continue. It does not start the queue over.
