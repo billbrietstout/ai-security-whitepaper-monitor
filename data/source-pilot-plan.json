@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-17",
+  "status": "pilot_review_only",
+  "notes": "Public catalog verified through web retrieval; not adapter or extraction verification. Registry status remains proposed; selected pilot is bounded and read-only.",
+  "sources": [
+    {
+      "id": "arxiv-direct",
+      "url": "https://info.arxiv.org/help/api/index.html",
+      "page_title": "arXiv API Access - arXiv info (https://info.arxiv.org/help/api/index.html)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "pilot",
+      "recommended_frequency": "Weekly",
+      "decision_reason": "Use official API with scoped date/title/abstract filters; validate query syntax and paging outside this environment."
+    },
+    {
+      "id": "usenix-security",
+      "url": "https://www.usenix.org/conferences",
+      "page_title": "Upcoming USENIX Conferences | USENIX (https://www.usenix.org/conferences)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "pilot",
+      "recommended_frequency": "On proceedings publication",
+      "decision_reason": "Use edition technical sessions (2026 retrospective); root calendar is navigation only."
+    },
+    {
+      "id": "usenix-sais",
+      "url": "https://www.usenix.org/conference/sais27",
+      "page_title": "SAIS '27 | USENIX (https://www.usenix.org/conference/sais27)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "hold",
+      "recommended_frequency": "On proceedings publication",
+      "decision_reason": "2027 event exists but no proceedings yet; watch for accepted papers, not CFP."
+    },
+    {
+      "id": "ieee-sp",
+      "url": "https://www.ieee-security.org/TC/SP-Index.html",
+      "page_title": "IEEE TCSP (https://www.ieee-security.org/TC/SP-Index.html)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "On proceedings publication",
+      "decision_reason": "Conference history page valid, follow current edition/proceedings and public author manuscripts."
+    },
+    {
+      "id": "acm-ccs",
+      "url": "https://www.sigsac.org/ccs.html",
+      "page_title": "ACM CCS (https://www.sigsac.org/ccs.html)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "On proceedings publication",
+      "decision_reason": "Official series page stale (2025 link); resolve current edition/ACM proceedings before adapter activation."
+    },
+    {
+      "id": "ndss",
+      "url": "https://www.ndss-symposium.org/",
+      "page_title": "Network and Distributed System Security (NDSS) Symposium (https://www.ndss-symposium.org/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "On proceedings publication",
+      "decision_reason": "Current and past accepted papers linked; strong research coverage."
+    },
+    {
+      "id": "ieee-satml",
+      "url": "https://satml.org/",
+      "page_title": "IEEE SaTML 2027 (https://satml.org/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "On proceedings publication",
+      "decision_reason": "Dedicated ML security venue, current 2027 site; backfill prior accepted papers."
+    },
+    {
+      "id": "google-project-zero",
+      "url": "https://projectzero.google/",
+      "page_title": "Google Project Zero (https://projectzero.google/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Weekly",
+      "decision_reason": "Technical research, general security feed; high-quality but AI-specific filter required."
+    },
+    {
+      "id": "google-threat-intelligence",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence",
+      "page_title": "Threat Intelligence | Google Cloud Blog (https://cloud.google.com/blog/topics/threat-intelligence)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "pilot",
+      "recommended_frequency": "Weekly initially",
+      "decision_reason": "Primary threat intelligence, incident reports; daily only if yield justifies workload."
+    },
+    {
+      "id": "microsoft-msrc",
+      "url": "https://www.microsoft.com/en-us/msrc/blog",
+      "page_title": "Blog MSRC | Microsoft Security Response Center (https://www.microsoft.com/en-us/msrc/blog)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Weekly",
+      "decision_reason": "Security advisories/research; narrow AI product and framework filters."
+    },
+    {
+      "id": "trail-of-bits",
+      "url": "https://blog.trailofbits.com/",
+      "page_title": "The Trail of Bits Blog (https://blog.trailofbits.com/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Weekly",
+      "decision_reason": "Independent research; relevant technical posts only, no marketing."
+    },
+    {
+      "id": "ncc-research",
+      "url": "https://www.nccgroup.com/research/",
+      "page_title": "Cyber Security Research | NCC Group (https://www.nccgroup.com/research/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "Broad research page; use targeted search; independent testing."
+    },
+    {
+      "id": "hiddenlayer-research",
+      "url": "https://www.hiddenlayer.com/research",
+      "page_title": "Research | HiddenLayer (https://www.hiddenlayer.com/research)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Weekly",
+      "decision_reason": "Direct AI-specific threat reports; vendor evidence requires claim scrutiny."
+    },
+    {
+      "id": "huntr-disclosures",
+      "url": "https://huntr.com/",
+      "page_title": "huntr - The world's first bug bounty platform for AI/ML (https://huntr.com/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Weekly initially",
+      "decision_reason": "Root is platform landing page; identify public disclosure catalog/API; no private bounty reports."
+    },
+    {
+      "id": "github-advisories",
+      "url": "https://github.com/advisories",
+      "page_title": "GitHub Advisory Database · GitHub (https://github.com/advisories)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "pilot",
+      "recommended_frequency": "Weekly initially",
+      "decision_reason": "Use GitHub reviewed disclosures within explicit AI/MCP package allowlist; stable GHSA/CVE IDs."
+    },
+    {
+      "id": "ai-incident-db",
+      "url": "https://incidentdatabase.ai/",
+      "page_title": "Welcome to the Artificial Intelligence Incident Database (https://incidentdatabase.ai/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "Broad harm database; follow primary reports, distinguish safety incidents from cyber."
+    },
+    {
+      "id": "blackhat-archives",
+      "url": "https://blackhat.com/html/archives.html",
+      "page_title": "Black Hat | Archives (https://blackhat.com/html/archives.html)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "hold",
+      "recommended_frequency": "On proceedings publication",
+      "decision_reason": "Requires filtering slides/talks from public technical papers; separate candidate talk stream."
+    },
+    {
+      "id": "ietf-datatracker",
+      "url": "https://datatracker.ietf.org/",
+      "page_title": "IETF Datatracker (https://datatracker.ietf.org/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "pilot",
+      "recommended_frequency": "Weekly",
+      "decision_reason": "Use stable draft family IDs, latest revision, RFC/status distinction."
+    },
+    {
+      "id": "w3c-tr",
+      "url": "https://www.w3.org/TR/",
+      "page_title": "W3C standards and drafts | W3C (https://www.w3.org/TR/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "Target verifiable credentials and provenance; exclude unrelated web standards."
+    },
+    {
+      "id": "openid-specs",
+      "url": "https://openid.net/developers/specs/",
+      "page_title": "Explore All Specifications - OpenID Foundation (https://openid.net/developers/specs/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "Target agent auth and federation specification groups; technical maturity differs."
+    },
+    {
+      "id": "spiffe",
+      "url": "https://spiffe.io/",
+      "page_title": "SPIFFE | Secure Production Identity Framework for Everyone (https://spiffe.io/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "Target workload identity/security specs; relevance to L3/L4, avoid generic releases."
+    },
+    {
+      "id": "cncf-blog",
+      "url": "https://www.cncf.io/blog/",
+      "page_title": "Category: Blog | CNCF (https://www.cncf.io/blog/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "hold",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "General platform news high-noise; replace with selected security projects and release feeds."
+    },
+    {
+      "id": "confidential-computing",
+      "url": "https://confidentialcomputing.io/",
+      "page_title": "Confidential Computing Consortium (https://confidentialcomputing.io/)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "Root is discovery only; target attestation and AI-specific technical artifacts."
+    },
+    {
+      "id": "finos-aigf",
+      "url": "https://github.com/finos/ai-governance-framework",
+      "page_title": "GitHub - finos/ai-governance-framework: Our goal is to mutually develop a governance framework that manages the on-boarding, development of, and running AI-based solutions within financial services organisations - allowing us all to unlock the potential of this disruptive technology in a safe, trustworthy and compliant way. · GitHub (https://github.com/finos/ai-governance-framework)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "Relevant financial sector controls; track versioned repo changes."
+    },
+    {
+      "id": "ai-alliance-tapestry",
+      "url": "https://thealliance.ai/projects/tapestry",
+      "page_title": "Tapestry (https://thealliance.ai/projects/tapestry)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Monthly",
+      "decision_reason": "Project landing page; follow versioned technical artifacts rather than announcements."
+    },
+    {
+      "id": "nist-csrc",
+      "url": "https://csrc.nist.gov/publications",
+      "page_title": "Publications | CSRC (https://csrc.nist.gov/publications)",
+      "reviewed_on": "2026-12-17",
+      "access": "public_page_resolved_via_web_search",
+      "phase": "next",
+      "recommended_frequency": "Weekly",
+      "decision_reason": "High priority for PQC, AI security and SSDF; duplicate risk from baseline NIST sources; narrow by topic first."
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "version": 1,
+  "run_date": "2026-12-17",
+  "window_start": "2026-09-18",
+  "source_ids": [
+    "arxiv-direct",
+    "usenix-security",
+    "ietf-datatracker",
+    "google-threat-intelligence",
+    "github-advisories"
+  ],
+  "mode": "manual_web_search_sample",
+  "limits": {
+    "max_sources": 5,
+    "max_records": 35,
+    "max_records_per_source": 10,
+    "max_queries": 6,
+    "max_full_text_reviews": 0
+  },
+  "queries": [
+    {
+      "id": "q1",
+      "source_id": "arxiv-direct",
+      "query": "site:arxiv.org/abs/ 2026 December November agent security prompt injection authorization LLM agent empirical evaluation",
+      "returned_results": 5,
+      "response_characters": 12139
+    },
+    {
+      "id": "q2",
+      "source_id": "arxiv-direct",
+      "query": "site:arxiv.org/abs/ 2026 November December model supply chain AI security poisoning model provenance empirical security",
+      "returned_results": 5,
+      "response_characters": 15621
+    },
+    {
+      "id": "q3",
+      "source_id": "usenix-security",
+      "query": "site:usenix.org/conference/usenixsecurity26/presentation prompt injection AI agent security production",
+      "returned_results": 5,
+      "response_characters": 11124
+    },
+    {
+      "id": "q4",
+      "source_id": "ietf-datatracker",
+      "query": "site:datatracker.ietf.org/doc/draft 2026 December agent identity authorization OAuth AI agent",
+      "returned_results": 5,
+      "response_characters": 8436
+    },
+    {
+      "id": "q5",
+      "source_id": "google-threat-intelligence",
+      "query": "site:cloud.google.com/blog/topics/threat-intelligence AI threat tracker November December 2026 AI agent cyber",
+      "returned_results": 5,
+      "response_characters": 12096
+    },
+    {
+      "id": "q6",
+      "source_id": "github-advisories",
+      "query": "site:github.com/advisories \"MCP\" November December 2026 security advisory AI",
+      "returned_results": 5,
+      "response_characters": 8555
+    }
+  ],
+  "coverage": "Partial ranked web-search sample, not full catalog or direct API fetch. One known duplicate control and two latest draft follow-ups added; no checkpoints advanced. One targeted methods/limitations spot-check; HTML retrieval of two other preprints failed. No full-document review.",
+  "records": [
+    {
+      "query_id": "q1",
+      "source_id": "arxiv-direct",
+      "title": "LLM Agent Authorization Across Context Compaction",
+      "url": "https://arxiv.org/abs/2611.32194",
+      "published": "2026-11-24",
+      "kind": "paper",
+      "evidence": "benchmark_and_formal",
+      "assessment": "Targeted review of HTML v1 sections V-A and VI confirms benchmark experiments and formal analysis; live product behavior was examined, but authors identify production integration of the proposed gate as future work. No operational control effectiveness established.",
+      "cohort": "recent",
+      "evidence_source": "https://arxiv.org/html/2611.32194v1#S6"
+    },
+    {
+      "query_id": "q1",
+      "source_id": "arxiv-direct",
+      "title": "Intent-Aware Protection for AI Agents",
+      "url": "https://arxiv.org/abs/2611.16122",
+      "published": "2026-11-12",
+      "kind": "paper",
+      "evidence": "benchmark",
+      "assessment": "Abstract reports intent-drift and benchmark evaluations; synthetic/benchmark results.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q1",
+      "source_id": "arxiv-direct",
+      "title": "Poisoning Self-Evolving Security Policies in LLM Agents",
+      "url": "https://arxiv.org/abs/2611.33385",
+      "published": "2026-11-24",
+      "kind": "paper",
+      "evidence": "benchmark",
+      "assessment": "Abstract reports agent defense policy poisoning and availability effects in controlled runs.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q1",
+      "source_id": "arxiv-direct",
+      "title": "When Consent Outlives Context: Residual Authority Replay in Long-Lived Agents",
+      "url": "https://arxiv.org/abs/2609.33910",
+      "published": "2026-09-27",
+      "kind": "paper",
+      "evidence": "deployed_system_test_claimed",
+      "assessment": "Abstract claims controlled and live evaluations against production coding agents; verify scope before assigning deployed tag.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q1",
+      "source_id": "arxiv-direct",
+      "title": "Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives",
+      "url": "https://arxiv.org/pdf/2607.14166",
+      "published": "2026-07-15",
+      "kind": "paper",
+      "evidence": "benchmark",
+      "assessment": "Framework control enforcement tests; outside 90-day window.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q2",
+      "source_id": "arxiv-direct",
+      "title": "Vulnerable Models in the AI Supply Chain: An Empirical Study of Adoption, Propagation, and Usage Patterns",
+      "url": "https://arxiv.org/abs/2610.12893",
+      "published": "2026-10-09",
+      "kind": "paper",
+      "evidence": "observational_study_claimed",
+      "assessment": "Abstract claims large-scale model adoption analysis using public repositories and deployed application references; not mitigation validation.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q2",
+      "source_id": "arxiv-direct",
+      "title": "Agentic AI as a Cybersecurity Attack Surface: Threats, Exploits, and Defenses in Runtime Supply Chains",
+      "url": "https://arxiv.org/abs/2602.19555",
+      "published": "2026-02-23",
+      "kind": "paper",
+      "evidence": "guidance",
+      "assessment": "Taxonomy and architecture; outside window.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q2",
+      "source_id": "arxiv-direct",
+      "title": "Malice in Agentland: Down the Rabbit Hole of Backdoors in the AI Supply Chain",
+      "url": "https://arxiv.org/abs/2510.05159",
+      "published": "2025-10-03",
+      "kind": "paper",
+      "evidence": "benchmark",
+      "assessment": "Controlled threat model evaluation; outside window.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q2",
+      "source_id": "arxiv-direct",
+      "title": "LLM Scalability Risk for Agentic-AI and Model Supply Chain Security",
+      "url": "https://arxiv.org/abs/2602.19021",
+      "published": "2026-02-22",
+      "kind": "paper",
+      "evidence": "unreviewed",
+      "assessment": "Outside window; no evidence determination.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q2",
+      "source_id": "arxiv-direct",
+      "title": "TP-CRIV: A Framework for Third-Party Challenge-Response Identity Verification of AI Models",
+      "url": "https://arxiv.org/pdf/2609.29264",
+      "published": "2026-09-24",
+      "kind": "paper",
+      "evidence": "unreviewed",
+      "assessment": "Proposal concerns model identity verification; verify empirical methods from full paper.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q3",
+      "source_id": "usenix-security",
+      "title": "AttriGuard: Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/he-yu",
+      "published": "2026-08",
+      "kind": "paper",
+      "evidence": "benchmark",
+      "assessment": "Proceedings abstract describes evaluating tool-call attribution; exact experimental setting to verify.",
+      "cohort": "retrospective"
+    },
+    {
+      "query_id": "q3",
+      "source_id": "usenix-security",
+      "title": "Bypassing Prompt Guards in Production with Controlled-Release Prompting",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/fairoze",
+      "published": "2026-08",
+      "kind": "paper",
+      "evidence": "deployed_system_test_claimed",
+      "assessment": "Proceedings abstract reports evaluations on deployed chat platforms; this is attack testing, not operational defense effectiveness.",
+      "cohort": "retrospective"
+    },
+    {
+      "query_id": "q3",
+      "source_id": "usenix-security",
+      "title": "MUZZLE: Adaptive Agentic Red-Teaming of Web Agents Against Indirect Prompt Injection Attacks",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/syros",
+      "published": "2026-08",
+      "kind": "paper",
+      "evidence": "benchmark",
+      "assessment": "Proceedings abstract describes adaptive web agent evaluation.",
+      "cohort": "retrospective"
+    },
+    {
+      "query_id": "q3",
+      "source_id": "usenix-security",
+      "title": "USENIX Security '26 Technical Sessions",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/technical-sessions",
+      "published": null,
+      "kind": "catalog",
+      "evidence": "not_applicable",
+      "assessment": "Proceedings index, not a paper.",
+      "cohort": "retrospective"
+    },
+    {
+      "query_id": "q3",
+      "source_id": "usenix-security",
+      "title": "Context Contamination in LLM Analysis of Network Security Logs: Poison with Passive Prompt Injection and Mitigation Evaluation",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/karanjai",
+      "published": "2026-08",
+      "kind": "paper",
+      "evidence": "benchmark",
+      "assessment": "Proceedings abstract reports benchmark for untrusted SOC log inputs and control evaluation; no deployed mitigation evidence.",
+      "cohort": "retrospective"
+    },
+    {
+      "query_id": "q3",
+      "source_id": "usenix-security",
+      "title": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/nasr",
+      "published": "2026-08",
+      "kind": "paper",
+      "evidence": "benchmark",
+      "assessment": "Deliberate known-positive control, conference title cross-match to prior arXiv record.",
+      "cohort": "retrospective",
+      "control": true
+    },
+    {
+      "query_id": "q4",
+      "source_id": "ietf-datatracker",
+      "title": "Session-Scoped Authorization for AI Agents: A Per-Tool-Call Authorization Profile Building on WIMSE and OAuth",
+      "url": "https://datatracker.ietf.org/doc/html/draft-pandey-agent-identity-01",
+      "published": "2026-12-05",
+      "kind": "draft",
+      "evidence": "proposal",
+      "assessment": "Individual Internet-Draft; superseded.",
+      "cohort": "recent",
+      "family": "draft-pandey-agent-identity",
+      "revision": 1
+    },
+    {
+      "query_id": "q4",
+      "source_id": "ietf-datatracker",
+      "title": "Delegated Sign-In for AI Agents Acting on Behalf of Users",
+      "url": "https://datatracker.ietf.org/doc/html/draft-bioku-agent-delegated-signin-00",
+      "published": "2026-12-16",
+      "kind": "draft",
+      "evidence": "proposal",
+      "assessment": "Internet-Draft; not an approved standard.",
+      "cohort": "recent",
+      "family": "draft-bioku-agent-delegated-signin",
+      "revision": 0
+    },
+    {
+      "query_id": "q4",
+      "source_id": "ietf-datatracker",
+      "title": "The Intent Token - A Credential for Delegated User Intent",
+      "url": "https://datatracker.ietf.org/doc/html/draft-chen-oauth-agent-intent-token-04",
+      "published": "2026-12-03",
+      "kind": "draft",
+      "evidence": "proposal",
+      "assessment": "Individual draft; superseded.",
+      "cohort": "recent",
+      "family": "draft-chen-oauth-agent-intent-token",
+      "revision": 4
+    },
+    {
+      "query_id": "q4",
+      "source_id": "ietf-datatracker",
+      "title": "Session-Scoped Authorization for AI Agents: A Per-Tool-Call Authorization Profile Building on WIMSE and OAuth",
+      "url": "https://datatracker.ietf.org/doc/html/draft-pandey-agent-identity-02",
+      "published": "2026-12-06",
+      "kind": "draft",
+      "evidence": "proposal",
+      "assessment": "Individual draft; superseded.",
+      "cohort": "recent",
+      "family": "draft-pandey-agent-identity",
+      "revision": 2
+    },
+    {
+      "query_id": "q4",
+      "source_id": "ietf-datatracker",
+      "title": "Document Search",
+      "url": "https://datatracker.ietf.org/doc/search?name=OAuth",
+      "published": null,
+      "kind": "catalog",
+      "evidence": "not_applicable",
+      "assessment": "Search index; not an artifact.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q4",
+      "source_id": "ietf-datatracker",
+      "title": "Session-Scoped Authorization for AI Agents: A Per-Tool-Call Authorization Profile Building on WIMSE and OAuth",
+      "url": "https://datatracker.ietf.org/doc/draft-pandey-agent-identity/",
+      "published": "2026-12-16",
+      "kind": "draft",
+      "evidence": "proposal",
+      "assessment": "Datatracker confirms active individual draft -03; no formal standards standing.",
+      "cohort": "recent",
+      "family": "draft-pandey-agent-identity",
+      "revision": 3
+    },
+    {
+      "query_id": "q4",
+      "source_id": "ietf-datatracker",
+      "title": "The Intent Token - A Credential for Delegated User Intent",
+      "url": "https://datatracker.ietf.org/doc/draft-chen-oauth-agent-intent-token/",
+      "published": "2026-12-11",
+      "kind": "draft",
+      "evidence": "proposal",
+      "assessment": "Datatracker confirms active individual draft -05; no formal standards standing.",
+      "cohort": "recent",
+      "family": "draft-chen-oauth-agent-intent-token",
+      "revision": 5
+    },
+    {
+      "query_id": "q5",
+      "source_id": "google-threat-intelligence",
+      "title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold?trk=article-ssr-frontend-pulse_little-text-block",
+      "published": "2026-11-16",
+      "kind": "incident_report",
+      "evidence": "observed_incidents_claimed",
+      "assessment": "Primary vendor reports incident response and threat telemetry; not independent replication or measured control efficacy.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q5",
+      "source_id": "google-threat-intelligence",
+      "title": "The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model Resources",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models",
+      "published": "2026-11-02",
+      "kind": "incident_report",
+      "evidence": "observed_incidents_claimed",
+      "assessment": "Incident responders report compromised model access and financial impact; no efficacy evidence.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q5",
+      "source_id": "google-threat-intelligence",
+      "title": "The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model Resources",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models?hl=en",
+      "published": "2026-11-02",
+      "kind": "incident_report",
+      "evidence": "observed_incidents_claimed",
+      "assessment": "Duplicate localization URL.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q5",
+      "source_id": "google-threat-intelligence",
+      "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+      "published": "2026-10-30",
+      "kind": "incident_report",
+      "evidence": "observed_incidents_claimed",
+      "assessment": "Incident response observations on accelerating adversarial automation; relevant to AI-enabled cyber defense.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q5",
+      "source_id": "google-threat-intelligence",
+      "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks?hl=en",
+      "published": "2026-10-30",
+      "kind": "incident_report",
+      "evidence": "observed_incidents_claimed",
+      "assessment": "Duplicate localization URL.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q6",
+      "source_id": "github-advisories",
+      "title": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h",
+      "published": "2026-09-30",
+      "kind": "advisory",
+      "evidence": "confirmed_disclosure",
+      "assessment": "GitHub reviewed advisory; remediation published. Disclosure does not establish in-the-wild exploitation.",
+      "cohort": "recent",
+      "advisory_id": "GHSA-6qxp-vccf-f47h",
+      "cve": "CVE-2026-104850"
+    },
+    {
+      "query_id": "q6",
+      "source_id": "github-advisories",
+      "title": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "url": "https://github.com/advisories/GHSA-qx49-fqc8-xw99",
+      "published": "2026-09-28",
+      "kind": "advisory",
+      "evidence": "confirmed_disclosure",
+      "assessment": "GitHub reviewed advisory; distinct affected SDK. Do not conflate with TypeScript advisory or infer exploitation.",
+      "cohort": "recent",
+      "advisory_id": "GHSA-qx49-fqc8-xw99",
+      "cve": "CVE-2026-115563"
+    },
+    {
+      "query_id": "q6",
+      "source_id": "github-advisories",
+      "title": "Security Advisories · modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers/security/advisories/",
+      "published": null,
+      "kind": "catalog",
+      "evidence": "not_applicable",
+      "assessment": "Index, not a single advisory; bounded pilot defers expansion.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q6",
+      "source_id": "github-advisories",
+      "title": "Security Advisories · awslabs/mcp",
+      "url": "https://github.com/awslabs/mcp/security/advisories",
+      "published": null,
+      "kind": "catalog",
+      "evidence": "not_applicable",
+      "assessment": "Index, not a single advisory; bounded pilot defers expansion.",
+      "cohort": "recent"
+    },
+    {
+      "query_id": "q6",
+      "source_id": "github-advisories",
+      "title": "GitHub Advisory Database",
+      "url": "https://github.com/advisories?query=cwe%3A350",
+      "published": null,
+      "kind": "catalog",
+      "evidence": "not_applicable",
+      "assessment": "Index; bounded pilot defers expansion.",
+      "cohort": "recent"
+    }
+  ],
+  "spot_checks": [
+    {
+      "url": "https://arxiv.org/html/2611.32194v1",
+      "result": "targeted_sections_reviewed",
+      "sections": "V-A, VI limitations",
+      "finding": "Production integration is identified as future work; tested control is not deployed."
+    },
+    {
+      "url": "https://arxiv.org/html/2610.12893v1",
+      "result": "html_unavailable"
+    },
+    {
+      "url": "https://arxiv.org/html/2609.33910v1",
+      "result": "html_unavailable"
+    }
+  ]
+}
