@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source_id": "arxiv-direct",
+  "initial_days": 90,
+  "overlap_days": 7,
+  "slice_days": 14,
+  "categories": ["cs.CR", "cs.AI", "cs.LG", "cs.SE"],
+  "queries": [
+    {"id": "agent-security", "terms": "(ti:\"prompt injection\" OR abs:\"agent authorization\" OR abs:\"agent security\" OR abs:\"intent preservation\")"},
+    {"id": "model-supply-chain", "terms": "(ti:\"model supply chain\" OR abs:\"model provenance\" OR abs:\"model poisoning\" OR abs:\"AI supply chain\")"}
+  ]
+}
