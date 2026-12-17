@@ -1,0 +1,2726 @@
+{
+  "version": 1,
+  "updated": "2026-12-17",
+  "description": "Proposed source registry for discovery of AI security publications and evidence. Baseline retains prior watch scope; proposed sources are not active. Catalog review is not a successful monitoring run.",
+  "sources": [
+    {
+      "id": "biml",
+      "publisher_id": "biml",
+      "publisher": "Berryville Institute of Machine Learning (BIML)",
+      "category": "industry_guidance",
+      "url": "https://berryvilleiml.com/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Berryville Institute of Machine Learning (BIML)",
+        "tab": "MOSAIC",
+        "url": "https://berryvilleiml.com/",
+        "last_checked": "2026-08-31",
+        "notes": "",
+        "refresh_2026_10_03": {
+          "url": "https://berryvilleiml.com/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: no new results paper; September posts are blog, podcast, and media items only"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "cis",
+      "publisher_id": "cis",
+      "publisher": "Center for Internet Security (CIS)",
+      "category": "industry_guidance",
+      "url": "https://www.cisecurity.org/insights/white-papers",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Center for Internet Security (CIS)",
+        "tab": "MOSAIC",
+        "url": "https://www.cisecurity.org/insights/white-papers",
+        "last_checked": "2026-08-31",
+        "notes": "",
+        "refresh_2026_10_03": {
+          "url": "https://www.cisecurity.org/insights/white-papers",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: no new AI security paper; 2026-09-18 AI and human trafficking paper excluded as crime analysis"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "csa",
+      "publisher_id": "csa",
+      "publisher": "Cloud Security Alliance (CSA)",
+      "category": "industry_guidance",
+      "url": "https://cloudsecurityalliance.org/research/publications/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "baseline",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Cloud Security Alliance (CSA)",
+        "tab": "MOSAIC",
+        "url": "https://cloudsecurityalliance.org/artifacts",
+        "last_checked": "2026-08-31",
+        "notes": "",
+        "refresh_2026_10_03": {
+          "url": "https://cloudsecurityalliance.org/research/publications/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: no AI paper since Aug 31; 13 older CSA AI papers missing from tab, including Agent 3SRM, AISMM, MLOps Threat Model"
+        }
+      },
+      "alternate_urls": [
+        "https://cloudsecurityalliance.org/artifacts"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "cosai",
+      "publisher_id": "cosai",
+      "publisher": "Coalition for Secure AI (CoSAI)",
+      "category": "industry_guidance",
+      "url": "https://www.coalitionforsecureai.org/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Coalition for Secure AI (CoSAI)",
+        "tab": "MOSAIC",
+        "url": "https://www.coalitionforsecureai.org/",
+        "last_checked": "2026-08-31",
+        "notes": "",
+        "refresh_2026_10_03": {
+          "url": "https://www.coalitionforsecureai.org/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: new WS1 paper AIMM (approved 2026-09-07) on GitHub only; site papers all present; 4 GitHub links on the tab moved"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "nist-rmf",
+      "publisher_id": "nist",
+      "publisher": "NIST",
+      "category": "industry_guidance",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "National Institute of Standards and Technology (NIST)",
+        "tab": "MOSAIC",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "last_checked": "2026-08-31",
+        "notes": "",
+        "refresh_2026_10_03": {
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: no AI security draft or final on CSRC since Aug 31; Cyber AI Profile IR 8596 and SP 800-218A missing from tab"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "risk_governance",
+        "accountability",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "owasp-exchange",
+      "publisher_id": "owasp",
+      "publisher": "OWASP",
+      "category": "industry_guidance",
+      "url": "https://owaspai.org/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "OWASP AI Exchange",
+        "tab": "MOSAIC",
+        "url": "https://owaspai.org/",
+        "last_checked": "2026-08-31",
+        "notes": "",
+        "refresh_2026_10_03": {
+          "url": "https://owaspai.org/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: living guide edits only (agent sandboxing, output filtering); no versioned release"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "owasp-genai",
+      "publisher_id": "owasp",
+      "publisher": "OWASP",
+      "category": "industry_guidance",
+      "url": "https://genai.owasp.org/resources/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "OWASP GenAI Security Project",
+        "tab": "MOSAIC",
+        "url": "https://genai.owasp.org/resources/",
+        "last_checked": "2026-08-31",
+        "notes": "",
+        "refresh_2026_10_03": {
+          "url": "https://genai.owasp.org/resources/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: Agent Control Standard and Framework Crosswalk added 2026-09-01; 7 older agentic and red team guides missing from tab"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "sans",
+      "publisher_id": "sans",
+      "publisher": "SANS Institute",
+      "category": "industry_guidance",
+      "url": "https://www.sans.org/white-papers/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "SANS Institute",
+        "tab": "MOSAIC",
+        "url": "https://www.sans.org/white-papers/",
+        "last_checked": "2026-08-31",
+        "notes": "",
+        "refresh_2026_10_03": {
+          "url": "https://www.sans.org/white-papers/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: 3 agent security papers dated 2026-09-15 to 2026-10-01 to add; AI guidelines repo unchanged"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "mitre-atlas",
+      "publisher_id": "mitre",
+      "publisher": "MITRE",
+      "category": "standards",
+      "url": "https://atlas.mitre.org/",
+      "method": "catalog",
+      "frequency": "monthly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "MITRE",
+        "tab": "Peer SDOs",
+        "url": "https://atlas.mitre.org/",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: ATLAS v2026.08 released same day; track monthly GitHub releases",
+        "refresh_2026_10_03": {
+          "url": "https://atlas.mitre.org/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: ATLAS v2026.09 released 2026-09-15 (11 new techniques and sub-techniques, AI Honeypots mitigation, 1 case study); no other changes"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "threat_taxonomy",
+        "incident_response",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "etsi-sai",
+      "publisher_id": "etsi",
+      "publisher": "ETSI",
+      "category": "standards",
+      "url": "https://www.etsi.org/technical-groups/sai/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "ETSI",
+        "tab": "Peer SDOs",
+        "url": "https://www.etsi.org/committee/1947",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: EN 304 223 V2.1.1 (2025-12); TS 104 008; SAI TC deliverables",
+        "refresh_2026_10_03": {
+          "url": "https://www.etsi.org/technical-groups/sai/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: committee/1947 URL now 404; SAI page lists new TS 104 275 V1.1.1 (2026-09) on deepfake harm; EN 304 223 V2.1.1 still current"
+        }
+      },
+      "alternate_urls": [
+        "https://www.etsi.org/committee/1947"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "enisa",
+      "publisher_id": "enisa",
+      "publisher": "ENISA",
+      "category": "standards",
+      "url": "https://www.enisa.europa.eu/topics/artificial-intelligence-and-next-gen-technologies",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "ENISA",
+        "tab": "Peer SDOs",
+        "url": "https://www.enisa.europa.eu/topics/artificial-intelligence-and-next-gen-technologies",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: Frontier AI Era report (2026-07); prior 2023-2024 AI security reports on topic page",
+        "refresh_2026_10_03": {
+          "url": "https://www.enisa.europa.eu/topics/artificial-intelligence-and-next-gen-technologies",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: no new AI security report since Frontier AI Era (2026-07); Threat Landscape 2026 (2026-09-22) is general, excluded"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "iso-sc42",
+      "publisher_id": "iso-sc42",
+      "publisher": "ISO/IEC JTC 1/SC 42",
+      "category": "standards",
+      "url": "https://www.iso.org/committee/6793475.html",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "ISO/IEC JTC 1/SC 42",
+        "tab": "Peer SDOs",
+        "url": "https://www.iso.org/committee/6793475.html",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: fetch blocked (Cloudflare); queue 42001/23894/27090 from public summaries only",
+        "refresh_2026_10_03": {
+          "url": "https://www.iso.org/committee/6794475.html",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: iso.org blocked (Cloudflare); RSS shows 27090 (SC 27) at stage 60.00 since 2026-08-19, not yet published; 42001 and 23894 unchanged"
+        }
+      },
+      "alternate_urls": [
+        "https://www.iso.org/committee/6794475.html"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "risk_governance",
+        "accountability",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "ieee-ai",
+      "publisher_id": "ieee",
+      "publisher": "IEEE",
+      "category": "standards",
+      "url": "https://standards.ieee.org/industry-connections/ai-systems/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "IEEE",
+        "tab": "Peer SDOs",
+        "url": "https://standards.ieee.org/industry-connections/ai-systems/",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: prior watch URL 404; IEEE IC AI Systems landing",
+        "refresh_2026_10_03": {
+          "url": "https://standards.ieee.org/initiatives/autonomous-intelligence-systems/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: watch URL redirects to AI for Cities program; no AI security paper found; P3395 AI safeguards standard still an active PAR"
+        }
+      },
+      "alternate_urls": [
+        "https://standards.ieee.org/initiatives/autonomous-intelligence-systems/"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "oasis",
+      "publisher_id": "oasis",
+      "publisher": "OASIS Open",
+      "category": "standards",
+      "url": "https://www.oasis-open.org/projects/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "OASIS Open",
+        "tab": "Peer SDOs",
+        "url": "https://www.oasis-open.org/projects/",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: CoSAI on MOSAIC tab; no separate OASIS-only AI security paper found",
+        "refresh_2026_10_03": {
+          "url": "https://www.oasis-open.org/projects/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: AI filter lists only CoSAI (on MOSAIC) and completed RECITE; OASIS feed since 2026-09-01 has no AI items"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "itu-t",
+      "publisher_id": "itu-t",
+      "publisher": "ITU-T",
+      "category": "standards",
+      "url": "https://www.itu.int/hub/itu-publications/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "ITU-T",
+        "tab": "Peer SDOs",
+        "url": "https://www.itu.int/hub/itu-publications/",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: ITU pub hub; AI for Good has Multimedia Authenticity and AI Ready papers",
+        "refresh_2026_10_03": {
+          "url": "https://www.itu.int/hub/publications/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: pub hub URL 404; archive at /hub/publications/ has no AI security paper; SG17 started FG-TIDA on agentic AI identity, no outputs yet"
+        }
+      },
+      "alternate_urls": [
+        "https://www.itu.int/hub/publications/"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "openssf",
+      "publisher_id": "openssf",
+      "publisher": "OpenSSF",
+      "category": "coalition",
+      "url": "https://github.com/ossf/ai-ml-security",
+      "method": "repository",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "OpenSSF",
+        "tab": "Coalitions",
+        "url": "https://github.com/ossf/ai-ml-security",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: AI Code Assistant Instructions guide (2025-08); Model Signing and SAFE-MCP in progress",
+        "refresh_2026_10_03": {
+          "url": "https://github.com/ossf/ai-ml-security",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: SAFE-MCP renamed SAF-MCP, Framework Model v2 merged 2026-09-02, no tagged release; Model Signing has code releases only (v1.1.1, 2025-10)"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "mlcommons",
+      "publisher_id": "mlcommons",
+      "publisher": "MLCommons",
+      "category": "coalition",
+      "url": "https://mlcommons.org/working-groups/ai-risk-reliability/ai-risk-reliability/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "MLCommons",
+        "tab": "Coalitions",
+        "url": "https://mlcommons.org/en/ai-risk-reliability/",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: AI Risk and Reliability WG; no standalone security whitepaper on catalog page yet",
+        "refresh_2026_10_03": {
+          "url": "https://mlcommons.org/working-groups/ai-risk-reliability/ai-risk-reliability/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: catalog URL now redirects to a WG hub; Agent Privacy Risk Taxonomy v0.1 (2026-10-01) new; Jailbreak v0.7 white paper (2026-02) missing from tab"
+        }
+      },
+      "alternate_urls": [
+        "https://mlcommons.org/en/ai-risk-reliability/"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "fmf",
+      "publisher_id": "fmf",
+      "publisher": "Frontier Model Forum",
+      "category": "coalition",
+      "url": "https://www.frontiermodelforum.org/publications/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Frontier Model Forum",
+        "tab": "Coalitions",
+        "url": "https://www.frontiermodelforum.org/publications/",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: use Publications not Updates; 2026 agent/cyber issue briefs and technical reports",
+        "refresh_2026_10_03": {
+          "url": "https://www.frontiermodelforum.org/publications/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: Agents for Cyber Defense brief (2026-09-21) new; Foundational Security Practices (2024-07) and Adversarial Distillation (2026-02) missing from tab"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "pai",
+      "publisher_id": "pai",
+      "publisher": "Partnership on AI",
+      "category": "coalition",
+      "url": "https://partnershiponai.org/program/safety-critical-ai/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Partnership on AI",
+        "tab": "Coalitions",
+        "url": "https://partnershiponai.org/program/safety-critical-ai/",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: Safe FM Deployment, open FM value chain, real-time agent failure detection papers",
+        "refresh_2026_10_03": {
+          "url": "https://partnershiponai.org/program/safety-critical-ai/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: no change since 2026-09-01; newest item on catalog page is Real-Time Failure Detection in AI Agents (2025-09)"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "ai-verify",
+      "publisher_id": "ai-verify",
+      "publisher": "AI Verify Foundation",
+      "category": "coalition",
+      "url": "https://aiverifyfoundation.sg/resources/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "AI Verify Foundation",
+        "tab": "Coalitions",
+        "url": "https://aiverifyfoundation.sg/resources/",
+        "last_checked": "2026-09-01",
+        "notes": "Checked 2026-09-01: Agentic AI MGF (2026-05 update); LLM Starter Kit; LLM Evaluations catalogue draft",
+        "refresh_2026_10_03": {
+          "url": "https://aiverifyfoundation.sg/resources/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: Agentic AI MGF still v1.5 (updated 2026-06-05); LLM Starter Kit v1.0 (2026-01) missing from tab; nothing new after 2026-09-01"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "risk_governance",
+        "accountability",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "cisa-ai",
+      "publisher_id": "cisa-ai",
+      "publisher": "Cybersecurity and Infrastructure Security Agency (CISA)",
+      "category": "government",
+      "url": "https://www.cisa.gov/ai",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Cybersecurity and Infrastructure Security Agency (CISA)",
+        "tab": "Government",
+        "url": "https://www.cisa.gov/ai",
+        "last_checked": null,
+        "notes": "Joint guides with NSA, NCSC, and Five Eyes partners (Deploying AI Systems Securely 2024-04; AI Data Security 2025-05). Log each joint guide once, on this row.",
+        "refresh_2026_10_03": {
+          "url": "https://www.cisa.gov/topics/cybersecurity-best-practices/super-intelligence",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: page now labels AI as Super Intelligence; 6 joint guides logged incl. agentic AI (2026-05) and G7 SBOM for AI (2026-05); nothing new since 2026-09-01"
+        }
+      },
+      "alternate_urls": [
+        "https://www.cisa.gov/topics/cybersecurity-best-practices/super-intelligence"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "ncsc",
+      "publisher_id": "ncsc",
+      "publisher": "UK National Cyber Security Centre (NCSC)",
+      "category": "government",
+      "url": "https://www.ncsc.gov.uk/section/advice-guidance/all-topics",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "UK National Cyber Security Centre (NCSC)",
+        "tab": "Government",
+        "url": "https://www.ncsc.gov.uk/section/advice-guidance/all-topics",
+        "last_checked": null,
+        "notes": "Filter topic to Artificial intelligence. Anchor paper: Guidelines for Secure AI System Development (2023-11). Joint CISA/NCSC guides go under CISA.",
+        "refresh_2026_10_03": {
+          "url": "https://www.ncsc.gov.uk/section/advice-guidance/all-topics",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: 3 NCSC-only papers (ML principles v2.0, AI threat to 2027, AI guidance 2024); AI list loads by script so RSS used; Sept 2026 AI items are blogs"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "nist-caisi",
+      "publisher_id": "nist",
+      "publisher": "NIST",
+      "category": "government",
+      "url": "https://www.nist.gov/caisi",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "NIST Center for AI Standards and Innovation (CAISI)",
+        "tab": "Government",
+        "url": "https://www.nist.gov/caisi",
+        "last_checked": null,
+        "notes": "Renamed from US AISI in 2025. Track evaluation reports and agent hijacking work. NIST AI RMF and SP 800 papers stay on the MOSAIC tab.",
+        "refresh_2026_10_03": {
+          "url": "https://www.nist.gov/caissi",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: nist.gov now titles it CAISSI; 6 papers incl. GLM-5.3 cyber assessment (2026-09-17), NIST AI 800-4, agent hijacking work"
+        }
+      },
+      "alternate_urls": [
+        "https://www.nist.gov/caissi"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "adversarial_ml",
+        "agent_security"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "uk-aisi",
+      "publisher_id": "uk-aisi",
+      "publisher": "UK AI Security Institute (AISI)",
+      "category": "government",
+      "url": "https://www.aisi.gov.uk/research",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "UK AI Security Institute (AISI)",
+        "tab": "Government",
+        "url": "https://www.aisi.gov.uk/research",
+        "last_checked": null,
+        "notes": "Record research papers and evaluation reports with a PDF or arXiv link; skip short blog updates.",
+        "refresh_2026_10_03": {
+          "url": "https://www.aisi.gov.uk/research",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: 6 security papers with arXiv links, newest GPT-6 Astra supply-chain eval (2026-09-28); alignment and societal papers skipped"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "adversarial_ml",
+        "agent_security"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "bsi",
+      "publisher_id": "bsi",
+      "publisher": "Federal Office for Information Security (BSI), Germany",
+      "category": "government",
+      "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/kuenstliche-intelligenz_node.html",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Federal Office for Information Security (BSI), Germany",
+        "tab": "Government",
+        "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/kuenstliche-intelligenz_node.html",
+        "last_checked": null,
+        "notes": "AIC4 criteria catalogue and LLM threat papers. English page can lag the German page; compare both when checking.",
+        "refresh_2026_10_03": {
+          "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/kuenstliche-intelligenz_node.html",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: German page adds indirect prompt injection paper v1.0 (2026-09-14) missing from English page; 6 papers incl. AIC4, Evasion Attacks on LLMs"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "anssi",
+      "publisher_id": "anssi",
+      "publisher": "National Cybersecurity Agency of France (ANSSI)",
+      "category": "government",
+      "url": "https://cyber.gouv.fr/nous-connaitre/publications/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "National Cybersecurity Agency of France (ANSSI)",
+        "tab": "Government",
+        "url": "https://cyber.gouv.fr/nous-connaitre/publications/",
+        "last_checked": null,
+        "notes": "Filter for IA. Anchor paper: Security Recommendations for a Generative AI System (2024-04). Many papers are French only; record the French title.",
+        "refresh_2026_10_03": {
+          "url": "https://cyber.gouv.fr/nous-connaitre/publications/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: 4 papers incl. anchor gen AI recommendations (2024-04); ANSSI and BSI joint papers logged here, not under BSI; G7 statement skipped"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "sei",
+      "publisher_id": "sei",
+      "publisher": "Carnegie Mellon SEI / CERT Division",
+      "category": "government",
+      "url": "https://www.sei.cmu.edu/library/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Carnegie Mellon SEI / CERT Division",
+        "tab": "Government",
+        "url": "https://insights.sei.cmu.edu/library/",
+        "last_checked": null,
+        "notes": "Filter topic to AI engineering. Record technical reports and white papers; most library entries are blog posts and podcasts.",
+        "refresh_2026_10_03": {
+          "url": "https://www.sei.cmu.edu/library/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: library search needs JavaScript; found 1 report, Robust and Secure AI (2021); AI items since Sept 2026 are blogs"
+        }
+      },
+      "alternate_urls": [
+        "https://insights.sei.cmu.edu/library/"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "nsa-aisc",
+      "publisher_id": "nsa-aisc",
+      "publisher": "NSA Artificial Intelligence Security Center (AISC)",
+      "category": "government",
+      "url": "https://www.nsa.gov/AISC/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "NSA Artificial Intelligence Security Center (AISC)",
+        "tab": "Government",
+        "url": "https://www.nsa.gov/AISC/",
+        "last_checked": null,
+        "notes": "Scripted fetch returns 403; check in a browser. AISC leads or co-seals CISA joint guides; log those under CISA, not here.",
+        "refresh_2026_10_03": {
+          "url": "https://www.nsa.gov/AISC/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: nsa.gov and media.defense.gov return 403 to scripts; AISC joint guides logged under CISA; no NSA-only paper confirmed"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "asd-acsc",
+      "publisher_id": "asd-acsc",
+      "publisher": "Australian Signals Directorate (ASD ACSC)",
+      "category": "government",
+      "url": "https://www.cyber.gov.au/artificial-intelligence",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Australian Signals Directorate (ASD ACSC)",
+        "tab": "Government",
+        "url": "https://www.cyber.gov.au/resources-business-and-government/governance-and-user-education/artificial-intelligence",
+        "last_checked": null,
+        "notes": "Script could not connect on 2026-10-03; confirm the URL in a browser. Co-author on Five Eyes joint AI guides.",
+        "refresh_2026_10_03": {
+          "url": "https://www.cyber.gov.au/resources-business-and-government/governance-and-user-education/artificial-intelligence",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: cyber.gov.au and asd.gov.au fail with HTTP/2 error; CISA links newer path /business-government/secure-design/artificial-intelligence"
+        }
+      },
+      "alternate_urls": [
+        "https://www.cyber.gov.au/resources-business-and-government/governance-and-user-education/artificial-intelligence"
+      ],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "cccs",
+      "publisher_id": "cccs",
+      "publisher": "Canadian Centre for Cyber Security",
+      "category": "government",
+      "url": "https://www.cyber.gc.ca/en/guidance",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Canadian Centre for Cyber Security",
+        "tab": "Government",
+        "url": "https://www.cyber.gc.ca/en/guidance",
+        "last_checked": null,
+        "notes": "Filter for artificial intelligence. Co-author on Five Eyes joint guides; record only papers Canada publishes alone.",
+        "refresh_2026_10_03": {
+          "url": "https://www.cyber.gc.ca/en/guidance",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: 4 Canada-only papers incl. ITSP.80.101 AI at the network edge (2026-07) and Top 10 AI security actions (2026-03); joint agentic AI guide under CISA"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "csa-sg",
+      "publisher_id": "csa-sg",
+      "publisher": "Cyber Security Agency of Singapore (CSA SG)",
+      "category": "government",
+      "url": "https://www.csa.gov.sg/resources/publications",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Cyber Security Agency of Singapore (CSA SG)",
+        "tab": "Government",
+        "url": "https://www.csa.gov.sg/resources/publications",
+        "last_checked": null,
+        "notes": "Anchor papers: Guidelines and Companion Guide on Securing AI Systems (2024-10). AI Verify Foundation papers go on the Coalitions tab.",
+        "refresh_2026_10_03": {
+          "url": "https://www.csa.gov.sg/resources/publications",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: 5 papers incl. Securing Agentic AI addendum (2026-06-17) and the 2024 Guidelines and Companion Guide; nothing new since 2026-09-01"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing organization guidance rule; dated public AI security artifact with substantive control, threat, verification or security engineering content.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "google-saif",
+      "publisher_id": "google",
+      "publisher": "Google",
+      "category": "vendor_research",
+      "url": "https://saif.google/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Google",
+        "tab": "Vendor labs",
+        "url": "https://saif.google/",
+        "last_checked": null,
+        "notes": "Secure AI Framework (SAIF) hub: SAIF papers and risk map. Skip Vertex AI and Gemini product docs and model cards.",
+        "refresh_2026_10_03": {
+          "url": "https://saif.google/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: SAIF Resources lists 8 papers, newest two from 2025; no items since 2026-09-01; new undated Agent Risk Self Assessment questionnaire"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "microsoft-red-team",
+      "publisher_id": "microsoft",
+      "publisher": "Microsoft",
+      "category": "vendor_research",
+      "url": "https://learn.microsoft.com/en-us/security/ai-red-team/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Microsoft",
+        "tab": "Vendor labs",
+        "url": "https://learn.microsoft.com/en-us/security/ai-red-team/",
+        "last_checked": null,
+        "notes": "AI Red Team guidance and failure mode taxonomy. Second source: security blog AI topic (microsoft.com/en-us/security/blog/topic/ai-and-machine-learning/). Skip Azure product docs.",
+        "refresh_2026_10_03": {
+          "url": "https://learn.microsoft.com/en-us/security/ai-red-team/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: agentic failure mode taxonomy v2.0 (June 2026) and AI agent shared responsibility model (Aug 2026) found; Sept blog posts are product or threat intel"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "adversarial_ml",
+        "agent_security"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "openai-safety",
+      "publisher_id": "openai",
+      "publisher": "OpenAI",
+      "category": "vendor_research",
+      "url": "https://openai.com/safety/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "OpenAI",
+        "tab": "Vendor labs",
+        "url": "https://openai.com/safety/",
+        "last_checked": null,
+        "notes": "Scripted fetch returns 403; check in a browser. Track Preparedness Framework revisions and security research papers. Skip system cards.",
+        "refresh_2026_10_03": {
+          "url": "https://openai.com/safety/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: site 403, used RSS and arXiv; Preparedness Framework still v2 (Apr 2025); new Frontier Governance Framework (May 2026); 2 Sept items"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "anthropic-research",
+      "publisher_id": "anthropic",
+      "publisher": "Anthropic",
+      "category": "vendor_research",
+      "url": "https://www.anthropic.com/research",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Anthropic",
+        "tab": "Vendor labs",
+        "url": "https://www.anthropic.com/research",
+        "last_checked": null,
+        "notes": "Track Responsible Scaling Policy revisions at anthropic.com/responsible-scaling-policy and security research papers. Skip model cards.",
+        "refresh_2026_10_03": {
+          "url": "https://www.anthropic.com/research",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: RSP v3.4 effective 2026-07-08; Sept 2026 threat report and alignment assessment of cyber eval incidents added since 2026-09-01"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "meta-purple-llama",
+      "publisher_id": "meta-purple-llama",
+      "publisher": "Meta",
+      "category": "vendor_research",
+      "url": "https://github.com/meta-llama/PurpleLlama",
+      "method": "repository",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Meta",
+        "tab": "Vendor labs",
+        "url": "https://github.com/meta-llama/PurpleLlama",
+        "last_checked": null,
+        "notes": "Purple Llama repo links the CyberSecEval, Llama Guard, and LlamaFirewall papers. Record the papers, not the tool releases.",
+        "refresh_2026_10_03": {
+          "url": "https://github.com/meta-llama/PurpleLlama",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: Purple Llama links CyberSecEval 1 to 3, CyberSOCEval, Llama Guard, LlamaFirewall papers; newest May 2025; ai.meta.com returns 400 to scripts"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "aws-genai",
+      "publisher_id": "aws-genai",
+      "publisher": "Amazon Web Services (AWS)",
+      "category": "vendor_research",
+      "url": "https://aws.amazon.com/ai/generative-ai/security/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Amazon Web Services (AWS)",
+        "tab": "Vendor labs",
+        "url": "https://aws.amazon.com/ai/generative-ai/security/",
+        "last_checked": null,
+        "notes": "Generative AI Security Scoping Matrix and AWS security whitepapers on generative AI. Skip Bedrock service docs.",
+        "refresh_2026_10_03": {
+          "url": "https://aws.amazon.com/ai/generative-ai/security/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: AWS AI Security Framework (May 2026) is newest; both scoping matrices, SRA AI guide, and two whitepapers found; nothing since 2026-09-01"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "nvidia-red-team",
+      "publisher_id": "nvidia",
+      "publisher": "NVIDIA",
+      "category": "vendor_research",
+      "url": "https://developer.nvidia.com/blog/tag/ai-red-team/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "NVIDIA",
+        "tab": "Vendor labs",
+        "url": "https://developer.nvidia.com/blog/tag/ai-red-team/",
+        "last_checked": null,
+        "notes": "AI Red Team posts and the garak LLM scanner (github.com/NVIDIA/garak). Record standalone guidance posts and papers; skip product release notes.",
+        "refresh_2026_10_03": {
+          "url": "https://developer.nvidia.com/blog/tag/ai-red-team/",
+          "last_checked": "2026-10-03",
+          "notes": "Checked 2026-10-03: newest AI Red Team post is 2026-07-30; nothing since 2026-09-01; garak paper is arXiv 2406.11036 (June 2024)"
+        }
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "adversarial_ml",
+        "agent_security"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "anthropic-frontier-red",
+      "publisher_id": "anthropic",
+      "publisher": "Anthropic",
+      "category": "vendor_research",
+      "url": "https://red.anthropic.com/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Anthropic",
+        "tab": "Vendor labs",
+        "url": "https://red.anthropic.com/",
+        "last_checked": null,
+        "notes": "Frontier Red Team. Record security, safety-evaluation, red-teaming, and misuse posts. Skip capability demos and science posts. No public RSS as of 2026-12-01.",
+        "refresh_2026_10_03": null
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "adversarial_ml",
+        "agent_security"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "anthropic-rsp",
+      "publisher_id": "anthropic",
+      "publisher": "Anthropic",
+      "category": "vendor_research",
+      "url": "https://www.anthropic.com/responsible-scaling-policy",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Anthropic",
+        "tab": "Vendor labs",
+        "url": "https://www.anthropic.com/responsible-scaling-policy",
+        "last_checked": null,
+        "notes": "RSP revisions and Risk Reports. Treat RSP version bumps as updates to one row.",
+        "refresh_2026_10_03": null
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "risk_governance",
+        "accountability",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "anthropic-alignment",
+      "publisher_id": "anthropic",
+      "publisher": "Anthropic",
+      "category": "vendor_research",
+      "url": "https://www.anthropic.com/research/team/alignment",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "Anthropic",
+        "tab": "Vendor labs",
+        "url": "https://www.anthropic.com/research/team/alignment",
+        "last_checked": null,
+        "notes": "Alignment team. Record security, jailbreak, poisoning, and evaluation posts only.",
+        "refresh_2026_10_03": null
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "openai-news-rss",
+      "publisher_id": "openai",
+      "publisher": "OpenAI",
+      "category": "vendor_research",
+      "url": "https://openai.com/news/rss.xml",
+      "method": "rss",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "OpenAI",
+        "tab": "Vendor labs",
+        "url": "https://openai.com/news/rss.xml",
+        "last_checked": null,
+        "notes": "Full news RSS (opened 2026-12-01, 1,434 items). Keep items in categories Safety, Security, or Safety & Alignment that also match the vendor include rule. Skip system cards, youth-safety posts, and product announcements.",
+        "refresh_2026_10_03": null
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "openai-safety-alignment",
+      "publisher_id": "openai",
+      "publisher": "OpenAI",
+      "category": "vendor_research",
+      "url": "https://openai.com/safety-alignment/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "OpenAI",
+        "tab": "Vendor labs",
+        "url": "https://openai.com/safety-alignment/",
+        "last_checked": null,
+        "notes": "Research that may not appear in the news RSS (example: Fuzzy Robustness, 2026-11-12).",
+        "refresh_2026_10_03": null
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "security_architecture",
+        "risk_governance",
+        "secure_development",
+        "testing"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "nvidia-red-team-feed",
+      "publisher_id": "nvidia",
+      "publisher": "NVIDIA",
+      "category": "vendor_research",
+      "url": "https://developer.nvidia.com/blog/tag/ai-red-team/feed/",
+      "method": "rss",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "baseline",
+      "url_review": "migrated_unverified",
+      "catalog_reviewed_on": null,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": {
+        "organization": "NVIDIA",
+        "tab": "Vendor labs",
+        "url": "https://developer.nvidia.com/blog/tag/ai-red-team/feed/",
+        "last_checked": null,
+        "notes": "Atom feed for the existing AI Red Team catalog (27 entries as of 2026-12-01).",
+        "refresh_2026_10_03": null
+      },
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "adversarial_ml",
+        "agent_security"
+      ],
+      "screening": "Existing vendor guidance rule; standalone public security guidance and research only, not product documentation, model/system cards or release announcements.",
+      "notes": "Historical checks do not establish last successful monitoring; retain original and refresh notes for operator review."
+    },
+    {
+      "id": "arxiv-direct",
+      "publisher_id": "arxiv",
+      "publisher": "arXiv",
+      "category": "academic",
+      "url": "https://info.arxiv.org/help/api/index.html",
+      "method": "api",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "agent_security",
+        "adversarial_ml",
+        "testing",
+        "security_architecture"
+      ],
+      "screening": "Independent topic queries over cs.CR, cs.AI, cs.LG and cs.SE; screen title/abstract and verify full public paper; no citation prerequisite.",
+      "notes": "API guide; use documented endpoint and rate limits."
+    },
+    {
+      "id": "usenix-security",
+      "publisher_id": "usenix",
+      "publisher": "USENIX",
+      "category": "academic",
+      "url": "https://www.usenix.org/conferences",
+      "method": "proceedings",
+      "frequency": "on_publication",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "agent_security",
+        "adversarial_ml"
+      ],
+      "screening": "Screen proceedings for AI/ML security, agentic security, security controls or AI-enabled defense; require public paper or author manuscript. Ignore event logistics.",
+      "notes": "Locate annual Security Symposium technical sessions; seed proceedings: https://www.usenix.org/conference/usenixsecurity26/technical-sessions"
+    },
+    {
+      "id": "usenix-sais",
+      "publisher_id": "usenix",
+      "publisher": "USENIX",
+      "category": "academic",
+      "url": "https://www.usenix.org/conference/sais27",
+      "method": "proceedings",
+      "frequency": "on_publication",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "topic_tags": [
+        "agent_security",
+        "security_architecture",
+        "testing"
+      ],
+      "screening": "Screen proceedings for AI/ML security, agentic security, security controls or AI-enabled defense; require public paper or author manuscript. Ignore event logistics.",
+      "notes": "Future edition: monitor proceedings when published; roll forward to subsequent editions after confirmation."
+    },
+    {
+      "id": "ieee-sp",
+      "publisher_id": "ieee",
+      "publisher": "IEEE",
+      "category": "academic",
+      "url": "https://www.ieee-security.org/TC/SP-Index.html",
+      "method": "proceedings",
+      "frequency": "on_publication",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "security_architecture",
+        "cryptography"
+      ],
+      "screening": "Screen proceedings for AI/ML security, agentic security, security controls or AI-enabled defense; require public paper or author manuscript. Ignore event logistics.",
+      "notes": ""
+    },
+    {
+      "id": "acm-ccs",
+      "publisher_id": "acm",
+      "publisher": "ACM SIGSAC",
+      "category": "academic",
+      "url": "https://www.sigsac.org/ccs.html",
+      "method": "proceedings",
+      "frequency": "on_publication",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "security_architecture",
+        "cryptography"
+      ],
+      "screening": "Screen proceedings for AI/ML security, agentic security, security controls or AI-enabled defense; require public paper or author manuscript. Ignore event logistics.",
+      "notes": ""
+    },
+    {
+      "id": "ndss",
+      "publisher_id": "ndss",
+      "publisher": "NDSS Symposium",
+      "category": "academic",
+      "url": "https://www.ndss-symposium.org/",
+      "method": "proceedings",
+      "frequency": "on_publication",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "agent_security",
+        "security_architecture",
+        "testing"
+      ],
+      "screening": "Screen proceedings for AI/ML security, agentic security, security controls or AI-enabled defense; require public paper or author manuscript. Ignore event logistics.",
+      "notes": ""
+    },
+    {
+      "id": "ieee-satml",
+      "publisher_id": "ieee",
+      "publisher": "IEEE",
+      "category": "academic",
+      "url": "https://satml.org/",
+      "method": "proceedings",
+      "frequency": "on_publication",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L2",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "adversarial_ml",
+        "testing",
+        "data_provenance"
+      ],
+      "screening": "Screen proceedings for AI/ML security, agentic security, security controls or AI-enabled defense; require public paper or author manuscript. Ignore event logistics.",
+      "notes": ""
+    },
+    {
+      "id": "google-project-zero",
+      "publisher_id": "google",
+      "publisher": "Google",
+      "category": "vendor_research",
+      "url": "https://projectzero.google/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "vulnerability_management",
+        "secure_development"
+      ],
+      "screening": "Discover AI-specific or AI-enabled security findings; require primary disclosure, affected system and material security relevance. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "google-threat-intelligence",
+      "publisher_id": "google",
+      "publisher": "Google",
+      "category": "threat_intelligence",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence",
+      "method": "catalog",
+      "frequency": "daily",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "incident_response",
+        "vulnerability_management",
+        "ai_enabled_offense"
+      ],
+      "screening": "Discover AI-specific or AI-enabled security findings; require primary disclosure, affected system and material security relevance. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "microsoft-msrc",
+      "publisher_id": "microsoft",
+      "publisher": "Microsoft",
+      "category": "threat_intelligence",
+      "url": "https://www.microsoft.com/en-us/msrc/blog",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "incident_response",
+        "vulnerability_management",
+        "testing"
+      ],
+      "screening": "Discover AI-specific or AI-enabled security findings; require primary disclosure, affected system and material security relevance. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "trail-of-bits",
+      "publisher_id": "trail-of-bits",
+      "publisher": "Trail of Bits",
+      "category": "independent_security",
+      "url": "https://blog.trailofbits.com/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "security_architecture",
+        "secure_development"
+      ],
+      "screening": "Discover AI-specific or AI-enabled security findings; require primary disclosure, affected system and material security relevance. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "ncc-research",
+      "publisher_id": "ncc-group",
+      "publisher": "NCC Group",
+      "category": "independent_security",
+      "url": "https://www.nccgroup.com/research/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "vulnerability_management"
+      ],
+      "screening": "Discover AI-specific or AI-enabled security findings; require primary disclosure, affected system and material security relevance. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "hiddenlayer-research",
+      "publisher_id": "hiddenlayer",
+      "publisher": "HiddenLayer",
+      "category": "independent_security",
+      "url": "https://www.hiddenlayer.com/research",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L2",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "adversarial_ml",
+        "testing",
+        "vulnerability_management"
+      ],
+      "screening": "Discover AI-specific or AI-enabled security findings; require primary disclosure, affected system and material security relevance. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "huntr-disclosures",
+      "publisher_id": "huntr",
+      "publisher": "huntr",
+      "category": "vulnerability_disclosure",
+      "url": "https://huntr.com/",
+      "method": "catalog",
+      "frequency": "daily",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "vulnerability_management",
+        "supply_chain"
+      ],
+      "screening": "Discover AI-specific or AI-enabled security findings; require primary disclosure, affected system and material security relevance. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "github-advisories",
+      "publisher_id": "github",
+      "publisher": "GitHub",
+      "category": "vulnerability_disclosure",
+      "url": "https://github.com/advisories",
+      "method": "catalog",
+      "frequency": "daily",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "vulnerability_management",
+        "supply_chain"
+      ],
+      "screening": "Discover AI-specific or AI-enabled security findings; require primary disclosure, affected system and material security relevance. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "ai-incident-db",
+      "publisher_id": "aiid",
+      "publisher": "AI Incident Database",
+      "category": "incident_database",
+      "url": "https://incidentdatabase.ai/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "incident_response",
+        "human_oversight",
+        "risk_governance"
+      ],
+      "screening": "Screen for AI-related security incidents, not general harms. Follow primary incident reports; record evidence provenance and uncertainty; candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "blackhat-archives",
+      "publisher_id": "blackhat",
+      "publisher": "Black Hat",
+      "category": "practitioner_conference",
+      "url": "https://blackhat.com/html/archives.html",
+      "method": "proceedings",
+      "frequency": "on_publication",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "testing",
+        "vulnerability_management",
+        "ai_enabled_offense"
+      ],
+      "screening": "Capture public technical papers, or flag talks separately; do not add talk slides as papers.",
+      "notes": ""
+    },
+    {
+      "id": "ietf-datatracker",
+      "publisher_id": "ietf",
+      "publisher": "IETF",
+      "category": "technical_specification",
+      "url": "https://datatracker.ietf.org/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "topic_tags": [
+        "identity_authorization",
+        "delegation",
+        "cryptography",
+        "agent_security"
+      ],
+      "screening": "Discover AI-relevant identity, authorization, attestation, isolation and cryptographic specifications; record maturity/status and version. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "w3c-tr",
+      "publisher_id": "w3c",
+      "publisher": "W3C",
+      "category": "technical_specification",
+      "url": "https://www.w3.org/TR/",
+      "method": "catalog",
+      "frequency": "monthly",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "topic_tags": [
+        "identity_authorization",
+        "data_provenance",
+        "cryptography"
+      ],
+      "screening": "Discover AI-relevant identity, authorization, attestation, isolation and cryptographic specifications; record maturity/status and version. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "openid-specs",
+      "publisher_id": "openid",
+      "publisher": "OpenID Foundation",
+      "category": "technical_specification",
+      "url": "https://openid.net/developers/specs/",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "topic_tags": [
+        "identity_authorization",
+        "delegation",
+        "cryptography"
+      ],
+      "screening": "Discover AI-relevant identity, authorization, attestation, isolation and cryptographic specifications; record maturity/status and version. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "spiffe",
+      "publisher_id": "spiffe",
+      "publisher": "SPIFFE",
+      "category": "technical_specification",
+      "url": "https://spiffe.io/",
+      "method": "catalog",
+      "frequency": "monthly",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4"
+      ],
+      "topic_tags": [
+        "identity_authorization",
+        "ephemeral_execution",
+        "security_architecture"
+      ],
+      "screening": "Discover AI-relevant identity, authorization, attestation, isolation and cryptographic specifications; record maturity/status and version. Candidate evidence only.",
+      "notes": ""
+    },
+    {
+      "id": "cncf-blog",
+      "publisher_id": "cncf",
+      "publisher": "CNCF",
+      "category": "coalition",
+      "url": "https://www.cncf.io/blog/",
+      "method": "catalog",
+      "frequency": "monthly",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L3",
+        "L4"
+      ],
+      "topic_tags": [
+        "ephemeral_execution",
+        "supply_chain",
+        "security_architecture"
+      ],
+      "screening": "Only AI-related platform security technical papers, reference implementations or evidence; skip marketing.",
+      "notes": ""
+    },
+    {
+      "id": "confidential-computing",
+      "publisher_id": "ccc",
+      "publisher": "Confidential Computing Consortium",
+      "category": "coalition",
+      "url": "https://confidentialcomputing.io/",
+      "method": "catalog",
+      "frequency": "monthly",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L2",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "data_provenance",
+        "ephemeral_execution",
+        "security_architecture"
+      ],
+      "screening": "AI-relevant attestation, confidential computing and threat-model research; skip product announcements.",
+      "notes": ""
+    },
+    {
+      "id": "finos-aigf",
+      "publisher_id": "finos",
+      "publisher": "FINOS",
+      "category": "coalition",
+      "url": "https://github.com/finos/ai-governance-framework",
+      "method": "repository",
+      "frequency": "monthly",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "risk_governance",
+        "accountability",
+        "human_oversight"
+      ],
+      "screening": "Track versioned controls and security-relevant guidance for AI in financial services.",
+      "notes": ""
+    },
+    {
+      "id": "ai-alliance-tapestry",
+      "publisher_id": "ai-alliance",
+      "publisher": "AI Alliance",
+      "category": "coalition",
+      "url": "https://thealliance.ai/projects/tapestry",
+      "method": "catalog",
+      "frequency": "monthly",
+      "priority": "p2",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "accountability",
+        "data_provenance",
+        "security_architecture",
+        "risk_governance"
+      ],
+      "screening": "Track published technical artifacts for federated AI trust, security and governance; project news alone is insufficient.",
+      "notes": ""
+    },
+    {
+      "id": "nist-csrc",
+      "publisher_id": "nist",
+      "publisher": "NIST",
+      "category": "standards",
+      "url": "https://csrc.nist.gov/publications",
+      "method": "catalog",
+      "frequency": "weekly",
+      "priority": "p1",
+      "status": "proposed",
+      "url_review": "public_page_reviewed",
+      "catalog_reviewed_on": "2026-12-17",
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "last_result": "never",
+      "legacy": null,
+      "alternate_urls": [],
+      "srf_layers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "topic_tags": [
+        "cryptography",
+        "secure_development",
+        "security_architecture"
+      ],
+      "screening": "Screen CSRC publications for AI-relevant secure development, PQC and cryptographic agility; deduplicate NIST AI RMF and CAISI.",
+      "notes": ""
+    }
+  ]
+}

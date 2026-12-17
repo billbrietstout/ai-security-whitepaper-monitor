@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI security source registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "updated",
+    "description",
+    "sources"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "publisher_id",
+          "publisher",
+          "category",
+          "url",
+          "method",
+          "frequency",
+          "priority",
+          "status",
+          "url_review",
+          "catalog_reviewed_on",
+          "last_attempt_at",
+          "last_success_at",
+          "last_result",
+          "legacy",
+          "alternate_urls",
+          "srf_layers",
+          "topic_tags",
+          "screening",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "publisher_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "industry_guidance",
+              "standards",
+              "coalition",
+              "government",
+              "vendor_research",
+              "academic",
+              "independent_security",
+              "threat_intelligence",
+              "vulnerability_disclosure",
+              "incident_database",
+              "practitioner_conference",
+              "technical_specification"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^/]+"
+          },
+          "method": {
+            "enum": [
+              "catalog",
+              "rss",
+              "repository",
+              "api",
+              "proceedings"
+            ]
+          },
+          "frequency": {
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "on_publication"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "p1",
+              "p2",
+              "p3"
+            ]
+          },
+          "status": {
+            "enum": [
+              "baseline",
+              "proposed",
+              "active",
+              "paused",
+              "retired"
+            ]
+          },
+          "url_review": {
+            "enum": [
+              "public_page_reviewed",
+              "migrated_unverified"
+            ]
+          },
+          "catalog_reviewed_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "last_attempt_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_success_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_result": {
+            "enum": [
+              "never",
+              "success",
+              "partial",
+              "blocked",
+              "error"
+            ]
+          },
+          "legacy": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "organization",
+                  "tab",
+                  "url",
+                  "last_checked",
+                  "notes",
+                  "refresh_2026_10_03"
+                ],
+                "properties": {
+                  "organization": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tab": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://[^/]+"
+                  },
+                  "last_checked": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
+                  "notes": {
+                    "type": "string"
+                  },
+                  "refresh_2026_10_03": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "url",
+                          "last_checked",
+                          "notes"
+                        ],
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https://[^/]+"
+                          },
+                          "last_checked": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date"
+                          },
+                          "notes": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "alternate_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://[^/]+"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "srf_layers": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "L1",
+                "L2",
+                "L3",
+                "L4",
+                "L5"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "topic_tags": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "security_architecture",
+                "risk_governance",
+                "secure_development",
+                "testing",
+                "threat_taxonomy",
+                "incident_response",
+                "adversarial_ml",
+                "agent_security",
+                "accountability",
+                "data_provenance",
+                "cryptography",
+                "vulnerability_management",
+                "ai_enabled_offense",
+                "supply_chain",
+                "human_oversight",
+                "identity_authorization",
+                "delegation",
+                "ephemeral_execution"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "screening": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "url_review": {
+                  "const": "public_page_reviewed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "catalog_reviewed_on": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "last_result": {
+                  "const": "never"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "last_attempt_at": {
+                  "type": "null"
+                },
+                "last_success_at": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "last_attempt_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "last_result": {
+                  "const": "success"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "last_success_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "baseline"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "legacy": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "organization",
+                    "tab",
+                    "url",
+                    "last_checked",
+                    "notes",
+                    "refresh_2026_10_03"
+                  ],
+                  "properties": {
+                    "organization": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "tab": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://[^/]+"
+                    },
+                    "last_checked": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
+                    },
+                    "notes": {
+                      "type": "string"
+                    },
+                    "refresh_2026_10_03": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "url",
+                            "last_checked",
+                            "notes"
+                          ],
+                          "properties": {
+                            "url": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https://[^/]+"
+                            },
+                            "last_checked": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "format": "date"
+                            },
+                            "notes": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
