@@ -3137,6 +3137,11 @@
       "wp_id": "WP-0626",
       "url": "https://arxiv.org/abs/2612.30297",
       "issue_number": 669
+    },
+    {
+      "wp_id": "WP-0627",
+      "url": "https://aboutartex.ai/report",
+      "issue_number": 671
     }
   ],
   "papers": [
@@ -22556,6 +22561,30 @@
       "legacy_sheet_url": "",
       "legacy_sheet_row": "",
       "legacy_notes": "arXiv reference\n- arXiv ID: 2612.30297 (latest checked version: 2612.30297v1)\n- Authors: per the arXiv API (17): Xuechun Luo, Ray Zhang, Haoyu Zhou, William Yolland, Shashank Kedia, Ximing Chen, Hengji Wang, Sunil Kumar Garg, Yi Meng, Wenlin Chen, Shuo Chang, Hao Yan, Yijia Liu, Santanu Kolay, Gursharan Singh, Chenchen Ma, Weicheng Wang\n- Author note: the PDF title page lists 19 authors. It adds Fei Tian and Xiaorui Gan, writes YJ Liu for Yijia Liu, and places Hao Yan before Wenlin Chen and Shuo Chang.\n- Selection source: requested by Bill Stout through the Reader (December 23, 2026; Bill Stout approval t36s1)\n- SRF layer relevance: primary L3 AI Application; secondary L4 AI Platform (Research Lead interpretation, not stated by the paper)\n- Categories: Cryptography and Security (cs.CR, primary); Artificial Intelligence (cs.AI)\n- License: Creative Commons Attribution 4.0 International (CC BY 4.0)\n- Evidence level: not yet assessed. Basis: manual intake from primary arXiv metadata and the PDF text; the summary above quotes the authors' abstract.",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0627",
+      "issue_number": 671,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/671",
+      "state": "open",
+      "title": "The ARTEX Report",
+      "source_org": "Unsupervised Learning",
+      "url": "https://aboutartex.ai/report/",
+      "date_published": "December 2026 (Version 1.0, reporting cutoff December 18, 2026)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "Unsupervised Learning's technical report compiles public reporting on the ARTEX agentic penetration testing framework up to December 18, 2026: the documented design, 14 public cases, the traces they left and the controls investigators recommend. The publisher says its AI system Kai researched, wrote and fact-checked it at Daniel Miessler's direction, so treat it as a secondary summary and cite the primary sources for any finding.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "Evidence\n- Evidence level: theoretical. Basis: manual intake from the published report page; compiles 14 public cases reported by others with no new experiments run; secondary summary written by an AI system.\n- Source type: secondary summary. The report was researched, written, and fact-checked by Kai, Unsupervised Learning's AI system, using models from three labs, at Daniel Miessler's direction. No human peer review is described. Cite primary sources for findings. Label it secondary-web-summary in the held research index and provenance registry before the next rebuild.\n- Page SHA-256 (fetched December 23, 2026): d839d4bfd449873fd608ee2c74445f1cf7504f5fe662932240ab0c0d8fa6345f\n- Selection source: requested by Bill Stout (approval t265u, December 23, 2026; order to file ARTEX first as WP-0627, Reader card t39s298, December 23, 2026)\n- SRF layer relevance: primary L3 AI Application (agentic penetration-testing framework); secondary L1 AI Business & Usage (operational controls such as containment authority) (Research Lead interpretation, not stated by the report)\n- Related records: WP-0598 (Cloud Security Alliance, The Third Wave: ARTEX and Agentic Offensive Frameworks) and WP-0605 (arXiv 2611.07611) are different documents about ARTEX.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
       "axioms": [],
