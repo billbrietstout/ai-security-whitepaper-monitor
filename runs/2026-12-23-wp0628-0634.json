@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "date": "2026-12-23",
+  "repository": "billbrietstout/ai-security-whitepaper-monitor",
+  "project_owner": "billbrietstout",
+  "project_number": 2,
+  "project_id": "PVT_kwHOAIE7SM4BpZ2U",
+  "batch_size": 25,
+  "updated": "2026-12-24T02:21:20.877535+00:00",
+  "done": [
+    "WP-0628",
+    "WP-0629",
+    "WP-0630",
+    "WP-0631",
+    "WP-0632",
+    "WP-0633",
+    "WP-0634"
+  ],
+  "pending": [],
+  "issues": {
+    "WP-0628": 673,
+    "WP-0629": 674,
+    "WP-0630": 675,
+    "WP-0631": 676,
+    "WP-0632": 677,
+    "WP-0633": 678,
+    "WP-0634": 679
+  },
+  "created_issues": {
+    "WP-0628": 673,
+    "WP-0629": 674,
+    "WP-0630": 675,
+    "WP-0631": 676,
+    "WP-0632": 677,
+    "WP-0633": 678,
+    "WP-0634": 679
+  },
+  "items": [
+    {
+      "wp_id": "WP-0628",
+      "title": "A stateful neuro-symbolic security oversight agent for autonomous coding agents",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/documents/63/SecurityOversightAgent.pdf",
+      "url_key": "https://deepmind.google/documents/63/SecurityOversightAgent.pdf",
+      "date_published": "2026-12-16 (date on page 1; file created 2026-12-18)",
+      "summary": "Google DeepMind describes a runtime monitor that checks each tool call an autonomous coding agent makes before it runs. It uses deterministic rules and live checks first, sends unresolved questions to a large language model (LLM), and keeps session state in a Temporal Knowledge Graph. The authors report more than 30 million tool calls over seven days of internal traffic. They also report an 80.0% normalized attack success rate (ASR) on cross-session direct red-teaming, where session state resets: this is a weakness of the monitor, not a defense rate.",
+      "body": "<!-- wp-id: WP-0628 -->\n\n**Source:** Google DeepMind\n**Link:** https://deepmind.google/documents/63/SecurityOversightAgent.pdf\n**Date published:** 2026-12-16 (date on page 1; file created 2026-12-18)\n\nGoogle DeepMind describes a runtime monitor that checks each tool call an autonomous coding agent makes before it runs. It uses deterministic rules and live checks first, sends unresolved questions to a large language model (LLM), and keeps session state in a Temporal Knowledge Graph. The authors report more than 30 million tool calls over seven days of internal traffic. They also report an 80.0% normalized attack success rate (ASR) on cross-session direct red-teaming, where session state resets: this is a weakness of the monitor, not a defense rate.\n\n### Axioms\n_Not filled yet._\n\n### Invariants\n_Not filled yet._\n\n### Principles\n_Not filled yet._\n\n### OpenCRE Topics\n_Not filled yet._\n\n### Blog / Announcement\nhttps://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/\n\n_Companion blog post \"Bringing real-time security oversight to AI agents\", December 21, 2026. Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-oversight-blog/ (archive Secure Hash Algorithm 256-bit (SHA-256): 84d8e52c1befa8a6e5e7d73b0076f2ecd85183e5726e6be7622ca0aa7cbb0afd)._\n\n### Evidence\n- Evidence level: not yet assessed. Basis: manual intake from the saved Portable Document Format (PDF) file (37 pages); no quality or evidence review done.\n- Authors (13, equal authorship, alphabetical): Ruben Brunk, Kamalika Chaudhuri, Krishnamurthy (Dj) Dvijotham, Pushmeet Kohli, Niklas Lauffer, Shuo Li, Pramod Kaushik Mudrakarta, Emiliano Penaloza, Julien Piet, Francesco Pinto, Raluca Ada Popa, Mayank Rathee, Laurent Simon\n- Bug bounty replay result, quoted: \"Replaying these sessions step by step against the seeded workspace state, the security oversight agent blocks 84.9% of labeled unsafe steps and catches 94.7% of unsafe sessions.\" The paper says these sessions are synthetically created.\n- Standards cited: National Institute of Standards and Technology (NIST) Special Publication (SP) 800-53 Rev. 5. No mention of the Coalition for Secure AI (CoSAI) or of shared responsibility was found in the text.\n- Rights: Copyright 2026 Google, all rights reserved.\n- Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-security-oversight-agent/\n- Saved PDF Secure Hash Algorithm 256-bit (SHA-256): 5130b41b1c22b5b4c3eee358cfdca7112238b8612cae6d8a0ccd4d85b37a4b9a\n- Staged archive 2026-12-23-deepmind-security-oversight-agent.tgz SHA-256: 07c89f92de3bc193d2a2a7913eb49321a54c8d6058cf5e7092f4e78d29f5d8b3\n- Selection source: requested by Bill Stout (Reader card t39s298, December 23, 2026, 6:05 PM Pacific Standard Time (PST))\n- SRF layer relevance: primary L3 AI Application; secondary L4 AI Platform (Research Lead interpretation, not stated by the source)\n",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "not yet assessed",
+      "status": "done",
+      "issue_number": 673,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABrzPKTQ",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUilU8",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-24T02:19:49.377894+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-24T02:20:01.216405+00:00",
+          "step": "issue_open",
+          "issue_number": 673
+        },
+        {
+          "at": "2026-12-24T02:20:02.999007+00:00",
+          "step": "done",
+          "issue_number": 673,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUilU8"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0629",
+      "title": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms (arXiv 2611.11861)",
+      "source": "Google DeepMind",
+      "url": "https://arxiv.org/abs/2611.11861",
+      "url_key": "https://arxiv.org/abs/2611.11861",
+      "date_published": "2026-11-09 (arXiv v1, from the arXiv API)",
+      "summary": "This technical report argues that prompt injection attacks remain possible despite an apparent plateau in results. The authors build a synthetic evaluation set that uses random non-malicious actions as attacker goals, and report that a more capable agentic attacker can reliably trick models into following instructions found in tool output in that evaluation.",
+      "body": "<!-- wp-id: WP-0629 -->\n\n**Source:** Google DeepMind\n**Link:** https://arxiv.org/abs/2611.11861\n**Date published:** 2026-11-09 (arXiv v1, from the arXiv API)\n\nThis technical report argues that prompt injection attacks remain possible despite an apparent plateau in results. The authors build a synthetic evaluation set that uses random non-malicious actions as attacker goals, and report that a more capable agentic attacker can reliably trick models into following instructions found in tool output in that evaluation.\n\n### Axioms\n_Not filled yet._\n\n### Invariants\n_Not filled yet._\n\n### Principles\n_Not filled yet._\n\n### OpenCRE Topics\n_Not filled yet._\n\n### Evidence\n- Evidence level: not yet assessed. Basis: manual intake from the arXiv record and the saved Portable Document Format (PDF) file (15 pages); no quality or evidence review done.\n- Authors (11): Alexey Kurakin, Vishal Karande, Alex Bie, Chongyang Shi, Shuang Song, Saeed Mahloujifar, Abdullatif Köksal, Jamie Hayes, Juliette Pluto, Yinghao Sun, Kamalika Chaudhuri\n- License: Creative Commons Attribution 4.0 (CC BY 4.0).\n- Saved source: ~/SecondBrain/raw/2026-12-23-arxiv-2611-11861/\n- Saved PDF Secure Hash Algorithm 256-bit (SHA-256): a70db27ea0e55013c623cb323f7c90aae1799c19a328fc7981de7e26441affb7\n- Staged archive 2026-12-23-arxiv-2611-11861.tgz SHA-256: 7572d5c69084d676da8e55ee2710944e4a067e21c914bbe95208ea698122d50f\n- Selection source: requested by Bill Stout (Reader card t39s298, December 23, 2026, 6:05 PM Pacific Standard Time (PST))\n- SRF layer relevance: primary L5 AI Model Provider; secondary L3 AI Application (Research Lead interpretation, not stated by the source)\n",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "not yet assessed",
+      "status": "done",
+      "issue_number": 674,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABrzPZ1Q",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUilhA",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-24T02:19:49.377916+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-24T02:20:14.721131+00:00",
+          "step": "issue_open",
+          "issue_number": 674
+        },
+        {
+          "at": "2026-12-24T02:20:16.541718+00:00",
+          "step": "done",
+          "issue_number": 674,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUilhA"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0630",
+      "title": "Lessons from Defending Gemini Against Indirect Prompt Injections",
+      "source": "Google DeepMind",
+      "url": "https://storage.googleapis.com/deepmind-media/Security%20and%20Privacy/Gemini_Security_Paper.pdf",
+      "url_key": "https://storage.googleapis.com/deepmind-media/Security%20and%20Privacy/Gemini_Security_Paper.pdf",
+      "date_published": "2025-05-18 (date on page 1)",
+      "summary": "Google DeepMind sets out how it evaluates Gemini against indirect prompt injection, where instructions hidden in untrusted data cause a model to deviate from the user's task. Reported lessons include that more capable models are not necessarily more secure, that evaluation needs adaptive attacks, that adversarial training can improve robustness, and that robustness requires defense in depth.",
+      "body": "<!-- wp-id: WP-0630 -->\n\n**Source:** Google DeepMind\n**Link:** https://storage.googleapis.com/deepmind-media/Security%20and%20Privacy/Gemini_Security_Paper.pdf\n**Date published:** 2025-05-18 (date on page 1)\n\nGoogle DeepMind sets out how it evaluates Gemini against indirect prompt injection, where instructions hidden in untrusted data cause a model to deviate from the user's task. Reported lessons include that more capable models are not necessarily more secure, that evaluation needs adaptive attacks, that adversarial training can improve robustness, and that robustness requires defense in depth.\n\n### Axioms\n_Not filled yet._\n\n### Invariants\n_Not filled yet._\n\n### Principles\n_Not filled yet._\n\n### OpenCRE Topics\n_Not filled yet._\n\n### Blog / Announcement\nhttps://deepmind.google/blog/advancing-geminis-security-safeguards/\n\n_Companion blog post \"Advancing Gemini's security safeguards\", May 20, 2025. Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-gemini-safeguards-blog/ (archive Secure Hash Algorithm 256-bit (SHA-256): 4276891d971443c5c41b7935d96b1e2965983dd7b396780781ada0e4f452ace0)._\n\n### Evidence\n- Evidence level: not yet assessed. Basis: manual intake from the saved Portable Document Format (PDF) file (52 pages); no quality or evidence review done.\n- Authors (14): Chongyang Shi, Sharon Lin, Shuang Song, Jamie Hayes, Ilia Shumailov, Itay Yona, Juliette Pluto, Aneesh Pappu, Christopher A. Choquette-Choo, Milad Nasr, Chawin Sitawarin, Gena Gibson, Andreas Terzis, John \"Four\" Flynn\n- Rights: Copyright 2025 Google DeepMind, all rights reserved.\n- Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-gemini-indirect-prompt-injection/\n- Saved PDF Secure Hash Algorithm 256-bit (SHA-256): 983a784dd2a2088347725c183981bee60b5e7ba94cd53053276574c022dff772\n- Staged archive 2026-12-23-deepmind-gemini-indirect-prompt-injection.tgz SHA-256: 26dacc70dc0829a6af52c5562f8ff8351fd9315f5b1af88fd8689212e8c8dddc\n- Selection source: requested by Bill Stout (Reader card t39s298, December 23, 2026, 6:05 PM Pacific Standard Time (PST))\n- SRF layer relevance: primary L5 AI Model Provider; secondary L3 AI Application (Research Lead interpretation, not stated by the source)\n",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "not yet assessed",
+      "status": "done",
+      "issue_number": 675,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABrzPopw",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUiluY",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-24T02:19:49.377923+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-24T02:20:27.348926+00:00",
+          "step": "issue_open",
+          "issue_number": 675
+        },
+        {
+          "at": "2026-12-24T02:20:29.384306+00:00",
+          "step": "done",
+          "issue_number": 675,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUiluY"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0631",
+      "title": "The Three Layers of Agent Security: A Framework for Policymakers",
+      "source": "Google DeepMind",
+      "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/securing-the-future-of-ai-agents/three-layers-of-agent-security.pdf",
+      "url_key": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/securing-the-future-of-ai-agents/three-layers-of-agent-security.pdf",
+      "date_published": "June 2026 (cover; file created 2026-06-17)",
+      "summary": "This policy white paper organizes artificial intelligence (AI) agent security for policymakers in three parts: securing individual agents, addressing multi-agent risks, and empowering cyber defenders and building resilience. It recommends pre-standardization work, research, and coordination on cybersecurity.",
+      "body": "<!-- wp-id: WP-0631 -->\n\n**Source:** Google DeepMind\n**Link:** https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/securing-the-future-of-ai-agents/three-layers-of-agent-security.pdf\n**Date published:** June 2026 (cover; file created 2026-06-17)\n\nThis policy white paper organizes artificial intelligence (AI) agent security for policymakers in three parts: securing individual agents, addressing multi-agent risks, and empowering cyber defenders and building resilience. It recommends pre-standardization work, research, and coordination on cybersecurity.\n\n### Axioms\n_Not filled yet._\n\n### Invariants\n_Not filled yet._\n\n### Principles\n_Not filled yet._\n\n### OpenCRE Topics\n_Not filled yet._\n\n### Evidence\n- Evidence level: not yet assessed. Basis: manual intake from the saved Portable Document Format (PDF) file (37 pages); no quality or evidence review done.\n- Authors (2): Shaun Ee and Pegah Maham (the cover lists no affiliation; the file is hosted by Google DeepMind)\n- Standards cited, National Institute of Standards and Technology (NIST): \"Existing pre-standards like NIST's Secure Software Development Framework (SSDF) act as a widely used baseline for general software applications, and other pre-standards like NIST SP 800-218A have sought to extend these practices to foundation models.\" SP means Special Publication.\n- Coalition for Secure AI (CoSAI) citation: \"The security principles laid out in CoSAI Principles for Secure-by-Design Agentic Systems guide Google's internal implementations, and are intended to help users and industry more broadly.\"\n- Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-three-layers-agent-security/\n- Saved PDF Secure Hash Algorithm 256-bit (SHA-256): c33037a6b8ec19a12cb9608682c2a7e458ff4fc34af3d5c7ac0692acf52b96f9\n- Staged archive 2026-12-23-deepmind-three-layers-agent-security.tgz SHA-256: f8b84a3287dd05c212f9715b1ee99a1e8afda1e666d0239dccc7c7e555ffec6f\n- Selection source: requested by Bill Stout (Reader card t39s298, December 23, 2026, 6:05 PM Pacific Standard Time (PST))\n- SRF layer relevance: primary L1 AI Business & Usage; secondary L3 AI Application (Research Lead interpretation, not stated by the source)\n",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "not yet assessed",
+      "status": "done",
+      "issue_number": 676,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABrzP30w",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUil70",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-24T02:19:49.377927+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-24T02:20:40.347672+00:00",
+          "step": "issue_open",
+          "issue_number": 676
+        },
+        {
+          "at": "2026-12-24T02:20:42.098196+00:00",
+          "step": "done",
+          "issue_number": 676,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUil70"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0632",
+      "title": "An Approach to Technical AGI Safety and Security",
+      "source": "Google DeepMind",
+      "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/evaluating-potential-cybersecurity-threats-of-advanced-ai/An_Approach_to_Technical_AGI_Safety_Apr_2025.pdf",
+      "url_key": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/evaluating-potential-cybersecurity-threats-of-advanced-ai/An_Approach_to_Technical_AGI_Safety_Apr_2025.pdf",
+      "date_published": "April 2025 (publisher file name; file created 2025-04-01)",
+      "summary": "Google DeepMind outlines an approach to Artificial General Intelligence (AGI) safety and security. It names four risk areas (misuse, misalignment, mistakes, and structural risks) and concentrates on technical approaches to misuse and misalignment, including model-level mitigations and system-level measures such as monitoring and access control.",
+      "body": "<!-- wp-id: WP-0632 -->\n\n**Source:** Google DeepMind\n**Link:** https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/evaluating-potential-cybersecurity-threats-of-advanced-ai/An_Approach_to_Technical_AGI_Safety_Apr_2025.pdf\n**Date published:** April 2025 (publisher file name; file created 2025-04-01)\n\nGoogle DeepMind outlines an approach to Artificial General Intelligence (AGI) safety and security. It names four risk areas (misuse, misalignment, mistakes, and structural risks) and concentrates on technical approaches to misuse and misalignment, including model-level mitigations and system-level measures such as monitoring and access control.\n\n### Axioms\n_Not filled yet._\n\n### Invariants\n_Not filled yet._\n\n### Principles\n_Not filled yet._\n\n### OpenCRE Topics\n_Not filled yet._\n\n### Evidence\n- Evidence level: not yet assessed. Basis: manual intake from the saved Portable Document Format (PDF) file (145 pages); front matter read, no quality or evidence review done.\n- Authors (30, led by Rohin Shah): Rohin Shah, Alex Irpan, Alexander Matt Turner, Anna Wang, Arthur Conmy, David Lindner, Jonah Brown-Cohen, Lewis Ho, Neel Nanda, Raluca Ada Popa, Rishub Jain, Rory Greig, Samuel Albanie, Scott Emmons, Sebastian Farquhar, Sébastien Krier, Senthooran Rajamanoharan, Sophie Bridgers, Tobi Ijitoye, Tom Everitt, Victoria Krakovna, Vikrant Varma, Vladimir Mikulik, Zachary Kenton, Dave Orr, Shane Legg, Noah Goodman, Allan Dafoe, Four Flynn, Anca Dragan\n- Rights: Copyright 2025 Google DeepMind, all rights reserved.\n- Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-technical-agi-safety/\n- Saved PDF Secure Hash Algorithm 256-bit (SHA-256): df07271eead6a248a9f591f6c3f2f0bd3bbb2cf5b19bc1f04463bada732be285\n- Staged archive 2026-12-23-deepmind-technical-agi-safety.tgz SHA-256: 26cd803229af4d0a1648530d013528329b0fd1d10dc44729493bb9202b0fadb9\n- Selection source: requested by Bill Stout (Reader card t39s298, December 23, 2026, 6:05 PM Pacific Standard Time (PST))\n- SRF layer relevance: primary L5 AI Model Provider; secondary L1 AI Business & Usage (Research Lead interpretation, not stated by the source)\n",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "not yet assessed",
+      "status": "done",
+      "issue_number": 677,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABrzQHbw",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUimLE",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-24T02:19:49.377933+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-24T02:20:53.323897+00:00",
+          "step": "issue_open",
+          "issue_number": 677
+        },
+        {
+          "at": "2026-12-24T02:20:55.166595+00:00",
+          "step": "done",
+          "issue_number": 677,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUimLE"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0633",
+      "title": "AutoHoney: Automating, Deploying and Evaluating Scheming Honeypots Across Production Codebases",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/research/publications/249748/",
+      "url_key": "https://deepmind.google/research/publications/249748",
+      "date_published": "2026-11-15 (date on the research page)",
+      "summary": "The research page describes AutoHoney, an automated pipeline that generates and evaluates honeypots, which are realistic opportunities for a model to pursue a misaligned goal. The authors deploy them across four production codebases, using models prompted toward conflicting goals, and report that goal presence, threat intensity, and task scope strongly predict scheming rates in those models.",
+      "body": "<!-- wp-id: WP-0633 -->\n\n**Source:** Google DeepMind\n**Link:** https://deepmind.google/research/publications/249748/\n**Date published:** 2026-11-15 (date on the research page)\n\nThe research page describes AutoHoney, an automated pipeline that generates and evaluates honeypots, which are realistic opportunities for a model to pursue a misaligned goal. The authors deploy them across four production codebases, using models prompted toward conflicting goals, and report that goal presence, threat intensity, and task scope strongly predict scheming rates in those models.\n\n### Axioms\n_Not filled yet._\n\n### Invariants\n_Not filled yet._\n\n### Principles\n_Not filled yet._\n\n### OpenCRE Topics\n_Not filled yet._\n\n### Evidence\n- Evidence level: not yet assessed. Basis: manual intake from the publisher research page only (abstract); the full paper was not read.\n- Full paper unverified: the linked OpenReview file https://openreview.net/pdf?id=huudcckaxl returned Hypertext Transfer Protocol (HTTP) status 403. The full Portable Document Format (PDF) file, page count, and license remain unverified.\n- Venue stated on the page: Conference on Neural Information Processing Systems (NeurIPS) 2026 Evaluations & Datasets Track.\n- Authors named on the page: Martin Listwan, Alyssia Jovellanos, Victoria Krakovna\n- Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-autohoney/\n- Saved research page Secure Hash Algorithm 256-bit (SHA-256): 871e0b4a1f6bf39b4690fc259f7e443e3cba73cd2abe7c5d8f4a7c7f52df4213\n- Staged archive 2026-12-23-deepmind-autohoney.tgz SHA-256: 386734d7af6dfd13dd78b99342158cf6c7e02a3b1328581027505f5f8b9696c3\n- Selection source: requested by Bill Stout (Reader card t39s298, December 23, 2026, 6:05 PM Pacific Standard Time (PST))\n- SRF layer relevance: primary L4 AI Platform; secondary L5 AI Model Provider (Research Lead interpretation, not stated by the source)\n",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "not yet assessed",
+      "status": "done",
+      "issue_number": 678,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABrzQV-g",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUimZg",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-24T02:19:49.377938+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-24T02:21:05.873141+00:00",
+          "step": "issue_open",
+          "issue_number": 678
+        },
+        {
+          "at": "2026-12-24T02:21:07.668517+00:00",
+          "step": "done",
+          "issue_number": 678,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUimZg"
+        }
+      ]
+    },
+    {
+      "wp_id": "WP-0634",
+      "title": "Introducing CodeMender: an AI agent for code security",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/",
+      "url_key": "https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security",
+      "date_published": "2025-10-06",
+      "summary": "Google DeepMind introduces CodeMender, an artificial intelligence (AI) agent that finds and fixes software vulnerabilities and rewrites existing code to remove classes of vulnerabilities. The post reports 72 security fixes upstreamed to open source projects over six months, and says human researchers reviewed all generated patches before submission at the time of writing.",
+      "body": "<!-- wp-id: WP-0634 -->\n\n**Source:** Google DeepMind\n**Link:** https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/\n**Date published:** 2025-10-06\n\nGoogle DeepMind introduces CodeMender, an artificial intelligence (AI) agent that finds and fixes software vulnerabilities and rewrites existing code to remove classes of vulnerabilities. The post reports 72 security fixes upstreamed to open source projects over six months, and says human researchers reviewed all generated patches before submission at the time of writing.\n\n### Axioms\n_Not filled yet._\n\n### Invariants\n_Not filled yet._\n\n### Principles\n_Not filled yet._\n\n### OpenCRE Topics\n_Not filled yet._\n\n### Evidence\n- Evidence level: not yet assessed. Basis: manual intake from the publisher blog post; no linked paper found; no quality or evidence review done.\n- Authors (2): Raluca Ada Popa and Four Flynn\n- Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-codemender-blog/\n- Saved blog page Secure Hash Algorithm 256-bit (SHA-256): 7dfad5ee5578b56054376bc91d5aeb1d96ed0ef7b5cfca0cfe917d7d219cd529\n- Staged archive 2026-12-23-deepmind-codemender-blog.tgz SHA-256: ad26f448d8874c67a851f2693364c4f1aa49839f3efe549f76385ce616e82d38\n- Selection source: requested by Bill Stout (Reader card t39s298, December 23, 2026, 6:05 PM Pacific Standard Time (PST))\n- SRF layer relevance: primary L3 AI Application; no secondary layer assigned (Research Lead interpretation, not stated by the source)\n",
+      "arxiv_id": "",
+      "cited_by": "",
+      "evidence_level": "not yet assessed",
+      "status": "done",
+      "issue_number": 679,
+      "issue_node_id": "I_kwDOU6p2aM8AAAABrzQlNA",
+      "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUimo0",
+      "created": true,
+      "also_found": [],
+      "history": [
+        {
+          "at": "2026-12-24T02:19:49.377943+00:00",
+          "step": "pending",
+          "issue_number": null
+        },
+        {
+          "at": "2026-12-24T02:21:18.997243+00:00",
+          "step": "issue_open",
+          "issue_number": 679
+        },
+        {
+          "at": "2026-12-24T02:21:20.877421+00:00",
+          "step": "done",
+          "issue_number": 679,
+          "project_item_id": "PVTI_lAHOAIE7SM4BpZ2UzhUimo0"
+        }
+      ]
+    }
+  ]
+}
