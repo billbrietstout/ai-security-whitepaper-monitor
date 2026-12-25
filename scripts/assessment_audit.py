@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import ipaddress
 import json
 import os
@@ -47,6 +48,11 @@ USER_AGENT = (
 MAX_REDIRECTS = 5
 MAX_BYTES = 50 * 1024 * 1024
 REQUEST_TIMEOUT = 30
+FETCH_DEADLINE = 30
+AZURE_PLATFORM_IP = ipaddress.ip_address("168.63.129.16")
+CGNAT_NETWORK = ipaddress.ip_network("100.64.0.0/10")
+PDF_MAGIC = b"%PDF-"
+BINARY_MAGIC = (b"MZ", b"\x7fELF")
 ARXIV_BATCH = 100
 ARXIV_GAP_SECONDS = 3
 HOST_GAP_SECONDS = 2
@@ -211,10 +217,24 @@ def normalize_url_key(url: str) -> tuple:
     )
 
 
+def _canonical_ip(addr: str):
+    ip = ipaddress.ip_address(addr)
+    if ip.version == 6 and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
+    return ip
+
+
 def blocked_ip(addr: str) -> bool:
+    """True when addr is not a public unicast address safe to connect to."""
     try:
-        ip = ipaddress.ip_address(addr)
+        ip = _canonical_ip(addr)
     except ValueError:
+        return True
+    if ip == AZURE_PLATFORM_IP:
+        return True
+    if ip in CGNAT_NETWORK:
+        return True
+    if not ip.is_global:
         return True
     return bool(
         ip.is_private
@@ -285,6 +305,34 @@ def check_redirect_target(url: str) -> urllib.parse.SplitResult:
     return parts
 
 
+def media_type(content_type: str) -> str:
+    return (content_type or "").split(";", 1)[0].strip().lower()
+
+
+def allowed_payload(content_type: str, body: bytes) -> bool:
+    """Reject disallowed MIME types and mismatched leading magic bytes."""
+    mt = media_type(content_type)
+    if mt not in ALLOWED_MIME:
+        return False
+    head = body[:1024].lstrip()
+    if mt == "application/pdf":
+        return head.startswith(PDF_MAGIC)
+    if mt in {"text/html", "application/xhtml+xml"}:
+        low = head[:512].lower()
+        return (
+            low.startswith(b"<!doctype html")
+            or low.startswith(b"<html")
+            or b"<html" in low
+            or low.startswith(b"<")
+        )
+    if mt in {"text/xml", "application/xml", "application/atom+xml"}:
+        low = head[:512].lstrip()
+        return low.startswith(b"<?xml") or low.startswith(b"<")
+    if mt == "text/plain":
+        return not any(head.startswith(magic) for magic in BINARY_MAGIC)
+    return False
+
+
 def classify_fetch_status(status: int, body: bytes, content_type: str) -> str:
     if status in (301, 308):
         return "permanent_redirect"
@@ -298,20 +346,85 @@ def classify_fetch_status(status: int, body: bytes, content_type: str) -> str:
         return "gone_unconfirmed"
     if status >= 500:
         return "server_error_transient"
-    low = (content_type or "").lower()
     text = body[:2048].decode("utf-8", "replace").lower()
     if "captcha" in text or "cf-challenge" in text or "just a moment" in text:
         return "challenge_page"
-    if status == 200:
-        return "ok"
-    if "html" in low or text.lstrip().startswith("<"):
-        return "ok"
+    if not allowed_payload(content_type, body):
+        return "disallowed_type"
     return "ok"
 
 
-def open_https(url: str, *, timeout: int = REQUEST_TIMEOUT, method: str = "GET"):
+class NoFollowRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Leave 3xx responses for fetch_once. Do not auto-follow any hop."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    """HTTPS handler that connects to a pre-checked IP address."""
+
+    def __init__(self, *args, connect_ip: str, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.connect_ip = connect_ip
+
+    def do_open(self, http_class, req, **http_conn_args):
+        connect_ip = self.connect_ip
+
+        class PinnedHTTPSConnection(http.client.HTTPSConnection):
+            def connect(self):
+                # Connect to the checked IP. Keep self.host for SNI and certs.
+                sock = socket.create_connection(
+                    (connect_ip, self.port),
+                    self.timeout,
+                    self.source_address,
+                )
+                self.sock = sock
+                if self._tunnel_host:
+                    self._tunnel()
+                    server_hostname = self._tunnel_host
+                else:
+                    server_hostname = self.host
+                self.sock = self._context.wrap_socket(
+                    self.sock, server_hostname=server_hostname
+                )
+
+        return super().do_open(PinnedHTTPSConnection, req, **http_conn_args)
+
+
+def build_safe_opener(context, connect_ip: str):
+    """HTTPS only. No HTTP, FTP, file, or environment proxy handlers."""
+    opener = urllib.request.OpenerDirector()
+    opener.add_handler(urllib.request.ProxyHandler({}))
+    opener.add_handler(PinnedHTTPSHandler(context=context, connect_ip=connect_ip))
+    opener.add_handler(NoFollowRedirectHandler())
+    opener.add_handler(urllib.request.HTTPDefaultErrorHandler())
+    opener.add_handler(urllib.request.HTTPErrorProcessor())
+    opener.add_handler(urllib.request.UnknownHandler())
+    return opener
+
+
+def open_https(
+    url: str,
+    *,
+    timeout: int = REQUEST_TIMEOUT,
+    method: str = "GET",
+    connect_ip: str | None = None,
+):
     """Fetch one HTTPS URL. Callers must pre-check the URL. No cookies, no tokens."""
-    parts = check_redirect_target(url)
+    parts, reason = parse_safe_url(url)
+    if parts is None:
+        raise UnsafeUrl(reason or "unsafe_url_refused")
+    host = parts.hostname or ""
+    if connect_ip is None:
+        addrs, dns_reason = resolve_public(host)
+        if dns_reason:
+            raise UnsafeUrl(dns_reason)
+        if not addrs:
+            raise UnsafeUrl("dns_failed")
+        connect_ip = addrs[0]
+    elif blocked_ip(connect_ip):
+        raise UnsafeUrl("blocked_ip")
     request = urllib.request.Request(
         urllib.parse.urlunsplit(parts),
         method=method,
@@ -319,21 +432,24 @@ def open_https(url: str, *, timeout: int = REQUEST_TIMEOUT, method: str = "GET")
     )
     context = ssl.create_default_context()
     # Do not attach repository tokens or cookies to outbound requests.
-    opener = urllib.request.build_opener(
-        urllib.request.HTTPSHandler(context=context)
-    )
+    opener = build_safe_opener(context, connect_ip)
     return opener.open(request, timeout=timeout)
 
 
 def fetch_once(url: str, *, timeout: int = REQUEST_TIMEOUT) -> dict:
     """Follow at most 5 redirects, re-checking each hop. Cap size and time."""
+    deadline_at = time.monotonic() + FETCH_DEADLINE
     current = url
     seen = []
     for hop in range(MAX_REDIRECTS + 1):
-        parts = check_redirect_target(current)
+        remaining = deadline_at - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("fetch deadline exceeded")
+        check_redirect_target(current)
         seen.append(current)
+        hop_timeout = min(timeout, remaining)
         try:
-            with open_https(current, timeout=timeout) as response:
+            with open_https(current, timeout=hop_timeout) as response:
                 status = getattr(response, "status", 200)
                 headers = dict(response.headers.items())
                 length = headers.get("Content-Length")
@@ -348,6 +464,8 @@ def fetch_once(url: str, *, timeout: int = REQUEST_TIMEOUT) -> dict:
                 chunks = []
                 total = 0
                 while True:
+                    if time.monotonic() >= deadline_at:
+                        raise TimeoutError("fetch deadline exceeded")
                     block = response.read(65536)
                     if not block:
                         break
