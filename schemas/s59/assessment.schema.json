@@ -1,0 +1,1447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aisharedresponsibility.com/schemas/s59-assessment/2.0.0",
+  "title": "S59 assessment and public-safe projection records",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/paper_assessment"
+    },
+    {
+      "$ref": "#/$defs/gap_coverage"
+    },
+    {
+      "$ref": "#/$defs/public_corpus_completeness"
+    }
+  ],
+  "$defs": {
+    "wp_id": {
+      "type": "string",
+      "pattern": "^WP-[0-9]{4}$"
+    },
+    "gap_index_key": {
+      "enum": [
+        "adversarial-ml",
+        "agent-identity",
+        "architectural-risk",
+        "data-security",
+        "decommissioning-availability",
+        "delegation-chains",
+        "emerging-risk-models",
+        "enterprise-readiness",
+        "ephemeral-execution",
+        "human-factors",
+        "human-oversight",
+        "incident-response",
+        "llm-appsec",
+        "mcp-security",
+        "observability",
+        "post-quantum-cryptography",
+        "red-teaming",
+        "risk-governance",
+        "shared-responsibility",
+        "supply-chain",
+        "supply-chain-provenance",
+        "untrusted-input",
+        "zero-standing-privilege"
+      ]
+    },
+    "access_depth": {
+      "enum": [
+        "full-text-reviewed",
+        "passage-reviewed",
+        "abstract-only",
+        "inventory-only",
+        "not-opened"
+      ]
+    },
+    "source_kind": {
+      "enum": [
+        "law-regulation",
+        "standard",
+        "framework-guidance",
+        "paper",
+        "talk",
+        "secondary-web-summary"
+      ]
+    },
+    "fetch_outcome": {
+      "enum": [
+        "unchanged",
+        "content_changed",
+        "new_arxiv_version",
+        "permanent_redirect",
+        "temporary_redirect",
+        "bot_blocked_403",
+        "rate_limited_429",
+        "challenge_page",
+        "dynamic_html_noise",
+        "network_timeout_transient",
+        "server_error_transient",
+        "gone_unconfirmed",
+        "confirmed_gone_404_410",
+        "no_baseline",
+        "unsafe_url_refused"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "name",
+        "version"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "human",
+            "model"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^(?!.*(?<![A-Za-z])(?:[Aa][Uu][Tt][Oo]|[Ss][Yy][Ss][Tt][Ee][Mm])(?![A-Za-z]))(?=.*\\S).+$",
+          "maxLength": 120
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "model"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gap_screen_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gap_index_key",
+        "outcome",
+        "method",
+        "locator"
+      ],
+      "properties": {
+        "gap_index_key": {
+          "$ref": "#/$defs/gap_index_key"
+        },
+        "outcome": {
+          "enum": [
+            "covers",
+            "partially_covers",
+            "no_coverage",
+            "inconclusive"
+          ]
+        },
+        "method": {
+          "enum": [
+            "full_read",
+            "extraction_only",
+            "abstract_only",
+            "landing_page_only"
+          ]
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "covers",
+                  "partially_covers"
+                ]
+              },
+              "method": {
+                "enum": [
+                  "full_read"
+                ]
+              }
+            },
+            "required": [
+              "outcome",
+              "method"
+            ]
+          },
+          "then": {
+            "properties": {
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "denominators": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_included",
+        "screened_full_read",
+        "screened_extraction_only",
+        "screened_abstract_or_landing_only",
+        "not_screened",
+        "unverifiable",
+        "secondary_summary",
+        "metadata_only_unassessed",
+        "excluded_not_included"
+      ],
+      "properties": {
+        "total_included": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "screened_full_read": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "screened_extraction_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "screened_abstract_or_landing_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_screened": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unverifiable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "secondary_summary": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metadata_only_unassessed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_not_included": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "paper_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "wp_id",
+        "assessment_mode",
+        "assessment_basis",
+        "read_surface",
+        "ev_basis",
+        "source_kind",
+        "origin_id",
+        "derived_from",
+        "ev",
+        "srf_layers",
+        "gap_areas",
+        "gap_index_addressed",
+        "gap_screen",
+        "recorded_by",
+        "assessor",
+        "validator",
+        "recorded_on",
+        "assessed_on",
+        "prompt_version",
+        "source_url",
+        "source_http_status",
+        "fetch_outcome",
+        "source_digest",
+        "digest_kind",
+        "source_version",
+        "extraction_digest",
+        "validation_status",
+        "last_validated_at",
+        "revalidation_required",
+        "trigger_reason"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-assessment/2.0.0"
+        },
+        "record_type": {
+          "const": "paper_assessment"
+        },
+        "wp_id": {
+          "$ref": "#/$defs/wp_id"
+        },
+        "assessment_mode": {
+          "enum": [
+            "metadata_only_pending",
+            "backfill_from_extraction",
+            "full_fresh_read",
+            "limited_read",
+            "triggered_revalidation"
+          ]
+        },
+        "assessment_basis": {
+          "enum": [
+            "extracted",
+            "metadata"
+          ]
+        },
+        "read_surface": {
+          "enum": [
+            "full_document",
+            "source_passages",
+            "existing_extraction",
+            "abstract_page",
+            "landing_page",
+            "inventory_row",
+            "none"
+          ]
+        },
+        "ev_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/access_depth"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source_kind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "derived_from": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ev": {
+          "anyOf": [
+            {
+              "enum": [
+                "theoretical",
+                "tested",
+                "possibly_deployed",
+                "deployed"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "srf_layers": {
+          "anyOf": [
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "L1",
+                  "L2",
+                  "L3",
+                  "L4",
+                  "L5"
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gap_areas": {
+          "anyOf": [
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/gap_index_key"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gap_index_addressed": {
+          "anyOf": [
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/gap_index_key"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gap_screen": {
+          "anyOf": [
+            {
+              "type": "array",
+              "maxItems": 23,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/gap_screen_entry"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recorded_by": {
+          "$ref": "#/$defs/actor"
+        },
+        "assessor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/actor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/actor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recorded_on": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "assessed_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "semver",
+                "sha256"
+              ],
+              "properties": {
+                "semver": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https://\\S+$",
+          "maxLength": 2048
+        },
+        "source_http_status": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        },
+        "fetch_outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/fetch_outcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "digest_kind": {
+          "enum": [
+            "raw_bytes",
+            "canonical_text",
+            null
+          ]
+        },
+        "source_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "extraction_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "validation_status": {
+          "enum": [
+            "not_validated",
+            "pass",
+            "needs_update",
+            "superseded",
+            "unverifiable"
+          ]
+        },
+        "last_validated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "revalidation_required": {
+          "type": "boolean"
+        },
+        "trigger_reason": {
+          "enum": [
+            "source_unreachable",
+            "redirect_to_different_document",
+            "content_changed",
+            "new_version",
+            "newly_cited",
+            "gap_promotion_check",
+            "batch_error",
+            "prompt_major_change",
+            "scheduled_sample",
+            null
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "assessment_mode": {
+                "enum": [
+                  "metadata_only_pending"
+                ]
+              }
+            },
+            "required": [
+              "assessment_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "assessor": {
+                "type": "null"
+              },
+              "validator": {
+                "type": "null"
+              },
+              "assessed_on": {
+                "type": "null"
+              },
+              "prompt_version": {
+                "type": "null"
+              },
+              "gap_areas": {
+                "type": "null"
+              },
+              "gap_index_addressed": {
+                "type": "null"
+              },
+              "gap_screen": {
+                "type": "null"
+              },
+              "srf_layers": {
+                "type": "null"
+              },
+              "ev_basis": {
+                "type": "null"
+              },
+              "last_validated_at": {
+                "type": "null"
+              },
+              "validation_status": {
+                "const": "not_validated"
+              },
+              "assessment_basis": {
+                "const": "metadata"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_mode": {
+                "enum": [
+                  "backfill_from_extraction"
+                ]
+              }
+            },
+            "required": [
+              "assessment_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "assessor": {
+                "type": "null"
+              },
+              "prompt_version": {
+                "type": "null"
+              },
+              "assessed_on": {
+                "type": "null"
+              },
+              "gap_screen": {
+                "type": "null"
+              },
+              "assessment_basis": {
+                "const": "extracted"
+              },
+              "read_surface": {
+                "const": "existing_extraction"
+              },
+              "ev_basis": {
+                "enum": [
+                  "passage-reviewed",
+                  null
+                ]
+              },
+              "extraction_digest": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_mode": {
+                "enum": [
+                  "full_fresh_read"
+                ]
+              }
+            },
+            "required": [
+              "assessment_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "assessor": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "assessed_on": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "prompt_version": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "gap_areas": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "gap_index_addressed": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "srf_layers": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "source_digest": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "digest_kind": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "source_kind": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "ev_basis": {
+                "const": "full-text-reviewed"
+              },
+              "read_surface": {
+                "const": "full_document"
+              },
+              "gap_screen": {
+                "type": "array",
+                "minItems": 23
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_mode": {
+                "enum": [
+                  "limited_read"
+                ]
+              }
+            },
+            "required": [
+              "assessment_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "assessor": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "assessed_on": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "prompt_version": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "gap_screen": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "ev_basis": {
+                "enum": [
+                  "passage-reviewed",
+                  "abstract-only",
+                  "inventory-only",
+                  "not-opened"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_mode": {
+                "enum": [
+                  "triggered_revalidation"
+                ]
+              }
+            },
+            "required": [
+              "assessment_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "assessor": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "assessed_on": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "prompt_version": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "trigger_reason": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "ev_basis": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "ev_basis": {
+                  "const": "full-text-reviewed"
+                }
+              },
+              "required": [
+                "ev_basis"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "gap_screen": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "method": {
+                          "not": {
+                            "const": "full_read"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_kind": {
+                "enum": [
+                  "secondary-web-summary"
+                ]
+              }
+            },
+            "required": [
+              "source_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "origin_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "derived_from": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "validation_status": {
+                "enum": [
+                  "not_validated"
+                ]
+              }
+            },
+            "required": [
+              "validation_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "validator": {
+                "type": "null"
+              },
+              "last_validated_at": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "validation_status": {
+                "enum": [
+                  "pass",
+                  "needs_update",
+                  "superseded",
+                  "unverifiable"
+                ]
+              }
+            },
+            "required": [
+              "validation_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "validator": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "last_validated_at": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gap_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "claim_id",
+        "claim_version",
+        "claim_sha256",
+        "gap_index_key",
+        "statement_scope",
+        "predicate_version",
+        "input_manifest_sha256",
+        "inventory_identity_digest",
+        "coverage_state",
+        "completeness_state",
+        "denominators",
+        "unresolved_candidates",
+        "talks_screened",
+        "outside_searches",
+        "false_negative_mandatory_subjects",
+        "false_negative_mandatory_passed",
+        "false_negative_distinct_papers",
+        "failed_gates",
+        "owner_approval_ref",
+        "corpus_cutoff",
+        "computed_on",
+        "valid_through",
+        "display_status",
+        "public_wording"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-assessment/2.0.0"
+        },
+        "record_type": {
+          "const": "gap_coverage"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "^GC-[a-z0-9-]+-[0-9]{3}$"
+        },
+        "claim_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "gap_index_key": {
+          "$ref": "#/$defs/gap_index_key"
+        },
+        "statement_scope": {
+          "const": "monitored_corpus_and_logged_searches"
+        },
+        "predicate_version": {
+          "const": "s59-promotion/1.1.0"
+        },
+        "input_manifest_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inventory_identity_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "coverage_state": {
+          "enum": [
+            "unassessed_partial_corpus",
+            "no_coverage_found_in_assessed_corpus",
+            "coverage_found_in_assessed_corpus",
+            "verified_gap"
+          ]
+        },
+        "completeness_state": {
+          "enum": [
+            "not_started",
+            "partial",
+            "complete"
+          ]
+        },
+        "denominators": {
+          "$ref": "#/$defs/denominators"
+        },
+        "unresolved_candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "talks_screened": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 14
+        },
+        "outside_searches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_negative_mandatory_subjects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_negative_mandatory_passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_negative_distinct_papers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed_gates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "owner_approval_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "corpus_cutoff": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "computed_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "valid_through": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "display_status": {
+          "enum": [
+            "current",
+            "stale",
+            "superseded",
+            "withdrawn",
+            null
+          ]
+        },
+        "public_wording": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "coverage_state": {
+                "enum": [
+                  "verified_gap"
+                ]
+              }
+            },
+            "required": [
+              "coverage_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "completeness_state": {
+                "const": "complete"
+              },
+              "unresolved_candidates": {
+                "const": 0
+              },
+              "talks_screened": {
+                "const": 14
+              },
+              "outside_searches": {
+                "minimum": 1
+              },
+              "false_negative_distinct_papers": {
+                "minimum": 10
+              },
+              "failed_gates": {
+                "maxItems": 0
+              },
+              "input_manifest_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "owner_approval_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "valid_through": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "display_status": {
+                "enum": [
+                  "current",
+                  "stale",
+                  "superseded",
+                  "withdrawn"
+                ]
+              },
+              "denominators": {
+                "properties": {
+                  "not_screened": {
+                    "const": 0
+                  },
+                  "unverifiable": {
+                    "const": 0
+                  },
+                  "screened_extraction_only": {
+                    "const": 0
+                  },
+                  "screened_abstract_or_landing_only": {
+                    "const": 0
+                  },
+                  "metadata_only_unassessed": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "coverage_state": {
+                "enum": [
+                  "no_coverage_found_in_assessed_corpus"
+                ]
+              }
+            },
+            "required": [
+              "coverage_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_candidates": {
+                "const": 0
+              },
+              "input_manifest_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "completeness_state": {
+                "enum": [
+                  "complete"
+                ]
+              }
+            },
+            "required": [
+              "completeness_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "denominators": {
+                "properties": {
+                  "not_screened": {
+                    "const": 0
+                  },
+                  "unverifiable": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "public_corpus_completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "generator_version",
+        "monitor_commit",
+        "monitor_whitepapers_sha256",
+        "assessments_manifest_sha256",
+        "site_inventory_sha256",
+        "computed_on",
+        "corpus_cutoff",
+        "completeness_state",
+        "total_included",
+        "cited_papers",
+        "extracted",
+        "metadata_only",
+        "full_read",
+        "limited_read",
+        "backfilled",
+        "pending",
+        "unverifiable",
+        "pending_without_record",
+        "secondary_summary_overlap",
+        "assessment_record_count",
+        "excluded_not_included"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-assessment/2.0.0"
+        },
+        "record_type": {
+          "const": "public_corpus_completeness"
+        },
+        "generator_version": {
+          "type": "string",
+          "pattern": "^s59-completeness/[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "monitor_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "monitor_whitepapers_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "assessments_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "site_inventory_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "computed_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "corpus_cutoff": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "completeness_state": {
+          "enum": [
+            "not_started",
+            "partial",
+            "complete"
+          ]
+        },
+        "total_included": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cited_papers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extracted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metadata_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "full_read": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limited_read": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "backfilled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unverifiable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending_without_record": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "secondary_summary_overlap": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "assessment_record_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_not_included": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "completeness_state": {
+                "enum": [
+                  "complete"
+                ]
+              }
+            },
+            "required": [
+              "completeness_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "pending": {
+                "const": 0
+              },
+              "backfilled": {
+                "const": 0
+              },
+              "unverifiable": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

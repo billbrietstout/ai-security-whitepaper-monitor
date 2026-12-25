@@ -1,0 +1,22 @@
+{
+  "schema_version": "s59-evidence/1.0.0",
+  "record_type": "claim_search",
+  "evidence_id": "CS-20261224-001",
+  "claim_id": "GC-agent-identity-001",
+  "claim_version": 1,
+  "scope_class": "in_corpus",
+  "source_name": "monitor_metadata",
+  "searched_on": "2026-12-24",
+  "searched_by": {
+    "type": "model",
+    "name": "EXAMPLE-RECORDER",
+    "version": "illustrative-1"
+  },
+  "queries": [
+    {
+      "query": "authenticator AND agent identity",
+      "results_count": 0,
+      "hits": []
+    }
+  ]
+}

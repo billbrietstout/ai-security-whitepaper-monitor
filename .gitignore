@@ -4,3 +4,4 @@ __pycache__/
 *.json.tmp
 runs/*.lock
 runs/gh-write-log.json
+reports/

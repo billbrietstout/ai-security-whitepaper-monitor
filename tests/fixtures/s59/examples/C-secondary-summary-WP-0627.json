@@ -1,0 +1,40 @@
+{
+  "schema_version": "s59-assessment/2.0.0",
+  "record_type": "paper_assessment",
+  "origin_id": "url:https://aboutartex.ai/report/",
+  "derived_from": [
+    "unindexed-public-cases:artex-report-14-cases"
+  ],
+  "srf_layers": null,
+  "gap_areas": null,
+  "gap_index_addressed": null,
+  "gap_screen": null,
+  "recorded_by": {
+    "type": "model",
+    "name": "EXAMPLE-RECORDER",
+    "version": "illustrative-1"
+  },
+  "assessor": null,
+  "validator": null,
+  "recorded_on": "2026-12-24",
+  "assessed_on": null,
+  "prompt_version": null,
+  "source_http_status": null,
+  "fetch_outcome": null,
+  "source_digest": "d839d4bfd449873fd608ee2c74445f1cf7504f5fe662932240ab0c0d8fa6345f",
+  "digest_kind": "raw_bytes",
+  "source_version": "Version 1.0, reporting cutoff December 18, 2026",
+  "extraction_digest": null,
+  "validation_status": "not_validated",
+  "last_validated_at": null,
+  "revalidation_required": false,
+  "trigger_reason": null,
+  "wp_id": "WP-0627",
+  "assessment_mode": "metadata_only_pending",
+  "assessment_basis": "metadata",
+  "read_surface": "inventory_row",
+  "ev_basis": null,
+  "source_kind": "secondary-web-summary",
+  "ev": "theoretical",
+  "source_url": "https://aboutartex.ai/report/"
+}
