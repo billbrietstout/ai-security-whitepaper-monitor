@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aisharedresponsibility.com/held/s59-held-gap-assessment/1.0.0",
+  "title": "Held only. Lives under .github/research-index/ and is never copied to a served path",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_type",
+    "gap_question_id",
+    "gap_index_key",
+    "working_internal_gap_status",
+    "assessment_status",
+    "coverage_search_ids",
+    "held_review_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "s59-held/1.0.0"
+    },
+    "record_type": {
+      "const": "held_gap_assessment"
+    },
+    "gap_question_id": {
+      "type": "string",
+      "pattern": "^gap-[a-z0-9-]+\\.q[0-9]+$"
+    },
+    "gap_index_key": {
+      "enum": [
+        "adversarial-ml",
+        "agent-identity",
+        "architectural-risk",
+        "data-security",
+        "decommissioning-availability",
+        "delegation-chains",
+        "emerging-risk-models",
+        "enterprise-readiness",
+        "ephemeral-execution",
+        "human-factors",
+        "human-oversight",
+        "incident-response",
+        "llm-appsec",
+        "mcp-security",
+        "observability",
+        "post-quantum-cryptography",
+        "red-teaming",
+        "risk-governance",
+        "shared-responsibility",
+        "supply-chain",
+        "supply-chain-provenance",
+        "untrusted-input",
+        "zero-standing-privilege"
+      ]
+    },
+    "working_internal_gap_status": {
+      "enum": [
+        "open",
+        "partially-addressed",
+        "closed",
+        null
+      ]
+    },
+    "assessment_status": {
+      "enum": [
+        "assessed",
+        "pending"
+      ]
+    },
+    "coverage_search_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CS-[0-9]{8}-[0-9]{3}$"
+      }
+    },
+    "held_review_note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assessment_status": {
+            "const": "pending"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "working_internal_gap_status": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

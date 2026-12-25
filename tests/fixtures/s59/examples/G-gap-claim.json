@@ -1,0 +1,17 @@
+{
+  "schema_version": "s59-evidence/1.0.0",
+  "record_type": "gap_claim",
+  "claim_id": "GC-agent-identity-001",
+  "claim_version": 1,
+  "gap_index_key": "agent-identity",
+  "claim_text": "ILLUSTRATIVE: no monitored source requires recording approver authenticator strength with the agent identity.",
+  "terms": [
+    "authenticator",
+    "agent identity"
+  ],
+  "outside_sources": [
+    "arxiv_api",
+    "external_index"
+  ],
+  "supersedes_version": null
+}

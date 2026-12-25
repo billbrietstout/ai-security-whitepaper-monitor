@@ -1,0 +1,851 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aisharedresponsibility.com/schemas/s59-evidence/1.0.0",
+  "title": "S59 immutable claim evidence and input manifests (public repository, not web served)",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/gap_claim"
+    },
+    {
+      "$ref": "#/$defs/claim_screen"
+    },
+    {
+      "$ref": "#/$defs/claim_search"
+    },
+    {
+      "$ref": "#/$defs/claim_input_manifest"
+    },
+    {
+      "$ref": "#/$defs/owner_approval"
+    },
+    {
+      "$ref": "#/$defs/sample_input_manifest"
+    }
+  ],
+  "$defs": {
+    "access_depth": {
+      "enum": [
+        "full-text-reviewed",
+        "passage-reviewed",
+        "abstract-only",
+        "inventory-only",
+        "not-opened"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "name",
+        "version"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "human",
+            "model"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^(?!.*(?<![A-Za-z])(?:[Aa][Uu][Tt][Oo]|[Ss][Yy][Ss][Tt][Ee][Mm])(?![A-Za-z]))(?=.*\\S).+$",
+          "maxLength": 120
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "model"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gap_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "claim_id",
+        "claim_version",
+        "gap_index_key",
+        "claim_text",
+        "terms",
+        "outside_sources",
+        "supersedes_version"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-evidence/1.0.0"
+        },
+        "record_type": {
+          "const": "gap_claim"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "^GC-[a-z0-9-]+-[0-9]{3}$"
+        },
+        "claim_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gap_index_key": {
+          "enum": [
+            "adversarial-ml",
+            "agent-identity",
+            "architectural-risk",
+            "data-security",
+            "decommissioning-availability",
+            "delegation-chains",
+            "emerging-risk-models",
+            "enterprise-readiness",
+            "ephemeral-execution",
+            "human-factors",
+            "human-oversight",
+            "incident-response",
+            "llm-appsec",
+            "mcp-security",
+            "observability",
+            "post-quantum-cryptography",
+            "red-teaming",
+            "risk-governance",
+            "shared-responsibility",
+            "supply-chain",
+            "supply-chain-provenance",
+            "untrusted-input",
+            "zero-standing-privilege"
+          ]
+        },
+        "claim_text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "terms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "outside_sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "supersedes_version": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claim_screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "evidence_id",
+        "claim_id",
+        "claim_version",
+        "subject_type",
+        "subject_id",
+        "source_version",
+        "source_digest",
+        "outcome",
+        "method",
+        "ev_basis",
+        "primary_for_claim",
+        "locator",
+        "run_type",
+        "trigger_reason",
+        "reviewer",
+        "recorded_on"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-evidence/1.0.0"
+        },
+        "record_type": {
+          "const": "claim_screen"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^SE-[0-9]{8}-[0-9]{4}$"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "^GC-[a-z0-9-]+-[0-9]{3}$"
+        },
+        "claim_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "subject_type": {
+          "enum": [
+            "paper",
+            "talk",
+            "primary_lead"
+          ]
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "outcome": {
+          "enum": [
+            "covers",
+            "partially_covers",
+            "no_coverage",
+            "inconclusive",
+            "inaccessible"
+          ]
+        },
+        "method": {
+          "enum": [
+            "full_read",
+            "extraction_only",
+            "abstract_only",
+            "landing_page_only"
+          ]
+        },
+        "ev_basis": {
+          "$ref": "#/$defs/access_depth"
+        },
+        "primary_for_claim": {
+          "type": "boolean"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_type": {
+          "enum": [
+            "initial_assessment",
+            "triggered_reread",
+            "false_negative_check"
+          ]
+        },
+        "trigger_reason": {
+          "enum": [
+            "gap_promotion_check",
+            "scheduled_sample",
+            "content_changed",
+            "new_version",
+            null
+          ]
+        },
+        "reviewer": {
+          "$ref": "#/$defs/actor"
+        },
+        "recorded_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "full_read"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "then": {
+            "properties": {
+              "ev_basis": {
+                "const": "full-text-reviewed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "full_read"
+              },
+              "outcome": {
+                "enum": [
+                  "covers",
+                  "partially_covers",
+                  "no_coverage"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "source_version": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "not": {
+                  "const": "full_read"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ev_basis": {
+                "not": {
+                  "const": "full-text-reviewed"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "run_type": {
+                "enum": [
+                  "triggered_reread"
+                ]
+              }
+            },
+            "required": [
+              "run_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "trigger_reason": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "claim_search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "evidence_id",
+        "claim_id",
+        "claim_version",
+        "scope_class",
+        "source_name",
+        "searched_on",
+        "searched_by",
+        "queries"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-evidence/1.0.0"
+        },
+        "record_type": {
+          "const": "claim_search"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^CS-[0-9]{8}-[0-9]{3}$"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "^GC-[a-z0-9-]+-[0-9]{3}$"
+        },
+        "claim_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope_class": {
+          "enum": [
+            "in_corpus",
+            "outside"
+          ]
+        },
+        "source_name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "searched_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "searched_by": {
+          "$ref": "#/$defs/actor"
+        },
+        "queries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "query",
+              "results_count",
+              "hits"
+            ],
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "results_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hits": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "claim_input_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "claim_id",
+        "claim_version",
+        "claim_sha256",
+        "monitor_commit",
+        "inventory_identity_digest",
+        "corpus_cutoff",
+        "papers",
+        "talks",
+        "lead_subjects",
+        "evidence"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-evidence/1.0.0"
+        },
+        "record_type": {
+          "const": "claim_input_manifest"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "^GC-[a-z0-9-]+-[0-9]{3}$"
+        },
+        "claim_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "monitor_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "inventory_identity_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "corpus_cutoff": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "papers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wp_id",
+              "source_version",
+              "source_digest",
+              "assessment_sha256",
+              "assessment_basis",
+              "source_kind",
+              "lead_refs"
+            ],
+            "properties": {
+              "wp_id": {
+                "type": "string",
+                "pattern": "^WP-[0-9]{4}$"
+              },
+              "source_version": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "assessment_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "assessment_basis": {
+                "enum": [
+                  "extracted",
+                  "metadata"
+                ]
+              },
+              "source_kind": {
+                "enum": [
+                  "law-regulation",
+                  "standard",
+                  "framework-guidance",
+                  "paper",
+                  "talk",
+                  "secondary-web-summary"
+                ]
+              },
+              "lead_refs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "talks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "talk_id",
+              "source_version",
+              "source_digest"
+            ],
+            "properties": {
+              "talk_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_version": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "lead_subjects": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "subject_id",
+              "source_version",
+              "source_digest"
+            ],
+            "properties": {
+              "subject_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_version": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence_id",
+              "sha256"
+            ],
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "owner_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "claim_id",
+        "claim_version",
+        "manifest_sha256",
+        "approver",
+        "decision_ref",
+        "approved_on"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-evidence/1.0.0"
+        },
+        "record_type": {
+          "const": "owner_approval"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "^GC-[a-z0-9-]+-[0-9]{3}$"
+        },
+        "claim_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "approver": {
+          "const": "Bill Stout"
+        },
+        "decision_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "approved_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "sample_input_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "month",
+        "monitor_commit",
+        "inventory_identity_digest",
+        "eligible"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "s59-evidence/1.0.0"
+        },
+        "record_type": {
+          "const": "sample_input_manifest"
+        },
+        "month": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "monitor_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "inventory_identity_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "eligible": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wp_id",
+              "ev",
+              "k",
+              "x",
+              "assessment_sha256"
+            ],
+            "properties": {
+              "wp_id": {
+                "type": "string",
+                "pattern": "^WP-[0-9]{4}$"
+              },
+              "ev": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "theoretical",
+                      "tested",
+                      "possibly_deployed",
+                      "deployed"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "k": {
+                "enum": [
+                  "org",
+                  "research"
+                ]
+              },
+              "x": {
+                "enum": [
+                  "extracted",
+                  "metadata"
+                ]
+              },
+              "assessment_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

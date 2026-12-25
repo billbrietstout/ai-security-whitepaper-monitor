@@ -1,0 +1,42 @@
+{
+  "schema_version": "s59-assessment/2.0.0",
+  "record_type": "gap_coverage",
+  "claim_id": "GC-agent-identity-001",
+  "claim_version": 1,
+  "claim_sha256": "642b51ef865b332975ab57a383693938eb576bc76454d39219d8cd9b66c7322f",
+  "gap_index_key": "agent-identity",
+  "statement_scope": "monitored_corpus_and_logged_searches",
+  "predicate_version": "s59-promotion/1.1.0",
+  "input_manifest_sha256": null,
+  "inventory_identity_digest": "a411cee7db32adf6a44c5facf79873180c8c0bfa23807f5ceab10061365008aa",
+  "coverage_state": "unassessed_partial_corpus",
+  "completeness_state": "not_started",
+  "denominators": {
+    "total_included": 552,
+    "screened_full_read": 0,
+    "screened_extraction_only": 0,
+    "screened_abstract_or_landing_only": 0,
+    "not_screened": 551,
+    "unverifiable": 0,
+    "secondary_summary": 1,
+    "metadata_only_unassessed": 349,
+    "excluded_not_included": 82
+  },
+  "unresolved_candidates": 0,
+  "talks_screened": 0,
+  "outside_searches": 0,
+  "false_negative_mandatory_subjects": 0,
+  "false_negative_mandatory_passed": 0,
+  "false_negative_distinct_papers": 0,
+  "failed_gates": [
+    "completeness",
+    "d10_full_rereads",
+    "owner_approval"
+  ],
+  "owner_approval_ref": null,
+  "corpus_cutoff": "2026-12-23",
+  "computed_on": "2026-12-24",
+  "valid_through": null,
+  "display_status": null,
+  "public_wording": "Not yet fully assessed. 0 of 552 monitored papers have been checked for this topic as of December 24, 2026. Do not treat this as a research gap."
+}
