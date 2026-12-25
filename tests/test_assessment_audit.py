@@ -33,21 +33,38 @@ class EmptyAssessmentsBaselineTests(unittest.TestCase):
 
     def test_wave0_counts(self):
         counts = self.report["counts"]
-        self.assertEqual(counts["papers"], 634)
-        self.assertEqual(counts["included"], 552)
+        wave0 = audit.EXPECTED_COUNTS
+        self.assertEqual(wave0["papers"], 634)
+        self.assertEqual(wave0["included"], 552)
+        self.assertEqual(wave0["extracted"], 202)
+        self.assertEqual(wave0["metadata_only"], 350)
+        # WP-0635 (PR #683) is post-Wave-0 intake: +1 paper, included, metadata.
+        self.assertEqual(counts["papers"], 635)
+        self.assertEqual(counts["included"], 553)
         self.assertEqual(counts["extracted"], 202)
-        self.assertEqual(counts["metadata_only"], 350)
+        self.assertEqual(counts["metadata_only"], 351)
         self.assertEqual(counts["delete_candidate"], 61)
         self.assertEqual(counts["duplicate"], 21)
-        self.assertEqual(counts["org"], 160)
+        self.assertEqual(counts["org"], 161)
         self.assertEqual(counts["research"], 392)
-        self.assertEqual(self.report["count_diffs_vs_wave0"], {})
+        self.assertEqual(
+            self.report["count_diffs_vs_wave0"],
+            {"papers": 1, "included": 1, "metadata_only": 1},
+        )
 
-    def test_identity_digest_matches_wave0(self):
-        self.assertTrue(self.report["inventory_identity_match_wave0"])
+    def test_identity_digest_records_wave0_pin(self):
+        self.assertEqual(
+            audit.PINNED_IDENTITY_DIGEST,
+            "a411cee7db32adf6a44c5facf79873180c8c0bfa23807f5ceab10061365008aa",
+        )
+        self.assertNotEqual(
+            self.report["inventory_identity_digest"],
+            audit.PINNED_IDENTITY_DIGEST,
+        )
+        self.assertFalse(self.report["inventory_identity_match_wave0"])
         self.assertEqual(
             self.report["inventory_identity_digest"],
-            "a411cee7db32adf6a44c5facf79873180c8c0bfa23807f5ceab10061365008aa",
+            "827958ce5e56d5bc59fe2c4a7f94ba4521609ace25f2d8e95a35872220afa6f2",
         )
 
     def test_ev_and_untagged(self):
@@ -55,9 +72,10 @@ class EmptyAssessmentsBaselineTests(unittest.TestCase):
         self.assertEqual(self.report["ev"]["theoretical"], 192)
         self.assertEqual(self.report["ev"]["possibly_deployed"], 110)
         self.assertEqual(self.report["ev"]["deployed"], 1)
-        self.assertEqual(self.report["ev"]["untagged"], 18)
-        self.assertEqual(len(self.report["untagged"]), 18)
+        self.assertEqual(self.report["ev"]["untagged"], 19)
+        self.assertEqual(len(self.report["untagged"]), 19)
         self.assertNotIn("WP-0627", self.report["untagged"])
+        self.assertIn("WP-0635", self.report["untagged"])
 
     def test_urls_https_only(self):
         urls = self.report["urls"]
@@ -66,8 +84,8 @@ class EmptyAssessmentsBaselineTests(unittest.TestCase):
         self.assertEqual(urls["non_https"], 0)
         self.assertEqual(urls["exact_duplicates"], 0)
         self.assertEqual(urls["normalized_duplicates"], 0)
-        self.assertEqual(urls["https"], 552)
-        self.assertEqual(urls["arxiv"], 409)
+        self.assertEqual(urls["https"], 553)
+        self.assertEqual(urls["arxiv"], 410)
 
     def test_wp0627_lineage(self):
         lineage = self.report["wp0627_lineage"]
