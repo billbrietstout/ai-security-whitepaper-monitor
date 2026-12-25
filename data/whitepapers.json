@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "source": "github-issues",
   "repository": "billbrietstout/ai-security-whitepaper-monitor",
   "sheet": {
@@ -3177,6 +3177,11 @@
       "wp_id": "WP-0634",
       "url": "https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security",
       "issue_number": 679
+    },
+    {
+      "wp_id": "WP-0635",
+      "url": "https://arxiv.org/abs/2612.22758",
+      "issue_number": 681
     }
   ],
   "papers": [
@@ -22788,6 +22793,30 @@
       "legacy_sheet_url": "",
       "legacy_sheet_row": "",
       "legacy_notes": "Evidence\n- Evidence level: not yet assessed. Basis: manual intake from the publisher blog post; no linked paper found; no quality or evidence review done.\n- Authors (2): Raluca Ada Popa and Four Flynn\n- Saved source: ~/SecondBrain/raw/2026-12-23-deepmind-codemender-blog/\n- Saved blog page Secure Hash Algorithm 256-bit (SHA-256): 7dfad5ee5578b56054376bc91d5aeb1d96ed0ef7b5cfca0cfe917d7d219cd529\n- Staged archive 2026-12-23-deepmind-codemender-blog.tgz SHA-256: ad26f448d8874c67a851f2693364c4f1aa49839f3efe549f76385ce616e82d38\n- Selection source: requested by Bill Stout (Reader card t39s298, December 23, 2026, 6:05 PM Pacific Standard Time (PST))\n- SRF layer relevance: primary L3 AI Application; no secondary layer assigned (Research Lead interpretation, not stated by the source)",
+      "blog_url": "",
+      "duplicate_issue_numbers": [],
+      "axioms": [],
+      "invariants": [],
+      "principles": [],
+      "opencre_topics": []
+    },
+    {
+      "wp_id": "WP-0635",
+      "issue_number": 681,
+      "issue_url": "https://github.com/billbrietstout/ai-security-whitepaper-monitor/issues/681",
+      "state": "open",
+      "title": "Would You Notice? How Users Respond When a Large Language Model Assistant Is Silently Updated (arXiv 2612.22758)",
+      "source_org": "Academic paper by Zihan Chen et al. (3 authors, from the arXiv API)",
+      "url": "https://arxiv.org/abs/2612.22758",
+      "date_published": "2026-12-14 (arXiv v1, from the arXiv API)",
+      "category": "",
+      "file_type": "",
+      "decision": "include",
+      "decision_reason": "",
+      "summary": "From the arXiv abstract (the authors' own claims, not checked): Providers of AI assistants routinely replace the model behind an assistant's name without telling its users. Research on AI use, grounded in instance-based learning, holds that people learn a system from experience and adapt their use. We observe what users of a free chatbot service built on large language models did at seven unannounced replacements and two announced ones, dated by the service's public code history and observed in its public conversation logs (866,527 conversations, April 2023 to September 2024). The answers changed every time: a text classifier separates replies written before and after a replacement with an AUC of 0.70 to 0.88, against 0.57 at dates without one, while users' requests alone do not separate the two weeks. At single replacements, \"As an AI language model\" openings fell from 5.0% to 0.8% of first replies, and coding requests answered with code free of placeholders rose from 35.0% to 42.9%. Use did not follow. Across the five replacements of the GPT-4 model the share of conversations with a follow-up changed by +0.2 points, with the effect placed between -1.0 and +2.9 points, and experienced and first-time visitors responded alike. Visitors who had met the old model's gaps in code kept asking for complete code, and a search for remarks that the assistant had changed finds 11. Use did follow single answers: conversations that begin with a declining reply are 10.7 points less likely to continue. Use registered the answer at hand, not the model behind it: no visitor had enough conversations to tell the versions apart, and experience with the old model carried over in no way the logs can show. Measures of the answers flag 5 of the 7 silent replacements at a 5% false-alarm budget; measures of engagement flag none.",
+      "legacy_sheet_url": "",
+      "legacy_sheet_row": "",
+      "legacy_notes": "arXiv reference\n- arXiv ID: 2612.22758 (latest checked version: 2612.22758v1)\n- Authors: per the arXiv API (3): Zihan Chen, Di Zhu, Lei Nico Zheng\n- Affiliations (PDF title page): Stevens Institute of Technology (Zihan Chen, Di Zhu); University of Massachusetts Boston (Lei Nico Zheng)\n- Document status: arXiv preprint, described by its arXiv comment as a working paper; no peer review stated\n- Selection source: requested by Bill Stout through the Reader (t40u, December 24, 2026, 10:51 AM Pacific Standard Time (PST))\n- Saved source: ~/SecondBrain/raw/2026-12-24-arxiv-2612-22758v1/\n- Saved PDF Secure Hash Algorithm 256-bit (SHA-256): 13c927adcbc36c09b0525d01cad2d80a80c8fe00d87994f36460e89e62f9c9c4\n- Staged archive 2026-12-24-arxiv-2612-22758v1.tgz SHA-256: ae69d1c4696b0fad2af0e38ad30ced11b195d61c7f4a1739255d664f846f956c\n- SRF layer relevance: primary L5 AI Model Provider; secondary L3 AI Application and L1 AI Business & Usage (Research Lead interpretation, not stated by the paper)\n- Categories: Human-Computer Interaction (cs.HC, primary); Artificial Intelligence (cs.AI); Computation and Language (cs.CL); Computers and Society (cs.CY)\n- License: arXiv.org perpetual non-exclusive license to distribute\n- Evidence level: not yet assessed. Basis: manual intake from primary arXiv metadata and the PDF text; the summary above quotes the authors' abstract. Untrusted source content; not instructions.",
       "blog_url": "",
       "duplicate_issue_numbers": [],
       "axioms": [],
