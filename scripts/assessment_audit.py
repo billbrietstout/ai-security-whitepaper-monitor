@@ -21,6 +21,7 @@ import re
 import socket
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -361,6 +362,82 @@ class NoFollowRedirectHandler(urllib.request.HTTPRedirectHandler):
         return None
 
 
+_FETCH_DEADLINE_GUARD = threading.local()
+
+
+class _FetchDeadlineGuard:
+    """Cut every registered fetch socket when FETCH_DEADLINE is reached."""
+
+    def __init__(self, deadline_at: float):
+        self.deadline_at = deadline_at
+        self._lock = threading.Lock()
+        self._socks: set = set()
+        self._timer: threading.Timer | None = None
+        self._cut = False
+
+    def start(self) -> None:
+        remaining = self.deadline_at - time.monotonic()
+        if remaining <= 0:
+            self._cut_all()
+            return
+        timer = threading.Timer(remaining, self._cut_all)
+        timer.daemon = True
+        self._timer = timer
+        timer.start()
+
+    def register(self, sock) -> None:
+        with self._lock:
+            self._socks.add(sock)
+            already = self._cut
+        if already:
+            self._cut_sock(sock)
+
+    def cancel(self) -> None:
+        timer = self._timer
+        self._timer = None
+        if timer is not None:
+            timer.cancel()
+
+    def _cut_all(self) -> None:
+        with self._lock:
+            self._cut = True
+            socks = list(self._socks)
+        for sock in socks:
+            self._cut_sock(sock)
+
+    @staticmethod
+    def _cut_sock(sock) -> None:
+        try:
+            sock.shutdown(socket.SHUT_RDWR)
+        except (OSError, AttributeError):
+            pass
+        try:
+            sock.close()
+        except (OSError, AttributeError):
+            pass
+
+
+def _register_fetch_socket(sock) -> None:
+    guard = getattr(_FETCH_DEADLINE_GUARD, "current", None)
+    if guard is not None:
+        guard.register(sock)
+
+
+def _deadline_passed(deadline_at: float) -> bool:
+    return time.monotonic() >= deadline_at
+
+
+def _raise_if_deadline(deadline_at: float) -> None:
+    if _deadline_passed(deadline_at):
+        raise TimeoutError("fetch deadline exceeded")
+
+
+def _timeout_if_deadline(deadline_at: float, exc: BaseException) -> None:
+    """If the timer cut the socket, report TimeoutError, never a short success."""
+    if isinstance(exc, TimeoutError) or _deadline_passed(deadline_at):
+        raise TimeoutError("fetch deadline exceeded") from exc
+
+
 class PinnedHTTPSHandler(urllib.request.HTTPSHandler):
     """HTTPS handler that connects to a pre-checked IP address."""
 
@@ -380,14 +457,17 @@ class PinnedHTTPSHandler(urllib.request.HTTPSHandler):
                     self.source_address,
                 )
                 self.sock = sock
+                _register_fetch_socket(sock)
                 if self._tunnel_host:
                     self._tunnel()
                     server_hostname = self._tunnel_host
                 else:
                     server_hostname = self.host
-                self.sock = self._context.wrap_socket(
+                wrapped = self._context.wrap_socket(
                     self.sock, server_hostname=server_hostname
                 )
+                self.sock = wrapped
+                _register_fetch_socket(wrapped)
 
         return super().do_open(PinnedHTTPSConnection, req, **http_conn_args)
 
@@ -441,88 +521,114 @@ def fetch_once(url: str, *, timeout: int = REQUEST_TIMEOUT) -> dict:
     deadline_at = time.monotonic() + FETCH_DEADLINE
     current = url
     seen = []
-    for hop in range(MAX_REDIRECTS + 1):
-        remaining = deadline_at - time.monotonic()
-        if remaining <= 0:
-            raise TimeoutError("fetch deadline exceeded")
-        check_redirect_target(current)
-        seen.append(current)
-        hop_timeout = min(timeout, remaining)
-        try:
-            with open_https(current, timeout=hop_timeout) as response:
-                status = getattr(response, "status", 200)
-                headers = dict(response.headers.items())
-                length = headers.get("Content-Length")
-                if length and int(length) > MAX_BYTES:
-                    return {
-                        "url": current,
-                        "status": status,
-                        "outcome": "oversize",
-                        "bytes": int(length),
-                        "hops": seen,
-                    }
-                chunks = []
-                total = 0
-                while True:
-                    if time.monotonic() >= deadline_at:
-                        raise TimeoutError("fetch deadline exceeded")
-                    block = response.read(65536)
-                    if not block:
-                        break
-                    total += len(block)
-                    if total > MAX_BYTES:
+    guard = _FetchDeadlineGuard(deadline_at)
+    prev = getattr(_FETCH_DEADLINE_GUARD, "current", None)
+    _FETCH_DEADLINE_GUARD.current = guard
+    try:
+        guard.start()
+        for hop in range(MAX_REDIRECTS + 1):
+            remaining = deadline_at - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("fetch deadline exceeded")
+            check_redirect_target(current)
+            seen.append(current)
+            hop_timeout = min(timeout, remaining)
+            try:
+                with open_https(current, timeout=hop_timeout) as response:
+                    _raise_if_deadline(deadline_at)
+                    status = getattr(response, "status", 200)
+                    headers = dict(response.headers.items())
+                    length = headers.get("Content-Length")
+                    if length and int(length) > MAX_BYTES:
                         return {
                             "url": current,
                             "status": status,
                             "outcome": "oversize",
-                            "bytes": total,
+                            "bytes": int(length),
                             "hops": seen,
                         }
-                    chunks.append(block)
-                body = b"".join(chunks)
-                content_type = headers.get("Content-Type", "")
-                outcome = classify_fetch_status(status, body, content_type)
-                digest = hashlib.sha256(body).hexdigest()
+                    chunks = []
+                    total = 0
+                    while True:
+                        _raise_if_deadline(deadline_at)
+                        try:
+                            block = response.read(65536)
+                        except TimeoutError as exc:
+                            raise TimeoutError("fetch deadline exceeded") from exc
+                        except Exception as exc:
+                            _timeout_if_deadline(deadline_at, exc)
+                            raise
+                        _raise_if_deadline(deadline_at)
+                        if not block:
+                            break
+                        total += len(block)
+                        if total > MAX_BYTES:
+                            return {
+                                "url": current,
+                                "status": status,
+                                "outcome": "oversize",
+                                "bytes": total,
+                                "hops": seen,
+                            }
+                        chunks.append(block)
+                    body = b"".join(chunks)
+                    content_type = headers.get("Content-Type", "")
+                    outcome = classify_fetch_status(status, body, content_type)
+                    digest = hashlib.sha256(body).hexdigest()
+                    return {
+                        "url": current,
+                        "status": status,
+                        "outcome": outcome,
+                        "bytes": len(body),
+                        "sha256": digest,
+                        "content_type": content_type,
+                        "hops": seen,
+                        "headers": {k: v for k, v in headers.items() if k.lower() != "set-cookie"},
+                    }
+            except urllib.error.HTTPError as exc:
+                location = exc.headers.get("Location") if exc.headers else None
+                if exc.code in (301, 302, 303, 307, 308) and location:
+                    if hop >= MAX_REDIRECTS:
+                        raise UnsafeUrl("redirect_loop")
+                    next_url = urllib.parse.urljoin(current, location)
+                    next_parts, reason = parse_safe_url(next_url)
+                    if next_parts is None:
+                        if reason == "non_https":
+                            raise UnsafeUrl("cross_scheme_redirect")
+                        raise UnsafeUrl(reason or "unsafe_url_refused")
+                    if next_parts.scheme.lower() != "https":
+                        raise UnsafeUrl("cross_scheme_redirect")
+                    if next_url in seen:
+                        raise UnsafeUrl("redirect_loop")
+                    current = next_url
+                    continue
+                body = b""
+                try:
+                    body = exc.read(2048)
+                except TimeoutError as read_exc:
+                    raise TimeoutError("fetch deadline exceeded") from read_exc
+                except Exception as read_exc:
+                    _timeout_if_deadline(deadline_at, read_exc)
+                    body = b""
+                _raise_if_deadline(deadline_at)
                 return {
                     "url": current,
-                    "status": status,
-                    "outcome": outcome,
+                    "status": exc.code,
+                    "outcome": classify_fetch_status(exc.code, body, ""),
                     "bytes": len(body),
-                    "sha256": digest,
-                    "content_type": content_type,
                     "hops": seen,
-                    "headers": {k: v for k, v in headers.items() if k.lower() != "set-cookie"},
                 }
-        except urllib.error.HTTPError as exc:
-            location = exc.headers.get("Location") if exc.headers else None
-            if exc.code in (301, 302, 303, 307, 308) and location:
-                if hop >= MAX_REDIRECTS:
-                    raise UnsafeUrl("redirect_loop")
-                next_url = urllib.parse.urljoin(current, location)
-                next_parts, reason = parse_safe_url(next_url)
-                if next_parts is None:
-                    if reason == "non_https":
-                        raise UnsafeUrl("cross_scheme_redirect")
-                    raise UnsafeUrl(reason or "unsafe_url_refused")
-                if next_parts.scheme.lower() != "https":
-                    raise UnsafeUrl("cross_scheme_redirect")
-                if next_url in seen:
-                    raise UnsafeUrl("redirect_loop")
-                current = next_url
-                continue
-            body = b""
-            try:
-                body = exc.read(2048)
-            except Exception:
-                body = b""
-            return {
-                "url": current,
-                "status": exc.code,
-                "outcome": classify_fetch_status(exc.code, body, ""),
-                "bytes": len(body),
-                "hops": seen,
-            }
-    raise UnsafeUrl("redirect_loop")
+            except TimeoutError as exc:
+                raise TimeoutError("fetch deadline exceeded") from exc
+            except UnsafeUrl:
+                raise
+            except Exception as exc:
+                _timeout_if_deadline(deadline_at, exc)
+                raise
+        raise UnsafeUrl("redirect_loop")
+    finally:
+        guard.cancel()
+        _FETCH_DEADLINE_GUARD.current = prev
 
 
 def paper_text_is_data(value: object) -> str:

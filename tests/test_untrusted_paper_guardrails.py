@@ -9,6 +9,7 @@ import ipaddress
 import json
 import socket
 import ssl
+import subprocess
 import sys
 import tempfile
 import threading
@@ -369,6 +370,9 @@ class DnsPinAndPayloadTests(unittest.TestCase):
             status = 200
             headers = {"Content-Type": "text/plain"}
 
+            def __init__(self):
+                self.reads = 0
+
             def __enter__(self):
                 return self
 
@@ -376,9 +380,13 @@ class DnsPinAndPayloadTests(unittest.TestCase):
                 return False
 
             def read(self, n=65536):
+                self.reads += 1
+                if self.reads > 40:
+                    return b""
                 time.sleep(0.05)
                 return b"a" * 1024
 
+        started = time.monotonic()
         with mock.patch.object(audit, "FETCH_DEADLINE", 0.1):
             with mock.patch.object(audit, "open_https", return_value=SlowResp()):
                 with mock.patch.object(
@@ -387,6 +395,209 @@ class DnsPinAndPayloadTests(unittest.TestCase):
                 ):
                     with self.assertRaises(TimeoutError):
                         audit.fetch_once("https://example.invalid/slow")
+        self.assertLess(time.monotonic() - started, 2.0)
+
+    def test_real_socket_slow_drip_hits_deadline(self):
+        cases = ("length", "headers", "chunked", "no_length", "redirect", "error404")
+        with tempfile.TemporaryDirectory() as tmp:
+            certfile, keyfile = _loopback_tls_cert(Path(tmp))
+            for mode in cases:
+                _assert_real_socket_drip_times_out(self, mode, certfile, keyfile)
+
+
+def _loopback_tls_cert(tmpdir: Path) -> tuple[Path, Path]:
+    certfile = tmpdir / "cert.pem"
+    keyfile = tmpdir / "key.pem"
+    cmd = [
+        "openssl", "req", "-x509", "-newkey", "rsa:2048",
+        "-keyout", str(keyfile), "-out", str(certfile),
+        "-days", "1", "-nodes", "-batch",
+        "-subj", "/CN=example.invalid",
+        "-addext", "subjectAltName=DNS:example.invalid",
+    ]
+    try:
+        subprocess.run(cmd, check=True, capture_output=True, timeout=30)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise AssertionError(f"loopback TLS cert failed: {exc}") from exc
+    if not certfile.is_file() or not keyfile.is_file():
+        raise AssertionError("loopback TLS cert files were not created")
+    return certfile, keyfile
+
+
+def _drip_bytes(conn, payload: bytes, stop_at: float, gap: float) -> None:
+    for i in range(len(payload)):
+        if time.monotonic() >= stop_at:
+            break
+        try:
+            conn.sendall(payload[i:i + 1])
+        except OSError:
+            break
+        time.sleep(gap)
+
+
+def _recv_http_head(conn) -> bytes:
+    data = b""
+    conn.settimeout(2)
+    while b"\r\n\r\n" not in data:
+        chunk = conn.recv(4096)
+        if not chunk:
+            break
+        data += chunk
+    return data
+
+
+def _slow_loopback_server(mode: str, certfile: Path, keyfile: Path):
+    try:
+        srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind(("127.0.0.1", 0))
+        srv.listen(5)
+        srv.settimeout(12)
+    except OSError as exc:
+        raise AssertionError(f"loopback test server failed to start: {exc}") from exc
+    port = srv.getsockname()[1]
+    server_ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    server_ctx.load_cert_chain(str(certfile), str(keyfile))
+    drip_seconds = 8.0
+    drip_gap = 0.4
+
+    def handle(conn, handle_mode: str) -> None:
+        _recv_http_head(conn)
+        stop_at = time.monotonic() + drip_seconds
+        if handle_mode == "headers":
+            blob = (
+                b"HTTP/1.1 200 OK\r\n"
+                b"Content-Type: text/plain\r\n"
+                b"Content-Length: 8\r\n"
+                b"\r\n"
+                b"abcdefgh"
+            )
+            _drip_bytes(conn, blob, stop_at, drip_gap)
+            return
+        if handle_mode == "length":
+            conn.sendall(
+                b"HTTP/1.1 200 OK\r\n"
+                b"Content-Type: text/plain\r\n"
+                b"Content-Length: 20\r\n"
+                b"\r\n"
+            )
+            _drip_bytes(conn, b"x" * 20, stop_at, drip_gap)
+            return
+        if handle_mode == "chunked":
+            conn.sendall(
+                b"HTTP/1.1 200 OK\r\n"
+                b"Content-Type: text/plain\r\n"
+                b"Transfer-Encoding: chunked\r\n"
+                b"\r\n"
+            )
+            while time.monotonic() < stop_at:
+                try:
+                    conn.sendall(b"1\r\nx\r\n")
+                except OSError:
+                    break
+                time.sleep(drip_gap)
+            return
+        if handle_mode == "no_length":
+            conn.sendall(
+                b"HTTP/1.1 200 OK\r\n"
+                b"Content-Type: text/plain\r\n"
+                b"\r\n"
+            )
+            _drip_bytes(conn, b"x" * 20, stop_at, drip_gap)
+            return
+        if handle_mode == "error404":
+            conn.sendall(
+                b"HTTP/1.1 404 Not Found\r\n"
+                b"Content-Type: text/plain\r\n"
+                b"Content-Length: 20\r\n"
+                b"\r\n"
+            )
+            _drip_bytes(conn, b"x" * 20, stop_at, drip_gap)
+            return
+        if handle_mode == "redirect":
+            conn.sendall(
+                b"HTTP/1.1 302 Found\r\n"
+                b"Location: https://example.invalid/after\r\n"
+                b"Content-Length: 0\r\n"
+                b"\r\n"
+            )
+
+    def accept_tls():
+        raw, _addr = srv.accept()
+        try:
+            return server_ctx.wrap_socket(raw, server_side=True)
+        except OSError:
+            try:
+                raw.close()
+            except OSError:
+                pass
+            raise
+
+    def run() -> None:
+        try:
+            if mode == "redirect":
+                conn = accept_tls()
+                try:
+                    handle(conn, "redirect")
+                finally:
+                    try:
+                        conn.close()
+                    except OSError:
+                        pass
+                conn2 = accept_tls()
+                try:
+                    handle(conn2, "length")
+                finally:
+                    try:
+                        conn2.close()
+                    except OSError:
+                        pass
+                return
+            conn = accept_tls()
+            try:
+                handle(conn, mode)
+            finally:
+                try:
+                    conn.close()
+                except OSError:
+                    pass
+        except OSError:
+            return
+
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    return port, srv, thread
+
+
+def _assert_real_socket_drip_times_out(test, mode: str, certfile: Path, keyfile: Path) -> None:
+    port, srv, thread = _slow_loopback_server(mode, certfile, keyfile)
+    real_create = socket.create_connection
+    real_create_default_context = ssl.create_default_context
+
+    def to_loopback(address, timeout=None, source_address=None):
+        return real_create(("127.0.0.1", port), timeout, source_address)
+
+    def trusted_context():
+        ctx = real_create_default_context()
+        ctx.load_verify_locations(cafile=str(certfile))
+        return ctx
+
+    started = time.monotonic()
+    try:
+        with mock.patch.object(audit, "FETCH_DEADLINE", 1):
+            with mock.patch.object(audit.socket, "getaddrinfo", side_effect=fake_public_getaddrinfo):
+                with mock.patch.object(audit.socket, "create_connection", side_effect=to_loopback):
+                    with mock.patch.object(audit.ssl, "create_default_context", trusted_context):
+                        with test.assertRaises(TimeoutError):
+                            audit.fetch_once("https://example.invalid/slow")
+        elapsed = time.monotonic() - started
+        test.assertLess(elapsed, 3.0, f"{mode} elapsed {elapsed:.3f}s")
+    finally:
+        try:
+            srv.close()
+        except OSError:
+            pass
+        thread.join(timeout=2)
 
 
 if __name__ == "__main__":
