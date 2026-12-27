@@ -158,3 +158,38 @@ def raw_cases():
             "escaped_key": escaped_key, "overwritten": overwritten,
             "duplicate_clean": duplicate_clean,
             "escaped_duplicate_key": escaped_duplicate_key}
+
+
+def format_cases():
+    """Yield path, tracked text, expected rejection for both G10 entrypoints."""
+    held = r"\u0077orking_internal_gap_status"
+    for members, reject in [
+        ('"names":["clean"]', False),
+        ('"names":["' + held + '"]', True),
+        ('"names":[],"' + held + '":1', True),
+        ('"names":[],"names":["clean"]', True),
+        (r'"names":[],"na\u006des":["clean"]', True),
+    ]:
+        doc = '{"version":3,"sources":[],"mappings":"",' + members + '}'
+        for path in ("bundle.js.map", "bundle.MaP", "x.JsOn", "x.JSONL",
+                     "x.webmanifest", "payload", "notes.txt", "x.dat"):
+            yield path, doc, reject
+        yield "index.html", '<script type="application/json">' + doc + '</script>', reject
+        yield "x.HTM", '<SCRIPT TYPE=Application/JSON>' + doc + '</SCRIPT>', reject
+        yield ".github/internal.map", doc, False
+        yield ".github/test.html", '<script type="application/json">' + doc + '</script>', False
+    for path in ("broken.MAP", "broken.JSON", "broken.JsOnL"):
+        yield path, '{"unfinished":', True
+    yield "bad.html", '<script type="application/json">{</script>', True
+    yield "items", ' \n[{"field":"' + held + '"}] ', True
+    yield "string.dat", '"' + held + '"', True
+    yield "sample.txt", '{"x":1,"x":2} is an example', False
+    yield "notes", '[draft] unfinished', False
+    yield "code.js", 'const o = {"x":1,"x":2};', False
+    yield "page.html", '<script>const x = 1;</script>', False
+    yield "empty.html", '<script type="application/json"></script>', True
+    yield "open.html", '<script type="application/json">{}', True
+    yield "multi.html", '<script type="application/json">{}</script>' + (
+        '<script type="application/json">{"key":"' + held + '"}</script>'), True
+    yield "lines.NDJSON", '{}\n{"key":"' + held + '"}', True
+    yield "bom", '\ufeff{"key":"' + held + '"}', True

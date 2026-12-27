@@ -13,6 +13,11 @@ import re
 import subprocess
 from pathlib import Path
 
+if __package__:
+    from . import g10_formats
+else:
+    import g10_formats
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSESSMENT_SCHEMA_PATH = ROOT / "schemas" / "s59" / "assessment.schema.json"
 EVIDENCE_SCHEMA_PATH = ROOT / "schemas" / "s59" / "evidence.schema.json"
@@ -275,13 +280,17 @@ def g10_hits(paths: list[Path], needle: str, root: Path) -> list[str]:
             if contains_held(text, [needle]):
                 hits.append(str(rel))
                 continue
-            if path.suffix.lower() == ".json":
+            ext = path.suffix.lower()
+            if ext in g10_formats.JSON_EXT:
                 load_public_json(text, [needle])
-            elif path.suffix.lower() == ".jsonl":
+            elif ext in g10_formats.LINES_EXT:
                 for line in text.splitlines():
                     if line.strip():
                         load_public_json(line, [needle])
-        except (OSError, ValueError) as exc:
+            else:
+                for document in g10_formats.extra_documents(ext, text):
+                    load_public_json(document, [needle])
+        except (OSError, ValueError, RecursionError) as exc:
             hits.append(f"{rel}: {exc}")
     return hits
 

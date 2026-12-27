@@ -124,6 +124,21 @@ class AssessmentValidatorTests(unittest.TestCase):
                 del record[field]
                 self.assertTrue(self._check({"WP-0616.json": json.dumps(record)}))
 
+    def test_shared_g10_formats(self):
+        for rel, raw, reject in shared.format_cases():
+            with self.subTest(path=rel, payload=raw):
+                with tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    subprocess.run(["git", "init", "-q", tmp], check=True)
+                    path = root / rel
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_text(raw, encoding="utf-8")
+                    subprocess.run(["git", "add", "--", rel], cwd=root, check=True)
+                    errors = s59_schema.repository_g10_problems(root, root / "data/assessments")
+                    self.assertEqual(bool(errors), reject, errors)
+                    if reject:
+                        self.assertIn(rel, errors[0])
+
     def test_g10_repository_scope(self):
         # A tracked documentation or schema file outside the old three-folder
         # scan must fail, including a decoded held key. Held directory is excluded.
