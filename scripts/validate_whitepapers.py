@@ -254,9 +254,9 @@ def check_assessments(document: dict, assessments_dir: Path | None = None) -> li
     for path in paths:
         wp_id = path.stem
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            problems.append(f"assessment {wp_id}: not valid JSON")
+            data = s59_schema.load_public_json(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            problems.append(f"assessment {wp_id}: not valid public JSON: {exc}")
             continue
         if not isinstance(data, dict):
             problems.append(f"assessment {wp_id}: must be a JSON object")
@@ -465,6 +465,10 @@ def main() -> None:
     args = parser.parse_args()
     if not inventory.JSON_PATH.exists():
         raise SystemExit(f"Missing {inventory.JSON_PATH}.")
+    g10 = s59_schema.repository_g10_problems(ROOT, s59_schema.ASSESSMENTS_DIR)
+    if g10:
+        print("\n".join(g10))
+        raise SystemExit(1)
     document = json.loads(inventory.JSON_PATH.read_text(encoding="utf-8"))
     problems = check_schema(document) + check_ids(document)
     problems.extend(check_extraction_evidence(document))

@@ -429,6 +429,38 @@ class DnsPinAndPayloadTests(unittest.TestCase):
         elapsed = time.monotonic() - started
         self.assertLess(elapsed, 1.5, f"dns elapsed {elapsed:.3f}s")
 
+    def test_tls_deadline_after_delayed_dns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cert, key = _loopback_tls_cert(Path(tmp))
+            for redirect in (False, True):
+                with self.subTest(redirect=redirect):
+                    _assert_tls_handshake_deadline(self, cert, key, redirect)
+
+    def test_raw_pdf_and_html_token_boundaries(self):
+        cases = [
+            ("application/pdf", b"%PDF-1.7", True),
+            ("application/pdf", "%PDF-1.7".encode("utf-16"), False),
+            ("application/pdf", b" \n%PDF-1.7", False),
+            ("application/pdf", b"\xef\xbb\xbf%PDF-1.7", False),
+            ("text/html", b"<htmlish>", False),
+            ("text/html", b"<headfake>", False),
+            ("text/html", b"<bodyguard>", False),
+            ("text/html", b"<!doctype htmlish>", False),
+            ("text/html", b"<?xmlfake>", False),
+            ("text/html", b"<html/>", True),
+            ("text/html", b"<!DOCTYPE HTML PUBLIC 'x'>", True),
+            ("text/html", "<html>ok</html>".encode("utf-16"), True),
+            ("text/html", b"<!-- comment --><html>", True),
+            ("application/xhtml+xml", b"<?xml version='1.0'?><html/>", True),
+            ("text/plain", b"paper text", True),
+            ("application/json", b'{"title":"paper"}', True),
+        ]
+        for mime in ("application/atom+xml", "application/xml", "text/xml"):
+            cases.append((mime, b"<?xml version='1.0'?><feed/>", True))
+        for mime, payload, allowed in cases:
+            with self.subTest(mime=mime, payload=payload):
+                self.assertEqual(audit.allowed_payload(mime, payload), allowed)
+
     def test_magic_byte_mismatch_rejected(self):
         html = b"<html><body>ok</body></html>"
         mz_html = b"MZ" + b"\x00" * 64 + b"<html><body>ok</body></html>"
@@ -766,6 +798,77 @@ def _assert_real_socket_redirect_deadline(
         except OSError:
             pass
         thread.join(timeout=2)
+
+
+def _assert_tls_handshake_deadline(test, certfile, keyfile, redirect):
+    budget = 1.0
+    tolerance = 0.35
+    server = socket.socket()
+    server.bind(("127.0.0.1", 0))
+    server.listen(2)
+    server.settimeout(3)
+    port = server.getsockname()[1]
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(str(certfile), str(keyfile))
+    reached = threading.Event()
+    release = threading.Event()
+
+    def serve():
+        try:
+            if redirect:
+                raw, _ = server.accept()
+                with context.wrap_socket(raw, server_side=True) as first:
+                    _recv_http_head(first)
+                    first.sendall(b"HTTP/1.1 302 Found\r\n"
+                                  b"Location: https://example.invalid/after\r\n"
+                                  b"Content-Length: 0\r\n\r\n")
+            raw, _ = server.accept()
+            with raw:
+                reached.set()
+                # Delay the TLS server handshake beyond the total fetch budget.
+                release.wait(3)
+        except OSError:
+            pass
+
+    thread = threading.Thread(target=serve, daemon=True)
+    thread.start()
+    real_create = socket.create_connection
+    real_context = ssl.create_default_context
+    calls = 0
+
+    def delayed_dns(host, port, *args, **kwargs):
+        nonlocal calls
+        if host == "example.invalid":
+            calls += 1
+            if not redirect or calls > 2:
+                time.sleep(0.35)
+        return fake_public_getaddrinfo(host, port, *args, **kwargs)
+
+    def to_loopback(address, timeout=None, source_address=None):
+        return real_create(("127.0.0.1", port), timeout, source_address)
+
+    def trusted_context():
+        ctx = real_context()
+        ctx.load_verify_locations(cafile=str(certfile))
+        return ctx
+
+    try:
+        with mock.patch.object(audit, "FETCH_DEADLINE", budget), \
+             mock.patch.object(audit.socket, "getaddrinfo", side_effect=delayed_dns), \
+             mock.patch.object(audit.socket, "create_connection", side_effect=to_loopback), \
+             mock.patch.object(audit.ssl, "create_default_context", trusted_context):
+            started = time.monotonic()
+            with test.assertRaises(TimeoutError):
+                audit.fetch_once("https://example.invalid/start")
+            elapsed = time.monotonic() - started
+        print(f"TLS redirect={redirect}: budget={budget:.2f}s elapsed={elapsed:.3f}s tolerance={tolerance:.2f}s")
+        test.assertTrue(reached.is_set(), "controlled endpoint never reached TLS stall")
+        test.assertGreaterEqual(elapsed, budget - 0.10)
+        test.assertLess(elapsed, budget + tolerance)
+    finally:
+        release.set()
+        server.close()
+        thread.join(timeout=3)
 
 
 if __name__ == "__main__":

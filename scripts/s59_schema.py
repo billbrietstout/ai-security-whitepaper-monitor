@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -219,6 +220,80 @@ def held_only_field_names(schema: dict | None = None) -> list[str]:
         if isinstance(enum, list) and "partially-addressed" in enum:
             names.append(key)
     return names
+
+
+def unique_json_members(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON member")
+        result[key] = value
+    return result
+
+
+def contains_held(value, needles) -> bool:
+    if isinstance(value, dict):
+        return any(contains_held(k, needles) or contains_held(v, needles)
+                   for k, v in value.items())
+    if isinstance(value, list):
+        return any(contains_held(v, needles) for v in value)
+    return isinstance(value, str) and any(
+        needle.casefold() in value.casefold() for needle in needles
+    )
+
+
+def load_public_json(text: str, needles=None):
+    """Decode before checking keys and values; never discard duplicate members."""
+    if needles is None:
+        needles = held_only_field_names()
+    if contains_held(text, needles):
+        raise ValueError("G10 held field")
+    value = json.loads(text, object_pairs_hook=unique_json_members)
+    if contains_held(value, needles):
+        raise ValueError("G10 held field")
+    return value
+
+
+def g10_files(root: Path, assessments: Path) -> list[Path]:
+    """All tracked repository files except .github/, plus local assessment inputs."""
+    output = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
+    paths = {
+        root / name for name in output.decode("utf-8").split("\0")
+        if name and name != ".github" and not name.startswith(".github/")
+    }
+    if assessments.is_dir():
+        paths.update(p for p in assessments.rglob("*") if p.is_file())
+    return sorted(paths)
+
+
+def g10_hits(paths: list[Path], needle: str, root: Path) -> list[str]:
+    hits = []
+    for path in paths:
+        rel = path.relative_to(root) if path.is_relative_to(root) else path
+        try:
+            text = path.read_text(encoding="utf-8")
+            if contains_held(text, [needle]):
+                hits.append(str(rel))
+                continue
+            if path.suffix.lower() == ".json":
+                load_public_json(text, [needle])
+            elif path.suffix.lower() == ".jsonl":
+                for line in text.splitlines():
+                    if line.strip():
+                        load_public_json(line, [needle])
+        except (OSError, ValueError) as exc:
+            hits.append(f"{rel}: {exc}")
+    return hits
+
+
+def repository_g10_problems(root: Path, assessments: Path) -> list[str]:
+    try:
+        paths = g10_files(root, assessments)
+    except (OSError, subprocess.SubprocessError, UnicodeError) as exc:
+        return [f"G10 cannot enumerate files: {exc}"]
+    return [f"G10: {hit}" for needle in held_only_field_names()
+            for hit in g10_hits(paths, needle, root)]
+
 
 
 def is_calendar_date(value: object) -> bool:
@@ -521,11 +596,26 @@ def paper_assessment_record_problems(
     ):
         problems.append(f"{label}: wp_id is not WP- and four digits")
     for held_name in held_only_field_names():
-        if held_name in record:
+        if contains_held(record, [held_name]):
             problems.append(
                 f"{label}: held-only field is not allowed on a monitor assessment record"
             )
             break
+    assessor, validator = record.get("assessor"), record.get("validator")
+    if isinstance(assessor, dict) and isinstance(validator, dict):
+        if all(assessor.get(k) == validator.get(k) for k in ("type", "name", "version")):
+            problems.append(f"{label}: validator must be a different party from assessor")
+    screen = record.get("gap_screen")
+    if isinstance(screen, list) and all(
+        isinstance(entry, dict) and isinstance(entry.get("gap_index_key"), str)
+        for entry in screen
+    ):
+        keys = [entry["gap_index_key"] for entry in screen]
+        if len(keys) != len(set(keys)):
+            problems.append(f"{label}: gap_screen repeats a gap_index_key")
+        if record.get("assessment_mode") == "full_fresh_read" or len(keys) == 23:
+            if len(keys) != 23 or set(keys) != GAP_INDEX_KEY_VALUES:
+                problems.append(f"{label}: gap_screen must include each of the 23 keys exactly once")
     problems.extend(paper_assessment_enum_problems(record, label))
     if schema is None:
         schema = load_assessment_schema()

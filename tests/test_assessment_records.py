@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import assessment_audit as audit  # noqa: E402
 import s59_schema  # noqa: E402
+import s59_regression_fixtures as shared
 import validate_whitepapers  # noqa: E402
 
 EXAMPLES = ROOT / "tests" / "fixtures" / "s59" / "examples"
@@ -91,6 +94,75 @@ class AssessmentValidatorTests(unittest.TestCase):
             if document is None:
                 document = document_with("WP-0616")
             return validate_whitepapers.check_assessments(document, directory)
+
+
+    def test_shared_raw_and_semantic_cases(self):
+        for name, raw in shared.raw_cases().items():
+            with self.subTest(raw=name):
+                self.assertEqual(bool(self._check({"WP-0616.json": raw})), name != "clean")
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "WP-0616.json"
+                    path.write_text(raw, encoding="utf-8")
+                    _, problems = audit.load_assessment_records(Path(tmp))
+                    self.assertEqual(bool(problems), name != "clean")
+                    hits = audit.g10_hits([path], s59_schema.held_only_field_names()[0])
+                    self.assertEqual(bool(hits), name != "clean")
+        for name, record in shared.semantic_cases().items():
+            with self.subTest(record=name):
+                raw = json.dumps(record)
+                self.assertEqual(bool(self._check({"WP-0616.json": raw})), name != "clean")
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "WP-0616.json"
+                    path.write_text(raw, encoding="utf-8")
+                    _, problems = audit.load_assessment_records(Path(tmp))
+                    self.assertEqual(bool(problems), name != "clean")
+
+    def test_missing_each_of_32_fields_rejected(self):
+        for field in shared.FULL_RECORD:
+            with self.subTest(field=field):
+                record = dict(shared.FULL_RECORD)
+                del record[field]
+                self.assertTrue(self._check({"WP-0616.json": json.dumps(record)}))
+
+    def test_g10_repository_scope(self):
+        # A tracked documentation or schema file outside the old three-folder
+        # scan must fail, including a decoded held key. Held directory is excluded.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / ".github").mkdir()
+            (root / ".github" / "held.json").write_text(shared.raw_cases()["escaped_key"])
+            (root / "docs").mkdir()
+            path = root / "docs" / "fixture.json"
+            path.write_text(shared.raw_cases()["clean"])
+            subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+            self.assertEqual(s59_schema.repository_g10_problems(root, root / "data"), [])
+            path.write_text(shared.raw_cases()["escaped_key"])
+            self.assertTrue(s59_schema.repository_g10_problems(root, root / "data"))
+
+    def test_entrypoint_rejects_semantically_invalid_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "WP-0616.json").write_text(
+                json.dumps(shared.semantic_cases()["same_actor"]), encoding="utf-8"
+            )
+            with mock.patch.object(s59_schema, "ASSESSMENTS_DIR", directory), \
+                 mock.patch.object(sys, "argv", ["validate_whitepapers.py", "--schema-only"]):
+                with self.assertRaises(SystemExit) as exc:
+                    validate_whitepapers.main()
+                self.assertEqual(exc.exception.code, 1)
+
+    def test_audit_entrypoint_rejects_semantically_invalid_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "assessments"
+            directory.mkdir()
+            (directory / "WP-0616.json").write_text(
+                json.dumps(shared.semantic_cases()["repeated_key"]), encoding="utf-8"
+            )
+            with mock.patch.object(audit, "ASSESSMENTS_DIR", directory):
+                self.assertEqual(audit.main([
+                    "baseline", "--no-network", "--out-dir", str(Path(tmp) / "out")
+                ]), 1)
 
     def test_validator_rejects_invalid_assessment_record(self):
         cases = {
