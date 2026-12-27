@@ -53,7 +53,28 @@ FETCH_DEADLINE = 30
 AZURE_PLATFORM_IP = ipaddress.ip_address("168.63.129.16")
 CGNAT_NETWORK = ipaddress.ip_network("100.64.0.0/10")
 PDF_MAGIC = b"%PDF-"
-BINARY_MAGIC = (b"MZ", b"\x7fELF")
+BINARY_SIGNATURES = (
+    b"MZ",
+    b"\x7fELF",
+    b"PK\x03\x04",
+    b"PK\x05\x06",
+    b"PK\x07\x08",
+    b"\xfe\xed\xfa\xce",
+    b"\xfe\xed\xfa\xcf",
+    b"\xce\xfa\xed\xfe",
+    b"\xcf\xfa\xed\xfe",
+    b"\xca\xfe\xba\xbe",
+    b"\x1f\x8b",
+)
+HTML_LEADING_PREFIXES = (
+    b"<!doctype html",
+    b"<html",
+    b"<head",
+    b"<body",
+    b"<!--",
+    b"<?xml",
+)
+ASCII_WHITESPACE = b" \t\n\r\v\f"
 ARXIV_BATCH = 100
 ARXIV_GAP_SECONDS = 3
 HOST_GAP_SECONDS = 2
@@ -87,6 +108,7 @@ ALLOWED_MIME = {
     "text/html",
     "application/xhtml+xml",
     "text/plain",
+    "application/json",
     "application/atom+xml",
     "text/xml",
     "application/xml",
@@ -146,15 +168,11 @@ def paper_ev(paper: dict) -> str | None:
 
 
 def load_assessment_records(directory: Path) -> tuple[dict[str, dict], list[str]]:
-    problems = []
+    paths, problems = s59_schema.scan_assessment_directory(directory)
     records: dict[str, dict] = {}
-    if not directory.is_dir():
-        return records, [f"missing assessments directory {directory}"]
-    for path in sorted(directory.glob("*.json")):
+    schema = s59_schema.load_assessment_schema()
+    for path in paths:
         wp_id = path.stem
-        if not WP_ID_RE.fullmatch(wp_id):
-            problems.append(f"assessment file name is not a WP- id: {path.name}")
-            continue
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
@@ -163,14 +181,8 @@ def load_assessment_records(directory: Path) -> tuple[dict[str, dict], list[str]
         if not isinstance(data, dict):
             problems.append(f"{wp_id}: assessment must be a JSON object")
             continue
-        if data.get("wp_id") != wp_id:
-            problems.append(f"{wp_id}: wp_id does not match file name")
         records[wp_id] = data
-        problems.extend(
-            s59_schema.schema_problems(
-                data, s59_schema.load_assessment_schema(), f"assessment {wp_id}"
-            )
-        )
+        problems.extend(s59_schema.paper_assessment_record_problems(data, wp_id, schema))
     return records, problems
 
 
@@ -276,9 +288,63 @@ def parse_safe_url(url: str) -> tuple[urllib.parse.SplitResult | None, str]:
     return parts, ""
 
 
+def _deadline_remaining() -> float | None:
+    """Seconds left on the current per-URL deadline, or None if none is set."""
+    guard = getattr(_FETCH_DEADLINE_GUARD, "current", None)
+    if guard is None:
+        return None
+    return guard.deadline_at - time.monotonic()
+
+
+def _getaddrinfo_bounded(host: str, port: int):
+    """Look up host, stopping when the per-URL deadline is reached.
+
+    A hung resolver runs in a daemon thread so a timeout does not leak a
+    join that would hang the process. The thread is not joined after a
+    timeout; it exits on its own or with the process.
+    """
+    remaining = _deadline_remaining()
+    if remaining is not None and remaining <= 0:
+        raise TimeoutError("fetch deadline exceeded")
+    if remaining is None:
+        return socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+
+    box: dict[str, object] = {}
+    done = threading.Event()
+
+    def lookup() -> None:
+        try:
+            box["result"] = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except Exception as exc:
+            box["error"] = exc
+        finally:
+            done.set()
+
+    thread = threading.Thread(
+        target=lookup, name="s59-dns-lookup", daemon=True
+    )
+    thread.start()
+    timeout = max(0.0, _deadline_remaining() or 0.0)
+    finished = done.wait(timeout=timeout)
+    guard = getattr(_FETCH_DEADLINE_GUARD, "current", None)
+    if guard is not None and _deadline_passed(guard.deadline_at):
+        raise TimeoutError("fetch deadline exceeded")
+    if not finished:
+        raise TimeoutError("fetch deadline exceeded")
+    error = box.get("error")
+    if error is not None:
+        raise error
+    result = box.get("result")
+    if result is None:
+        raise TimeoutError("fetch deadline exceeded")
+    return result
+
+
 def resolve_public(host: str) -> tuple[list[str], str]:
     try:
-        infos = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+        infos = _getaddrinfo_bounded(host, 443)
+    except TimeoutError:
+        raise
     except socket.gaierror:
         return [], "dns_failed"
     addrs = []
@@ -310,27 +376,87 @@ def media_type(content_type: str) -> str:
     return (content_type or "").split(";", 1)[0].strip().lower()
 
 
+def _starts_with_signature(data: bytes, signatures: tuple[bytes, ...]) -> bool:
+    return any(data.startswith(sig) for sig in signatures)
+
+
+def _strip_bom_and_ascii_ws(body: bytes) -> bytes:
+    """Drop an optional UTF-8 or UTF-16 BOM, then leading ASCII whitespace."""
+    if body.startswith(b"\xef\xbb\xbf"):
+        body = body[3:]
+    elif body.startswith(b"\xff\xfe"):
+        rest = body[2:]
+        if len(rest) % 2 == 1:
+            rest = rest[:-1]
+        try:
+            body = rest.decode("utf-16-le").encode("utf-8")
+        except UnicodeError:
+            return b""
+    elif body.startswith(b"\xfe\xff"):
+        rest = body[2:]
+        if len(rest) % 2 == 1:
+            rest = rest[:-1]
+        try:
+            body = rest.decode("utf-16-be").encode("utf-8")
+        except UnicodeError:
+            return b""
+    return body.lstrip(ASCII_WHITESPACE)
+
+
+def _has_binary_magic(data: bytes) -> bool:
+    if _starts_with_signature(data, BINARY_SIGNATURES):
+        return True
+    return data.startswith(PDF_MAGIC)
+
+
+def _is_non_text_payload(raw: bytes, stripped: bytes) -> bool:
+    if _has_binary_magic(raw) or _has_binary_magic(stripped):
+        return True
+    return b"\x00" in stripped
+
+
+def _looks_like_html(stripped: bytes) -> bool:
+    low = stripped[:512].lower()
+    return any(low.startswith(prefix) for prefix in HTML_LEADING_PREFIXES)
+
+
+def _looks_like_xml(stripped: bytes) -> bool:
+    low = stripped[:512].lower()
+    if low.startswith(b"<?xml") or low.startswith(b"<!doctype"):
+        return True
+    if not low.startswith(b"<") or len(low) < 2:
+        return False
+    start = low[1:2]
+    return start.isalpha() or start in b"_:"
+
+
+def _looks_like_json(stripped: bytes) -> bool:
+    return stripped.startswith(b"{") or stripped.startswith(b"[")
+
+
 def allowed_payload(content_type: str, body: bytes) -> bool:
     """Reject disallowed MIME types and mismatched leading magic bytes."""
     mt = media_type(content_type)
     if mt not in ALLOWED_MIME:
         return False
-    head = body[:1024].lstrip()
+    raw = body[:1024]
+    stripped = _strip_bom_and_ascii_ws(raw)
     if mt == "application/pdf":
-        return head.startswith(PDF_MAGIC)
+        return stripped.startswith(PDF_MAGIC)
+    if _is_non_text_payload(raw, stripped):
+        return False
     if mt in {"text/html", "application/xhtml+xml"}:
-        low = head[:512].lower()
-        return (
-            low.startswith(b"<!doctype html")
-            or low.startswith(b"<html")
-            or b"<html" in low
-            or low.startswith(b"<")
-        )
+        return _looks_like_html(stripped)
     if mt in {"text/xml", "application/xml", "application/atom+xml"}:
-        low = head[:512].lstrip()
-        return low.startswith(b"<?xml") or low.startswith(b"<")
-    if mt == "text/plain":
-        return not any(head.startswith(magic) for magic in BINARY_MAGIC)
+        return _looks_like_xml(stripped)
+    if mt in {"text/plain", "application/json"}:
+        if mt == "application/json" and not _looks_like_json(stripped):
+            return False
+        try:
+            stripped.decode("utf-8")
+        except UnicodeDecodeError:
+            return False
+        return True
     return False
 
 
