@@ -9,6 +9,7 @@ The check fails when:
 - a WP- id is repeated, malformed, or tied to two URLs
 - data/extraction-evidence.json does not match its schema, names an unknown WP- id, or points a bullet index at the wrong claim
 - data/source-archive.json does not match its schema, names an unknown WP- id, or disagrees with the paper fields
+- data/assessments/ has an unexpected file or subfolder, a non-canonical name, malformed JSON, or a record that is not a full 32-field paper_assessment
 - --check-quotes is set and a filled quote is not in the extracted text of its archived source
 - an id in an earlier export on the base branch has moved to another URL
 - a record points at an issue number that does not exist
@@ -43,6 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import inventory  # noqa: E402
+import s59_schema  # noqa: E402
 
 ROOT = inventory.ROOT
 SCHEMA_PATH = ROOT / "schemas" / "whitepapers.schema.json"
@@ -226,6 +228,49 @@ def check_source_archive(document: dict, archive: dict | None = None) -> list[st
             problems.append(f"source archive: {wp_id} needs both source_sha256 and source_archived_at")
         if any(paper.get(key) for key in inventory.ARCHIVE_FIELDS) and wp_id not in records:
             problems.append(f"source archive: {wp_id} has archive fields and no archive record")
+    return problems
+
+
+def check_assessments(document: dict, assessments_dir: Path | None = None) -> list[str]:
+    """Check data/assessments against the 32-field paper_assessment schema.
+
+    Top-level .gitkeep and README.md are allowed. Subfolders, uppercase
+    .JSON names, stray files, thin records, and malformed JSON fail.
+    """
+    directory = (
+        assessments_dir if assessments_dir is not None else s59_schema.ASSESSMENTS_DIR
+    )
+    paths, problems = s59_schema.scan_assessment_directory(directory)
+    included = {
+        paper["wp_id"]
+        for paper in document.get("papers") or []
+        if isinstance(paper, dict)
+        and paper.get("decision") == "include"
+        and paper.get("state") == "open"
+        and isinstance(paper.get("wp_id"), str)
+    }
+    seen: set[str] = set()
+    schema = s59_schema.load_assessment_schema()
+    for path in paths:
+        wp_id = path.stem
+        try:
+            data = s59_schema.load_public_json(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            problems.append(f"assessment {wp_id}: not valid public JSON: {exc}")
+            continue
+        if not isinstance(data, dict):
+            problems.append(f"assessment {wp_id}: must be a JSON object")
+            continue
+        if wp_id in seen:
+            problems.append(f"assessment {wp_id}: duplicate file")
+        seen.add(wp_id)
+        if wp_id not in included:
+            problems.append(
+                f"assessment {wp_id}: wp_id is not an included open paper"
+            )
+        problems.extend(
+            s59_schema.paper_assessment_record_problems(data, wp_id, schema)
+        )
     return problems
 
 
@@ -420,10 +465,15 @@ def main() -> None:
     args = parser.parse_args()
     if not inventory.JSON_PATH.exists():
         raise SystemExit(f"Missing {inventory.JSON_PATH}.")
+    g10 = s59_schema.repository_g10_problems(ROOT, s59_schema.ASSESSMENTS_DIR)
+    if g10:
+        print("\n".join(g10))
+        raise SystemExit(1)
     document = json.loads(inventory.JSON_PATH.read_text(encoding="utf-8"))
     problems = check_schema(document) + check_ids(document)
     problems.extend(check_extraction_evidence(document))
     problems.extend(check_source_archive(document))
+    problems.extend(check_assessments(document))
     if args.check_quotes and not problems:
         import check_quotes
 
@@ -436,9 +486,11 @@ def main() -> None:
         archive, _ = _load_object(inventory.SOURCE_ARCHIVE_PATH, "source archive")
         locator_count = len(evidence.get("papers", {})) if isinstance(evidence, dict) else 0
         archive_count = len(archive.get("papers", {})) if isinstance(archive, dict) else 0
+        record_paths, _ = s59_schema.scan_assessment_directory(s59_schema.ASSESSMENTS_DIR)
         print(
             "validate-whitepapers: schema ok "
-            f"({len(document['papers'])} papers, {locator_count} with locators, {archive_count} archived sources)"
+            f"({len(document['papers'])} papers, {locator_count} with locators, "
+            f"{archive_count} archived sources, {len(record_paths)} assessment records)"
         )
         return
     if problems:
@@ -474,10 +526,12 @@ def main() -> None:
     archive, _ = _load_object(inventory.SOURCE_ARCHIVE_PATH, "source archive")
     locator_count = len(evidence.get("papers", {})) if isinstance(evidence, dict) else 0
     archive_count = len(archive.get("papers", {})) if isinstance(archive, dict) else 0
+    record_paths, _ = s59_schema.scan_assessment_directory(s59_schema.ASSESSMENTS_DIR)
     print(
         "validate-whitepapers: ok "
         f"({len(document['papers'])} papers, {len(issues)} issues, "
-        f"{locator_count} with locators, {archive_count} archived sources)"
+        f"{locator_count} with locators, {archive_count} archived sources, "
+        f"{len(record_paths)} assessment records)"
     )
 
 

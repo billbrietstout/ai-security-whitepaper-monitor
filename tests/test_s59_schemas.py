@@ -140,6 +140,20 @@ class PositiveExampleTests(unittest.TestCase):
         self.assertFalse(s59_schema.is_utc_date_time("yesterday"))
         self.assertFalse(s59_schema.is_utc_date_time("2026-13-40T99:99:99Z"))
 
+    def test_python_enum_lists_match_schema(self):
+        schema = s59_schema.load_assessment_schema()
+        props = schema["$defs"]["paper_assessment"]["properties"]
+        self.assertEqual(
+            set(props["assessment_mode"]["enum"]),
+            set(s59_schema.ASSESSMENT_MODE_VALUES),
+        )
+        self.assertEqual(
+            set(props["validation_status"]["enum"]),
+            set(s59_schema.VALIDATION_STATUS_VALUES),
+        )
+        access = set(schema["$defs"]["access_depth"]["enum"])
+        self.assertEqual(access, set(s59_schema.EV_BASIS_VALUES))
+
 
 if __name__ == "__main__":
     unittest.main()

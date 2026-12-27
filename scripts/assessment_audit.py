@@ -20,6 +20,7 @@ import os
 import re
 import socket
 import ssl
+import subprocess
 import sys
 import threading
 import time
@@ -53,7 +54,20 @@ FETCH_DEADLINE = 30
 AZURE_PLATFORM_IP = ipaddress.ip_address("168.63.129.16")
 CGNAT_NETWORK = ipaddress.ip_network("100.64.0.0/10")
 PDF_MAGIC = b"%PDF-"
-BINARY_MAGIC = (b"MZ", b"\x7fELF")
+BINARY_SIGNATURES = (
+    b"MZ",
+    b"\x7fELF",
+    b"PK\x03\x04",
+    b"PK\x05\x06",
+    b"PK\x07\x08",
+    b"\xfe\xed\xfa\xce",
+    b"\xfe\xed\xfa\xcf",
+    b"\xce\xfa\xed\xfe",
+    b"\xcf\xfa\xed\xfe",
+    b"\xca\xfe\xba\xbe",
+    b"\x1f\x8b",
+)
+ASCII_WHITESPACE = b" \t\n\r\v\f"
 ARXIV_BATCH = 100
 ARXIV_GAP_SECONDS = 3
 HOST_GAP_SECONDS = 2
@@ -87,6 +101,7 @@ ALLOWED_MIME = {
     "text/html",
     "application/xhtml+xml",
     "text/plain",
+    "application/json",
     "application/atom+xml",
     "text/xml",
     "application/xml",
@@ -146,62 +161,31 @@ def paper_ev(paper: dict) -> str | None:
 
 
 def load_assessment_records(directory: Path) -> tuple[dict[str, dict], list[str]]:
-    problems = []
+    paths, problems = s59_schema.scan_assessment_directory(directory)
     records: dict[str, dict] = {}
-    if not directory.is_dir():
-        return records, [f"missing assessments directory {directory}"]
-    for path in sorted(directory.glob("*.json")):
+    schema = s59_schema.load_assessment_schema()
+    for path in paths:
         wp_id = path.stem
-        if not WP_ID_RE.fullmatch(wp_id):
-            problems.append(f"assessment file name is not a WP- id: {path.name}")
-            continue
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            problems.append(f"{wp_id}: not valid JSON")
+            data = s59_schema.load_public_json(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            problems.append(f"{wp_id}: not valid public JSON: {exc}")
             continue
         if not isinstance(data, dict):
             problems.append(f"{wp_id}: assessment must be a JSON object")
             continue
-        if data.get("wp_id") != wp_id:
-            problems.append(f"{wp_id}: wp_id does not match file name")
         records[wp_id] = data
-        problems.extend(
-            s59_schema.schema_problems(
-                data, s59_schema.load_assessment_schema(), f"assessment {wp_id}"
-            )
-        )
+        problems.extend(s59_schema.paper_assessment_record_problems(data, wp_id, schema))
     return records, problems
 
 
 def g10_hits(paths: list[Path], needle: str) -> list[str]:
     """Reject the held-only field in monitor files outside .github/."""
-    hits = []
-    for path in paths:
-        if not path.is_file():
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except OSError as exc:
-            hits.append(f"{path}: unreadable ({exc})")
-            continue
-        if needle in text:
-            rel = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
-            hits.append(str(rel))
-    return hits
+    return s59_schema.g10_hits(paths, needle, ROOT)
 
 
 def files_for_g10() -> list[Path]:
-    paths = []
-    for folder in (ROOT / "data", ROOT / "schemas", ROOT / "scripts"):
-        if not folder.exists():
-            continue
-        for path in folder.rglob("*"):
-            if path.is_file() and path.suffix in {".json", ".py", ".md", ".csv", ".yml", ".yaml"}:
-                paths.append(path)
-    if ASSESSMENTS_DIR.is_dir():
-        paths.extend(p for p in ASSESSMENTS_DIR.rglob("*") if p.is_file())
-    return paths
+    return s59_schema.g10_files(ROOT, ASSESSMENTS_DIR)
 
 
 def url_is_https(url: str) -> bool:
@@ -276,9 +260,72 @@ def parse_safe_url(url: str) -> tuple[urllib.parse.SplitResult | None, str]:
     return parts, ""
 
 
+def _deadline_remaining() -> float | None:
+    """Seconds left on the current per-URL deadline, or None if none is set."""
+    guard = getattr(_FETCH_DEADLINE_GUARD, "current", None)
+    if guard is None:
+        return None
+    return guard.deadline_at - time.monotonic()
+
+
+def _stage_timeout(timeout: float) -> float:
+    remaining = _deadline_remaining()
+    if remaining is None:
+        return timeout
+    if remaining <= 0:
+        raise TimeoutError("fetch deadline exceeded")
+    return min(timeout, remaining)
+
+
+def _getaddrinfo_bounded(host: str, port: int):
+    """Look up host, stopping when the per-URL deadline is reached.
+
+    A hung resolver runs in a daemon thread so a timeout does not leak a
+    join that would hang the process. The thread is not joined after a
+    timeout; it exits on its own or with the process.
+    """
+    remaining = _deadline_remaining()
+    if remaining is not None and remaining <= 0:
+        raise TimeoutError("fetch deadline exceeded")
+    if remaining is None:
+        return socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+
+    box: dict[str, object] = {}
+    done = threading.Event()
+
+    def lookup() -> None:
+        try:
+            box["result"] = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except Exception as exc:
+            box["error"] = exc
+        finally:
+            done.set()
+
+    thread = threading.Thread(
+        target=lookup, name="s59-dns-lookup", daemon=True
+    )
+    thread.start()
+    timeout = max(0.0, _deadline_remaining() or 0.0)
+    finished = done.wait(timeout=timeout)
+    guard = getattr(_FETCH_DEADLINE_GUARD, "current", None)
+    if guard is not None and _deadline_passed(guard.deadline_at):
+        raise TimeoutError("fetch deadline exceeded")
+    if not finished:
+        raise TimeoutError("fetch deadline exceeded")
+    error = box.get("error")
+    if error is not None:
+        raise error
+    result = box.get("result")
+    if result is None:
+        raise TimeoutError("fetch deadline exceeded")
+    return result
+
+
 def resolve_public(host: str) -> tuple[list[str], str]:
     try:
-        infos = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+        infos = _getaddrinfo_bounded(host, 443)
+    except TimeoutError:
+        raise
     except socket.gaierror:
         return [], "dns_failed"
     addrs = []
@@ -310,27 +357,91 @@ def media_type(content_type: str) -> str:
     return (content_type or "").split(";", 1)[0].strip().lower()
 
 
+def _starts_with_signature(data: bytes, signatures: tuple[bytes, ...]) -> bool:
+    return any(data.startswith(sig) for sig in signatures)
+
+
+def _strip_bom_and_ascii_ws(body: bytes) -> bytes:
+    """Drop an optional UTF-8 or UTF-16 BOM, then leading ASCII whitespace."""
+    if body.startswith(b"\xef\xbb\xbf"):
+        body = body[3:]
+    elif body.startswith(b"\xff\xfe"):
+        rest = body[2:]
+        if len(rest) % 2 == 1:
+            rest = rest[:-1]
+        try:
+            body = rest.decode("utf-16-le").encode("utf-8")
+        except UnicodeError:
+            return b""
+    elif body.startswith(b"\xfe\xff"):
+        rest = body[2:]
+        if len(rest) % 2 == 1:
+            rest = rest[:-1]
+        try:
+            body = rest.decode("utf-16-be").encode("utf-8")
+        except UnicodeError:
+            return b""
+    return body.lstrip(ASCII_WHITESPACE)
+
+
+def _has_binary_magic(data: bytes) -> bool:
+    if _starts_with_signature(data, BINARY_SIGNATURES):
+        return True
+    return data.startswith(PDF_MAGIC)
+
+
+def _is_non_text_payload(raw: bytes, stripped: bytes) -> bool:
+    if _has_binary_magic(raw) or _has_binary_magic(stripped):
+        return True
+    return b"\x00" in stripped
+
+
+def _looks_like_html(stripped: bytes) -> bool:
+    low = stripped[:512].lower()
+    return bool(re.match(
+        rb"(?:<!doctype[ \t\r\n\f]+html(?=[ \t\r\n\f>])"
+        rb"|<(?:html|head|body)(?=[ \t\r\n\f]|/?>)"
+        rb"|<!--|<\?xml(?=[ \t\r\n]|\?>))", low
+    ))
+
+
+def _looks_like_xml(stripped: bytes) -> bool:
+    low = stripped[:512].lower()
+    if low.startswith(b"<?xml") or low.startswith(b"<!doctype"):
+        return True
+    if not low.startswith(b"<") or len(low) < 2:
+        return False
+    start = low[1:2]
+    return start.isalpha() or start in b"_:"
+
+
+def _looks_like_json(stripped: bytes) -> bool:
+    return stripped.startswith(b"{") or stripped.startswith(b"[")
+
+
 def allowed_payload(content_type: str, body: bytes) -> bool:
     """Reject disallowed MIME types and mismatched leading magic bytes."""
     mt = media_type(content_type)
     if mt not in ALLOWED_MIME:
         return False
-    head = body[:1024].lstrip()
+    raw = body[:1024]
     if mt == "application/pdf":
-        return head.startswith(PDF_MAGIC)
+        return raw.startswith(PDF_MAGIC)
+    stripped = _strip_bom_and_ascii_ws(raw)
+    if _is_non_text_payload(raw, stripped):
+        return False
     if mt in {"text/html", "application/xhtml+xml"}:
-        low = head[:512].lower()
-        return (
-            low.startswith(b"<!doctype html")
-            or low.startswith(b"<html")
-            or b"<html" in low
-            or low.startswith(b"<")
-        )
+        return _looks_like_html(stripped)
     if mt in {"text/xml", "application/xml", "application/atom+xml"}:
-        low = head[:512].lstrip()
-        return low.startswith(b"<?xml") or low.startswith(b"<")
-    if mt == "text/plain":
-        return not any(head.startswith(magic) for magic in BINARY_MAGIC)
+        return _looks_like_xml(stripped)
+    if mt in {"text/plain", "application/json"}:
+        if mt == "application/json" and not _looks_like_json(stripped):
+            return False
+        try:
+            stripped.decode("utf-8")
+        except UnicodeDecodeError:
+            return False
+        return True
     return False
 
 
@@ -372,6 +483,7 @@ class _FetchDeadlineGuard:
         self.deadline_at = deadline_at
         self._lock = threading.Lock()
         self._socks: set = set()
+        self._latest_sock = None
         self._timer: threading.Timer | None = None
         self._cut = False
 
@@ -388,9 +500,17 @@ class _FetchDeadlineGuard:
     def register(self, sock) -> None:
         with self._lock:
             self._socks.add(sock)
+            self._latest_sock = sock
             already = self._cut
         if already:
             self._cut_sock(sock)
+
+    def apply_read_timeout(self, timeout: float) -> None:
+        remaining = _stage_timeout(timeout)
+        with self._lock:
+            sock = self._latest_sock
+            if sock is not None and sock.fileno() >= 0:
+                sock.settimeout(remaining)
 
     def cancel(self) -> None:
         timer = self._timer
@@ -453,7 +573,7 @@ class PinnedHTTPSHandler(urllib.request.HTTPSHandler):
                 # Connect to the checked IP. Keep self.host for SNI and certs.
                 sock = socket.create_connection(
                     (connect_ip, self.port),
-                    self.timeout,
+                    _stage_timeout(self.timeout),
                     self.source_address,
                 )
                 self.sock = sock
@@ -463,11 +583,23 @@ class PinnedHTTPSHandler(urllib.request.HTTPSHandler):
                     server_hostname = self._tunnel_host
                 else:
                     server_hostname = self.host
+                # Register the TLS socket before its blocking handshake; wrapping
+                # detaches the raw socket, so its timer alone cannot interrupt TLS.
+                if _deadline_remaining() is not None:
+                    self.sock.settimeout(_stage_timeout(self.timeout))
                 wrapped = self._context.wrap_socket(
-                    self.sock, server_hostname=server_hostname
+                    self.sock, server_hostname=server_hostname,
+                    do_handshake_on_connect=False,
                 )
                 self.sock = wrapped
                 _register_fetch_socket(wrapped)
+                try:
+                    wrapped.settimeout(_stage_timeout(self.timeout))
+                    wrapped.do_handshake()
+                    wrapped.settimeout(_stage_timeout(self.timeout))
+                except BaseException:
+                    wrapped.close()
+                    raise
 
         return super().do_open(PinnedHTTPSConnection, req, **http_conn_args)
 
@@ -513,12 +645,12 @@ def open_https(
     context = ssl.create_default_context()
     # Do not attach repository tokens or cookies to outbound requests.
     opener = build_safe_opener(context, connect_ip)
-    return opener.open(request, timeout=timeout)
+    return opener.open(request, timeout=_stage_timeout(timeout))
 
 
 def fetch_once(url: str, *, timeout: int = REQUEST_TIMEOUT) -> dict:
     """Follow at most 5 redirects, re-checking each hop. Cap size and time."""
-    deadline_at = time.monotonic() + FETCH_DEADLINE
+    deadline_at = time.monotonic() + min(FETCH_DEADLINE, timeout)
     current = url
     seen = []
     guard = _FetchDeadlineGuard(deadline_at)
@@ -532,7 +664,7 @@ def fetch_once(url: str, *, timeout: int = REQUEST_TIMEOUT) -> dict:
                 raise TimeoutError("fetch deadline exceeded")
             check_redirect_target(current)
             seen.append(current)
-            hop_timeout = min(timeout, remaining)
+            hop_timeout = _stage_timeout(timeout)
             try:
                 with open_https(current, timeout=hop_timeout) as response:
                     _raise_if_deadline(deadline_at)
@@ -552,6 +684,7 @@ def fetch_once(url: str, *, timeout: int = REQUEST_TIMEOUT) -> dict:
                     while True:
                         _raise_if_deadline(deadline_at)
                         try:
+                            guard.apply_read_timeout(timeout)
                             block = response.read(65536)
                         except TimeoutError as exc:
                             raise TimeoutError("fetch deadline exceeded") from exc
@@ -586,6 +719,7 @@ def fetch_once(url: str, *, timeout: int = REQUEST_TIMEOUT) -> dict:
                         "headers": {k: v for k, v in headers.items() if k.lower() != "set-cookie"},
                     }
             except urllib.error.HTTPError as exc:
+                _raise_if_deadline(deadline_at)
                 location = exc.headers.get("Location") if exc.headers else None
                 if exc.code in (301, 302, 303, 307, 308) and location:
                     if hop >= MAX_REDIRECTS:
@@ -604,6 +738,7 @@ def fetch_once(url: str, *, timeout: int = REQUEST_TIMEOUT) -> dict:
                     continue
                 body = b""
                 try:
+                    guard.apply_read_timeout(timeout)
                     body = exc.read(2048)
                 except TimeoutError as read_exc:
                     raise TimeoutError("fetch deadline exceeded") from read_exc
@@ -943,7 +1078,10 @@ def baseline_audit(document: dict, records: dict[str, dict], evidence: dict | No
     needles = s59_schema.held_only_field_names()
     g10 = []
     for needle in needles:
-        g10.extend(g10_hits(files_for_g10(), needle))
+        try:
+            g10.extend(g10_hits(files_for_g10(), needle))
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            g10.append(f"cannot enumerate G10 files: {exc}")
         for wp_id, record in records.items():
             blob = json.dumps(record, ensure_ascii=True)
             if needle in blob or needle in record:
